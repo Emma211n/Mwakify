@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102342">
 <title>MWAKIFY | Shop • Sell • Grow</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2';"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--navy:#102342;--navy2:#19375f;--gold:#e2b84f;--ink:#17243a;--muted:#6d7889;--line:#e5e9ef;--bg:#f4f6f9;--white:#fff;--green:#16845b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}a{color:inherit}
@@ -20,17 +20,38 @@ main{max-width:1200px;margin:20px auto;padding:0 16px 95px}.hidden{display:none!
 </style>
 </head>
 <body>
+
+<script>
+window.showAuth = function(which) {
+  var auth = document.getElementById("authView");
+  if (!auth) return;
+  ["marketView","businessView","affiliateView","profileView","adminView"].forEach(function(id) {
+    var el = document.getElementById(id); if (el) el.classList.add("hidden");
+  });
+  auth.classList.remove("hidden");
+  var search = document.getElementById("searchBar"); if (search) search.classList.add("hidden");
+  var nav = document.getElementById("bottomNav"); if (nav) nav.classList.add("hidden");
+  var login = document.getElementById("loginForm");
+  var signup = document.getElementById("signupForm");
+  if (login) login.classList.toggle("hidden", which !== "login");
+  if (signup) signup.classList.toggle("hidden", which !== "signup");
+  var lt = document.getElementById("loginTab"); if (lt) lt.classList.toggle("active", which === "login");
+  var st = document.getElementById("signupTab"); if (st) st.classList.toggle("active", which === "signup");
+  var msg = document.getElementById("authMessage"); if (msg) msg.textContent = "";
+};
+</script>
+
 <header class="topbar">
   <div class="brand">MWAKIFY<small>SHOP • SELL • GROW</small></div>
   <div class="top-actions">
-    <button id="headerLogin" onclick="showAuth('login')">Sign in</button>
-    <button id="headerSignup" class="goldbtn" onclick="showAuth('signup')">Join free</button>
-    <button id="headerLogout" class="hidden" onclick="logout()">Log out</button>
+    <button id="headerLogin" onclick="window.showAuth('login')">Sign in</button>
+    <button id="headerSignup" class="goldbtn" onclick="window.showAuth('signup')">Join free</button>
+    <button id="headerLogout" class="hidden" onclick="window.logout()">Log out</button>
   </div>
 </header>
 <div id="searchBar" class="search-wrap hidden">
   <input id="searchInput" type="search" placeholder="Search products, suppliers and categories">
-  <button onclick="loadProducts()">Search</button>
+  <button onclick="window.loadProducts()">Search</button>
 </div>
 
 <main>
@@ -44,13 +65,13 @@ main{max-width:1200px;margin:20px auto;padding:0 16px 95px}.hidden{display:none!
         <div style="font-size:13px;color:#d9e1ed">A marketplace built for buyers, sellers and affiliate partners.</div>
       </div>
       <div class="auth-form">
-        <div class="tabs"><button id="loginTab" class="active" onclick="showAuth('login')">Sign in</button><button id="signupTab" onclick="showAuth('signup')">Create account</button></div>
+        <div class="tabs"><button id="loginTab" class="active" onclick="window.showAuth('login')">Sign in</button><button id="signupTab" onclick="window.showAuth('signup')">Create account</button></div>
         <div id="loginForm">
           <h2>Welcome back</h2><p class="muted">Sign in to continue shopping on MWAKIFY.</p>
           <div class="field"><label>Email address</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Enter your email"></div>
           <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password"></div>
-          <button class="goldbtn full" onclick="login()">Sign in</button>
-          <p class="muted" style="font-size:13px">New to MWAKIFY? <a href="#" onclick="showAuth('signup');return false">Create an account</a></p>
+          <button class="goldbtn full" onclick="window.login()">Sign in</button>
+          <p class="muted" style="font-size:13px">New to MWAKIFY? <a href="#" onclick="window.showAuth('signup');return false">Create an account</a></p>
         </div>
         <div id="signupForm" class="hidden">
           <h2>Create your MWAKIFY account</h2><p class="muted">Join buyers and sellers across East Africa.</p>
@@ -59,8 +80,8 @@ main{max-width:1200px;margin:20px auto;padding:0 16px 95px}.hidden{display:none!
           <div class="field"><label>Phone number</label><input id="phone" type="tel" placeholder="Enter phone number"></div>
           <div class="field"><label>Email address</label><input id="signupEmail" type="email" autocomplete="email" placeholder="Enter your email"></div>
           <div class="field"><label>Create password</label><input id="signupPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div>
-          <button class="goldbtn full" onclick="signup()">Create account</button>
-          <p class="muted" style="font-size:13px">Already registered? <a href="#" onclick="showAuth('login');return false">Sign in</a></p>
+          <button class="goldbtn full" onclick="window.signup()">Create account</button>
+          <p class="muted" style="font-size:13px">Already registered? <a href="#" onclick="window.showAuth('login');return false">Sign in</a></p>
         </div>
         <p id="authMessage" class="muted" aria-live="polite"></p>
       </div>
@@ -74,12 +95,12 @@ main{max-width:1200px;margin:20px auto;padding:0 16px 95px}.hidden{display:none!
     </div>
     <div class="section-head"><h2>Shop by category</h2><span class="muted">Explore marketplace</span></div>
     <div class="categories">
-      <button class="category" onclick="chooseCategory('Electronics')"><span>📱</span>Electronics</button>
-      <button class="category" onclick="chooseCategory('Fashion')"><span>👕</span>Fashion</button>
-      <button class="category" onclick="chooseCategory('Home')"><span>🏠</span>Home</button>
-      <button class="category" onclick="chooseCategory('Beauty')"><span>✨</span>Beauty</button>
-      <button class="category" onclick="chooseCategory('Agriculture')"><span>🌾</span>Agriculture</button>
-      <button class="category" onclick="chooseCategory('Other')"><span>🛍️</span>More goods</button>
+      <button class="category" onclick="window.chooseCategory('Electronics')"><span>📱</span>Electronics</button>
+      <button class="category" onclick="window.chooseCategory('Fashion')"><span>👕</span>Fashion</button>
+      <button class="category" onclick="window.chooseCategory('Home')"><span>🏠</span>Home</button>
+      <button class="category" onclick="window.chooseCategory('Beauty')"><span>✨</span>Beauty</button>
+      <button class="category" onclick="window.chooseCategory('Agriculture')"><span>🌾</span>Agriculture</button>
+      <button class="category" onclick="window.chooseCategory('Other')"><span>🛍️</span>More goods</button>
     </div>
     <div class="section-head" id="productsSection"><h2>Featured products</h2><span class="muted">Latest listings</span></div>
     <div id="products" class="product-grid"><div class="empty" style="grid-column:1/-1">Loading products…</div></div>
@@ -95,7 +116,7 @@ main{max-width:1200px;margin:20px auto;padding:0 16px 95px}.hidden{display:none!
     <div class="field"><label>Business description</label><textarea id="businessDescription" placeholder="Describe your business and products"></textarea></div>
     <div class="field"><label>Business category</label><input id="businessCategory" placeholder="e.g. Fashion, Electronics, Agriculture"></div>
     <div class="field"><label>Business phone</label><input id="businessPhone" type="tel" placeholder="Business contact number"></div>
-    <button class="goldbtn" onclick="applyBusiness()">Submit application</button><p id="businessMessage" class="muted"></p>
+    <button class="goldbtn" onclick="window.applyBusiness()">Submit application</button><p id="businessMessage" class="muted"></p>
   </section>
 
   <section id="affiliateView" class="panel hidden">
@@ -103,7 +124,7 @@ main{max-width:1200px;margin:20px auto;padding:0 16px 95px}.hidden{display:none!
     <h2>MWAKIFY Affiliate Programme</h2>
     <p>Apply to promote eligible marketplace products and earn commissions on qualifying sales. Applications are reviewed before participation is activated.</p>
     <div class="notice">Submitting an application does not guarantee approval or earnings. Commission tracking and payouts depend on the platform's completed payment and referral systems.</div><br>
-    <button class="goldbtn" onclick="applyAffiliate()">Apply to become an affiliate</button><p id="affiliateMessage" class="muted"></p>
+    <button class="goldbtn" onclick="window.applyAffiliate()">Apply to become an affiliate</button><p id="affiliateMessage" class="muted"></p>
   </section>
 
   <section id="profileView" class="panel hidden">
@@ -111,12 +132,12 @@ main{max-width:1200px;margin:20px auto;padding:0 16px 95px}.hidden{display:none!
     <div id="profileInfo" class="profile-grid"></div><br>
     <button class="outlinebtn" onclick="openSection('businessView')">Business account application</button>
     <button class="outlinebtn" onclick="openSection('affiliateView')">Affiliate programme</button>
-    <button class="outlinebtn" onclick="logout()">Sign out</button>
+    <button class="outlinebtn" onclick="window.logout()">Sign out</button>
   </section>
   <section id="adminView" class="panel hidden">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
       <div><div class="eyebrow">Restricted area</div><h2 style="margin:5px 0">Owner Admin Dashboard</h2><p class="muted">Review applications and marketplace listings.</p></div>
-      <button class="outlinebtn" onclick="loadAdmin()">Refresh</button>
+      <button class="outlinebtn" onclick="window.loadAdmin()">Refresh</button>
     </div>
     <div class="notice">Owner access is checked against your Supabase user role. Admin lists and approval actions also require owner-only database policies. If a section reports a permission error, those database policies still need to be configured.</div>
     <div class="section-head"><h2>Business applications</h2></div>
@@ -134,14 +155,14 @@ main{max-width:1200px;margin:20px auto;padding:0 16px 95px}.hidden{display:none!
   <button id="navHome" class="active" onclick="openSection('marketView')"><span>⌂</span>Home</button>
   <button id="navBusiness" onclick="openSection('businessView')"><span>▣</span>Business</button>
   <button id="navAffiliate" onclick="openSection('affiliateView')"><span>↗</span>Affiliate</button>
-  <button id="navProfile" onclick="openProfile()"><span>♙</span>My Profile</button>
-  <button id="navAdmin" class="hidden" onclick="openAdmin()"><span>⚙</span>Admin</button>
+  <button id="navProfile" onclick="window.openProfile()"><span>♙</span>My Profile</button>
+  <button id="navAdmin" class="hidden" onclick="window.openAdmin()"><span>⚙</span>Admin</button>
 </nav>
 
 <script>
 const SUPABASE_URL="https://xgdiotthwjvyrfmkjekc.supabase.co";
 const SUPABASE_KEY="sb_publishable_8QmGlpDszGBtAp4TCN-VXg_pK2SUD6X";
-const db=window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY) : null;
+const db=(window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY) : null;
 let currentUser=null;
 let activeCategory="";
 
@@ -169,7 +190,7 @@ function openSection(id){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 async function signup(){
- if(!db){setMessage("authMessage","The sign-in service did not load. Check your internet connection and refresh this page.");return;}
+ if(!db){setMessage("authMessage","Sign-in service could not load. Check your internet connection and refresh.");return;}
  const name=document.getElementById("fullName").value.trim();
  const country=document.getElementById("country").value;
  const phone=document.getElementById("phone").value.trim();
@@ -182,7 +203,7 @@ async function signup(){
  showAuth("login");
 }
 async function login(){
- if(!db){setMessage("authMessage","The sign-in service did not load. Check your internet connection and refresh this page.");return;}
+ if(!db){setMessage("authMessage","Sign-in service could not load. Check your internet connection and refresh.");return;}
  const email=document.getElementById("loginEmail").value.trim();
  const password=document.getElementById("loginPassword").value;
  if(!email||!password){setMessage("authMessage","Enter your email and password.");return;}
@@ -200,18 +221,4 @@ async function enterMarketplace(){
  openSection("marketView");
  await loadProducts();
 }
-function chooseCategory(category){activeCategory=category;document.getElementById("searchInput").value=category;loadProducts();}
-async function loadProducts(){
- const box=document.getElementById("products");
- if(!box)return;
- box.innerHTML='<div class="empty" style="grid-column:1/-1">Loading products…</div>';
- const term=(document.getElementById("searchInput")?.value||"").trim();
- let query=db.from("products").select("product_name,description,price,currency,image_url,business_id").eq("status","approved").order("created_at",{ascending:false}).limit(40);
- if(term)query=query.ilike("product_name","%"+term+"%");
- const {data,error}=await query;
- if(error){box.innerHTML='<div class="empty" style="grid-column:1/-1">Products could not be loaded yet. Please check product table permissions and approved listings.</div>';return;}
- if(!data||data.length===0){box.innerHTML='<div class="empty" style="grid-column:1/-1">No approved products found yet. Products will appear here when sellers are approved and list their goods.</div>';return;}
- box.replaceChildren();
- data.forEach(p=>{
-  const card=document.createElement("article");card.className="product";
-  if(p.image_url){const img=document.createElement("img");img.src=p.image_url;img.alt=p.product_na
+function chooseCategory(category){activeCategory=category;document.getElementById("searchInput").value=category;load
