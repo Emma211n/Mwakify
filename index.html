@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102342">
 <title>MWAKIFY | Shop • Sell • Grow</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2';"></script>
 <style>
 :root{--navy:#102342;--navy2:#19375f;--gold:#e2b84f;--ink:#17243a;--muted:#6d7889;--line:#e5e9ef;--bg:#f4f6f9;--white:#fff;--green:#16845b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}a{color:inherit}
@@ -141,7 +141,7 @@ main{max-width:1200px;margin:20px auto;padding:0 16px 95px}.hidden{display:none!
 <script>
 const SUPABASE_URL="https://xgdiotthwjvyrfmkjekc.supabase.co";
 const SUPABASE_KEY="sb_publishable_8QmGlpDszGBtAp4TCN-VXg_pK2SUD6X";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY) : null;
 let currentUser=null;
 let activeCategory="";
 
@@ -169,6 +169,7 @@ function openSection(id){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 async function signup(){
+ if(!db){setMessage("authMessage","The sign-in service did not load. Check your internet connection and refresh this page.");return;}
  const name=document.getElementById("fullName").value.trim();
  const country=document.getElementById("country").value;
  const phone=document.getElementById("phone").value.trim();
@@ -181,6 +182,7 @@ async function signup(){
  showAuth("login");
 }
 async function login(){
+ if(!db){setMessage("authMessage","The sign-in service did not load. Check your internet connection and refresh this page.");return;}
  const email=document.getElementById("loginEmail").value.trim();
  const password=document.getElementById("loginPassword").value;
  if(!email||!password){setMessage("authMessage","Enter your email and password.");return;}
@@ -212,7 +214,4 @@ async function loadProducts(){
  box.replaceChildren();
  data.forEach(p=>{
   const card=document.createElement("article");card.className="product";
-  if(p.image_url){const img=document.createElement("img");img.src=p.image_url;img.alt=p.product_name||"Product";img.loading="lazy";img.onerror=()=>{img.style.display="none";};card.appendChild(img);}
-  const body=document.createElement("div");body.className="pbody";
-  const title=document.createElement("h3");title.textContent=p.product_name||"Product";
-  const price=document.createElement("div");price.className="price";price.textContent=(p.price??"Price on request")+" "+(p.currency||
+  if(p.image_url){const img=document.createElement("img");img.src=p.image_url;img.alt=p.product_na
