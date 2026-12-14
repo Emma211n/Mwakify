@@ -3,128 +3,222 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b46">
-<title>MWAKIFY | Your Name. Your Brand. Your Business.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MWAKIFY - Shop Sell Grow</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172b42}
-header{background:#102b46;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:900;color:#f5b83d}
-nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px}
-.hero{background:linear-gradient(120deg,#102b46,#176b78);color:white;padding:65px 7%;text-align:center}
-.hero h1{font-size:38px;margin-bottom:15px}
-.hero p{font-size:17px;line-height:1.6;margin-bottom:25px}
-.btn{display:inline-block;background:#f5b83d;color:#102b46;padding:13px 23px;border:0;border-radius:7px;font-weight:bold;text-decoration:none;cursor:pointer;margin:5px}
-.btn2{background:white;color:#102b46}
-section{padding:35px 6%}
-h2{text-align:center;margin-bottom:25px;color:#102b46}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:white;padding:23px;border-radius:12px;box-shadow:0 3px 15px #102b4610}
-.card h3{margin:12px 0;color:#176b78}
-.card p{line-height:1.5;color:#536477}
-.icon{font-size:35px}
-.actions{text-align:center;margin-top:15px}
-footer{background:#102b46;color:white;text-align:center;padding:28px;line-height:2}
-input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd5df;border-radius:6px}
-.panel{max-width:450px;margin:25px auto;background:white;padding:25px;border-radius:12px}
-#register,#login{display:none}
-.small{text-align:center;font-size:13px;color:#667}
-@media(max-width:600px){header{flex-direction:column;gap:12px}.hero h1{font-size:30px}nav a{margin:5px}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#17243b}
+header{background:#101e3b;color:white;padding:22px;text-align:center}
+header h1{color:#e0b84f;margin:0;font-size:30px}
+header p{margin:7px 0 0}
+main{max-width:650px;margin:22px auto;padding:16px}
+.card{background:white;padding:20px;margin-bottom:16px;border-radius:13px;box-shadow:0 3px 12px #0001}
+h2{color:#14264a}
+input,select,button{width:100%;padding:13px;margin:7px 0;border-radius:7px;border:1px solid #ccd2dc;font-size:16px}
+button{background:#14264a;color:white;border:0;font-weight:bold}
+button.gold{background:#d9ad3d;color:#14264a}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav button{width:auto;flex:1}
+.hidden{display:none}
+.small{font-size:13px;color:#687386}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">MWAKIFY</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#services">Explore</a>
-<a href="#business">Businesses</a>
-<a href="#login" onclick="show('login')">Login</a>
-</nav>
+<h1>MWAKIFY</h1>
+<p>Your Name. Your Brand. Your Business.</p>
+<p>SHOP • SELL • GROW</p>
 </header>
 
-<div id="home">
-<div class="hero">
-<h1>Your Name. Your Brand. Your Business.</h1>
-<p>Discover businesses, shop products and grow your opportunities across East Africa.</p>
-<a class="btn" href="#services">Explore Marketplace</a>
-<button class="btn btn2" onclick="show('register')">Create Account</button>
-</div>
-
-<section id="services">
-<h2>Explore MWAKIFY</h2>
-<div class="grid">
-<div class="card"><div class="icon">🛍️</div><h3>Marketplace</h3><p>Discover products and services from businesses across Africa.</p></div>
-<div class="card"><div class="icon">🏪</div><h3>Business Accounts</h3><p>Register your business and showcase your products.</p></div>
-<div class="card"><div class="icon">💰</div><h3>Affiliate Marketing</h3><p>Join the affiliate programme and earn commissions on eligible referrals.</p></div>
-<div class="card"><div class="icon">🚚</div><h3>Delivery</h3><p>Connect customers, sellers and delivery services.</p></div>
-<div class="card"><div class="icon">💳</div><h3>Payments</h3><p>Explore mobile money, bank transfers and card payment options.</p></div>
-<div class="card"><div class="icon">🌍</div><h3>Across Africa</h3><p>Start with South Sudan, Uganda and Kenya.</p></div>
-</div>
+<main>
+<section id="welcome" class="card">
+<h2>Welcome to MWAKIFY</h2>
+<p>Shop, sell and grow your business across East Africa.</p>
+<button onclick="show('login')">Login</button>
+<button class="gold" onclick="show('signup')">Create Account</button>
 </section>
 
-<section id="business">
-<h2>Grow Your Business With MWAKIFY</h2>
-<div class="card">
-<p>Bring your business online. Create a business account, submit your application and wait for administrator approval.</p>
-<div class="actions"><button class="btn" onclick="show('register')">Get Started</button></div>
-</div>
+<section id="login" class="card hidden">
+<h2>Login</h2>
+<input id="loginEmail" type="email" placeholder="Email address">
+<input id="loginPassword" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<button class="gold" onclick="show('welcome')">Back</button>
 </section>
-</div>
 
-<div id="register">
-<div class="panel">
-<h2>Create Your Account</h2>
-<form onsubmit="demo(event)">
-<input id="fullname" placeholder="Full name" required>
-<select id="country" required>
-<option value="">Select country</option>
+<section id="signup" class="card hidden">
+<h2>Create your account</h2>
+<input id="fullName" placeholder="Full name">
+<select id="country">
+<option value="">Select your country</option>
 <option value="South Sudan">South Sudan (+211) - SSP</option>
 <option value="Uganda">Uganda (+256) - UGX</option>
 <option value="Kenya">Kenya (+254) - KES</option>
 </select>
-<input id="phone" type="tel" placeholder="Phone number" required>
-<input type="password" placeholder="Create password" required>
-<button class="btn" type="submit">Register</button>
-</form>
-<p class="small">Registration preview only. Account creation will be connected to the secure database.</p>
-<button class="btn btn2" onclick="show('home')">Back</button>
-</div>
-</div>
+<input id="phone" placeholder="Phone number">
+<input id="signupEmail" type="email" placeholder="Email address">
+<input id="signupPassword" type="password" placeholder="Create password (minimum 6 characters)">
+<button onclick="signup()">Create Account</button>
+<button class="gold" onclick="show('welcome')">Back</button>
+</section>
 
-<div id="login">
-<div class="panel">
-<h2>Welcome Back</h2>
-<form onsubmit="demo(event)">
-<input type="tel" placeholder="Phone number" required>
-<input type="password" placeholder="Password" required>
-<button class="btn" type="submit">Login</button>
-</form>
-<p class="small">Secure login will be enabled with the database integration.</p>
-<button class="btn btn2" onclick="show('home')">Back</button>
+<section id="market" class="hidden">
+<div class="card">
+<h2>Welcome to MWAKIFY Marketplace</h2>
+<nav>
+<button onclick="show('market')">Shop</button>
+<button onclick="show('profile')">My Profile</button>
+<button onclick="logout()">Logout</button>
+</nav>
 </div>
+<div class="card">
+<h2>Shop by category</h2>
+<p>Electronics • Fashion • Phones • Home • Beauty • Agriculture</p>
 </div>
+<div class="card">
+<h2>Products</h2>
+<div id="products">Products will appear here when sellers list them.</div>
+</div>
+</section>
 
-<footer>
-<strong>MWAKIFY</strong><br>
-Your Name. Your Brand. Your Business.<br>
-South Sudan | Uganda | Kenya<br>
-© 2026 MWAKIFY. All rights reserved.
-</footer>
+<section id="profile" class="card hidden">
+<h2>My Profile</h2>
+<div id="profileInfo"></div>
+<button onclick="show('business')">Apply for Business Account</button>
+<button class="gold" onclick="show('affiliate')">Join Affiliate Programme</button>
+<button onclick="show('market')">Back to Marketplace</button>
+</section>
+
+<section id="business" class="card hidden">
+<h2>Business Account Application</h2>
+<input id="businessName" placeholder="Business name">
+<input id="businessType" placeholder="Business type">
+<input id="businessLocation" placeholder="Business location">
+<button onclick="applyBusiness()">Submit Application</button>
+<button class="gold" onclick="show('profile')">Back</button>
+</section>
+
+<section id="affiliate" class="card hidden">
+<h2>Affiliate Programme</h2>
+<p>Apply to promote products and earn commissions on eligible sales.</p>
+<button onclick="applyAffiliate()">Submit Affiliate Application</button>
+<button class="gold" onclick="show('profile')">Back</button>
+</section>
+
+<div class="small">MWAKIFY marketplace. Secure account access powered by Supabase.</div>
+</main>
 
 <script>
+const SUPABASE_URL="https://xgdiotthwjvyrfmkjekc.supabase.co";
+const SUPABASE_KEY="sb_publishable_8QmGlpDszGBtAp4TCN-VXg_pK2SUD6X";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null;
+
 function show(id){
-document.getElementById('home').style.display=id==='home'?'block':'none';
-document.getElementById('register').style.display=id==='register'?'block':'none';
-document.getElementById('login').style.display=id==='login'?'block':'none';
-window.scrollTo(0,0);
+document.querySelectorAll("main > section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
 }
-function demo(e){
-e.preventDefault();
-alert('This is a website preview. Secure account services are not connected yet.');
+
+async function signup(){
+const name=document.getElementById("fullName").value.trim();
+const country=document.getElementById("country").value;
+const phone=document.getElementById("phone").value.trim();
+const email=document.getElementById("signupEmail").value.trim();
+const password=document.getElementById("signupPassword").value;
+if(!name||!country||!phone||!email||password.length<6){
+alert("Please complete all fields. Password must have at least 6 characters.");
+return;
 }
+const {data,error}=await db.auth.signUp({
+email,password,
+options:{data:{full_name:name,country,phone}}
+});
+if(error){alert(error.message);return;}
+alert("Account created. Check your email if confirmation is required, then log in.");
+show("login");
+}
+
+async function login(){
+const email=document.getElementById("loginEmail").value.trim();
+const password=document.getElementById("loginPassword").value;
+const {data,error}=await db.auth.signInWithPassword({email,password});
+if(error){alert(error.message);return;}
+currentUser=data.user;
+await openMarketplace();
+}
+
+async function openMarketplace(){
+show("market");
+await loadProducts();
+}
+
+async function loadProducts(){
+const box=document.getElementById("products");
+const {data,error}=await db.from("products").select("name,description,price,currency").limit(30);
+if(error){box.textContent="Product listings will be available after database setup.";return;}
+box.replaceChildren();
+if(!data.length){box.textContent="No products listed yet.";return;}
+data.forEach(p=>{
+const item=document.createElement("div");
+item.className="card";
+const title=document.createElement("h3");
+title.textContent=p.name;
+const description=document.createElement("p");
+description.textContent=p.description||"";
+const price=document.createElement("strong");
+price.textContent=(p.price??"") +" "+(p.currency||"");
+item.append(title,description,price);
+box.appendChild(item);
+});
+}
+
+async function openProfile(){
+const {data:{user}}=await db.auth.getUser();
+if(!user){show("welcome");return;}
+currentUser=user;
+const info=document.getElementById("profileInfo");
+info.textContent="Email: "+user.email+" | Account ID: "+user.id;
+show("profile");
+}
+
+async function applyBusiness(){
+const name=document.getElementById("businessName").value.trim();
+const type=document.getElementById("businessType").value.trim();
+const location=document.getElementById("businessLocation").value.trim();
+if(!name||!type||!location){alert("Complete all fields.");return;}
+const {data:{user}}=await db.auth.getUser();
+if(!user){alert("Please log in again.");return;}
+const {error}=await db.from("business_applications").insert({
+user_id:user.id,business_name:name,business_type:type,location:location,status:"pending"
+});
+if(error){alert("Application could not be submitted: "+error.message);return;}
+alert("Your business application has been submitted for admin approval.");
+show("profile");
+}
+
+async function applyAffiliate(){
+const {data:{user}}=await db.auth.getUser();
+if(!user){alert("Please log in again.");return;}
+const {error}=await db.from("affiliate_applications").insert({
+user_id:user.id,status:"pending"
+});
+if(error){alert("Application could not be submitted: "+error.message);return;}
+alert("Your affiliate application has been submitted for admin approval.");
+show("profile");
+}
+
+async function logout(){
+await db.auth.signOut();
+currentUser=null;
+show("welcome");
+}
+
+document.querySelector('#market nav button:nth-child(2)').onclick=openProfile;
+
+db.auth.getSession().then(({data})=>{
+if(data.session){currentUser=data.session.user;openMarketplace();}
+});
 </script>
 </body>
-  </html>
-  
+</html>
