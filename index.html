@@ -1,257 +1,218 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MWAKIFY - Shop Sell Grow</title>
+<meta name="theme-color" content="#102342">
+<title>MWAKIFY | Shop • Sell • Grow</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#17243b}
-header{background:#101e3b;color:white;padding:22px;text-align:center}
-header h1{color:#e0b84f;margin:0;font-size:30px}
-header p{margin:7px 0 0}
-main{max-width:650px;margin:22px auto;padding:16px}
-.card{background:white;padding:20px;margin-bottom:16px;border-radius:13px;box-shadow:0 3px 12px #0001}
-h2{color:#14264a}
-input,select,button{width:100%;padding:13px;margin:7px 0;border-radius:7px;border:1px solid #ccd2dc;font-size:16px}
-button{background:#14264a;color:white;border:0;font-weight:bold}
-button.gold{background:#d9ad3d;color:#14264a}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-nav button{width:auto;flex:1}
-.hidden{display:none}
-.small{font-size:13px;color:#687386}
+:root{--navy:#102342;--navy2:#19375f;--gold:#e2b84f;--ink:#17243a;--muted:#6d7889;--line:#e5e9ef;--bg:#f4f6f9;--white:#fff;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}a{color:inherit}
+.topbar{background:var(--navy);color:white;padding:13px 4%;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:25px;font-weight:900;letter-spacing:1px;color:var(--gold)}.brand small{display:block;color:#fff;font-size:9px;letter-spacing:2px;margin-top:3px}.top-actions{display:flex;gap:9px;align-items:center}.top-actions button{background:transparent;color:#fff;padding:9px 11px}.top-actions .goldbtn{background:var(--gold);color:var(--navy);border-radius:6px;font-weight:bold}
+.search-wrap{background:#fff;padding:14px 4%;border-bottom:1px solid var(--line);display:flex;gap:9px}.search-wrap input{flex:1;min-width:0;border:2px solid var(--gold);border-radius:6px;padding:12px}.search-wrap button{background:var(--gold);color:var(--navy);font-weight:bold;border-radius:6px;padding:0 20px}
+main{max-width:1200px;margin:20px auto;padding:0 16px 95px}.hidden{display:none!important}.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:17px}.muted{color:var(--muted)}.eyebrow{color:#9a741b;font-size:11px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase}.hero{background:linear-gradient(115deg,#102342,#244c78);color:white;border-radius:12px;padding:28px;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;align-items:center;overflow:hidden}.hero h1{font-size:clamp(25px,4vw,42px);margin:8px 0}.hero p{color:#e4eaf2;line-height:1.6;max-width:550px}.hero .hero-mark{font-size:76px;text-align:center;color:var(--gold);font-weight:900}.goldbtn{background:var(--gold);color:var(--navy);font-weight:bold;border-radius:6px;padding:12px 17px}.outlinebtn{background:white;border:1px solid var(--line);color:var(--navy);border-radius:6px;padding:11px 15px;font-weight:bold}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px}.section-head h2{font-size:20px;margin:0}.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.category{background:#fff;border:1px solid var(--line);border-radius:9px;padding:15px 8px;text-align:center;font-weight:bold}.category span{display:block;font-size:25px;margin-bottom:7px}.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.product{background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden}.product img{width:100%;height:160px;object-fit:cover;background:#edf0f4}.product .pbody{padding:12px}.product h3{font-size:15px;margin:0 0 8px;min-height:36px}.price{color:#a77710;font-size:18px;font-weight:800}.product .muted{font-size:12px;margin-top:7px}.empty{padding:25px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #cbd3de;border-radius:8px}
+.auth-shell{max-width:960px;margin:25px auto;display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 35px #10234218}.auth-side{background:linear-gradient(145deg,#102342,#244c78);color:white;padding:35px}.auth-side h1{color:var(--gold);font-size:34px}.auth-side p{line-height:1.7;color:#e5ebf3}.auth-form{padding:30px}.auth-form h2{margin-top:0}.field{margin:13px 0}.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #cfd6e0;border-radius:6px;background:white}.field textarea{min-height:90px;resize:vertical}.full{width:100%}.tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button{flex:1;padding:10px;border-radius:6px;background:#eef1f5;color:var(--navy);font-weight:bold}.tabs button.active{background:var(--navy);color:#fff}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:10;padding:7px 4%;box-shadow:0 -3px 15px #0000000a}.bottomnav button{flex:1;max-width:220px;background:transparent;color:#536075;padding:7px 4px;font-size:12px}.bottomnav button span{display:block;font-size:20px;margin-bottom:3px}.bottomnav button.active{color:#a77710;font-weight:bold}
+.profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.detail{background:#f6f8fb;padding:12px;border-radius:7px;overflow-wrap:anywhere}.detail b{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.notice{padding:12px;background:#fff8e7;border:1px solid #f0dfb1;border-radius:7px;color:#6c5317;font-size:13px;line-height:1.5}.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-mark{display:none}.categories{grid-template-columns:repeat(3,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}.auth-shell{grid-template-columns:1fr;margin:12px}.auth-side{padding:22px}.auth-side h1{font-size:28px}.auth-form{padding:22px}.topbar{padding:11px 4%}.top-actions button{padding:7px 5px;font-size:12px}.product img{height:130px}}
+@media(max-width:390px){.product-grid{grid-template-columns:1fr 1fr}.categories{gap:7px}.category{font-size:12px}}
 </style>
 </head>
 <body>
-<header>
-<h1>MWAKIFY</h1>
-<p>Your Name. Your Brand. Your Business.</p>
-<p>SHOP • SELL • GROW</p>
+<header class="topbar">
+  <div class="brand">MWAKIFY<small>SHOP • SELL • GROW</small></div>
+  <div class="top-actions">
+    <button id="headerLogin" onclick="showAuth('login')">Sign in</button>
+    <button id="headerSignup" class="goldbtn" onclick="showAuth('signup')">Join free</button>
+    <button id="headerLogout" class="hidden" onclick="logout()">Log out</button>
+  </div>
 </header>
+<div id="searchBar" class="search-wrap hidden">
+  <input id="searchInput" type="search" placeholder="Search products, suppliers and categories">
+  <button onclick="loadProducts()">Search</button>
+</div>
 
 <main>
-<section id="welcome" class="card">
-<h2>Welcome to MWAKIFY</h2>
-<p>Shop, sell and grow your business across East Africa.</p>
-<button onclick="show('login')">Login</button>
-<button class="gold" onclick="show('signup')">Create Account</button>
-</section>
+  <section id="authView">
+    <div class="auth-shell">
+      <div class="auth-side">
+        <div class="eyebrow">Your East African marketplace</div>
+        <h1>Discover more.<br>Trade smarter.</h1>
+        <p>Shop products, connect with businesses and grow across South Sudan, Uganda and Kenya.</p>
+        <p><b>Your Name. Your Brand. Your Business.</b></p>
+        <div style="font-size:13px;color:#d9e1ed">A marketplace built for buyers, sellers and affiliate partners.</div>
+      </div>
+      <div class="auth-form">
+        <div class="tabs"><button id="loginTab" class="active" onclick="showAuth('login')">Sign in</button><button id="signupTab" onclick="showAuth('signup')">Create account</button></div>
+        <div id="loginForm">
+          <h2>Welcome back</h2><p class="muted">Sign in to continue shopping on MWAKIFY.</p>
+          <div class="field"><label>Email address</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Enter your email"></div>
+          <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password"></div>
+          <button class="goldbtn full" onclick="login()">Sign in</button>
+          <p class="muted" style="font-size:13px">New to MWAKIFY? <a href="#" onclick="showAuth('signup');return false">Create an account</a></p>
+        </div>
+        <div id="signupForm" class="hidden">
+          <h2>Create your MWAKIFY account</h2><p class="muted">Join buyers and sellers across East Africa.</p>
+          <div class="field"><label>Full name</label><input id="fullName" autocomplete="name" placeholder="Your full name"></div>
+          <div class="field"><label>Country</label><select id="country"><option value="">Choose country</option><option>South Sudan</option><option>Uganda</option><option>Kenya</option></select></div>
+          <div class="field"><label>Phone number</label><input id="phone" type="tel" placeholder="Enter phone number"></div>
+          <div class="field"><label>Email address</label><input id="signupEmail" type="email" autocomplete="email" placeholder="Enter your email"></div>
+          <div class="field"><label>Create password</label><input id="signupPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div>
+          <button class="goldbtn full" onclick="signup()">Create account</button>
+          <p class="muted" style="font-size:13px">Already registered? <a href="#" onclick="showAuth('login');return false">Sign in</a></p>
+        </div>
+        <p id="authMessage" class="muted" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
 
-<section id="login" class="card hidden">
-<h2>Login</h2>
-<input id="loginEmail" type="email" placeholder="Email address">
-<input id="loginPassword" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<button class="gold" onclick="show('welcome')">Back</button>
-</section>
+  <section id="marketView" class="hidden">
+    <div class="hero">
+      <div><div class="eyebrow">MWAKIFY marketplace</div><h1>Find products. Meet suppliers. Grow your business.</h1><p>Explore goods from South Sudan, Uganda and Kenya. Discover trusted local businesses and new opportunities.</p><button class="goldbtn" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">Explore products</button></div>
+      <div class="hero-mark">M</div>
+    </div>
+    <div class="section-head"><h2>Shop by category</h2><span class="muted">Explore marketplace</span></div>
+    <div class="categories">
+      <button class="category" onclick="chooseCategory('Electronics')"><span>📱</span>Electronics</button>
+      <button class="category" onclick="chooseCategory('Fashion')"><span>👕</span>Fashion</button>
+      <button class="category" onclick="chooseCategory('Home')"><span>🏠</span>Home</button>
+      <button class="category" onclick="chooseCategory('Beauty')"><span>✨</span>Beauty</button>
+      <button class="category" onclick="chooseCategory('Agriculture')"><span>🌾</span>Agriculture</button>
+      <button class="category" onclick="chooseCategory('Other')"><span>🛍️</span>More goods</button>
+    </div>
+    <div class="section-head" id="productsSection"><h2>Featured products</h2><span class="muted">Latest listings</span></div>
+    <div id="products" class="product-grid"><div class="empty" style="grid-column:1/-1">Loading products…</div></div>
+    <div class="section-head"><h2>Sell on MWAKIFY</h2></div>
+    <div class="panel"><h3>Reach customers across East Africa</h3><p class="muted">Apply for a business account, then list your products after approval.</p><button class="goldbtn" onclick="openSection('businessView')">Apply as a seller</button></div>
+    <div class="panel"><h3>Earn with the affiliate programme</h3><p class="muted">Apply to promote eligible products and earn commissions when qualifying sales are completed.</p><button class="outlinebtn" onclick="openSection('affiliateView')">Learn more</button></div>
+  </section>
 
-<section id="signup" class="card hidden">
-<h2>Create your account</h2>
-<input id="fullName" placeholder="Full name">
-<select id="country">
-<option value="">Select your country</option>
-<option value="South Sudan">South Sudan (+211) - SSP</option>
-<option value="Uganda">Uganda (+256) - UGX</option>
-<option value="Kenya">Kenya (+254) - KES</option>
-</select>
-<input id="phone" placeholder="Phone number">
-<input id="signupEmail" type="email" placeholder="Email address">
-<input id="signupPassword" type="password" placeholder="Create password (minimum 6 characters)">
-<button onclick="signup()">Create Account</button>
-<button class="gold" onclick="show('welcome')">Back</button>
-</section>
+  <section id="businessView" class="panel hidden">
+    <button class="outlinebtn" onclick="openSection('marketView')">← Back to shopping</button>
+    <h2>Business account application</h2><p class="muted">Submit your business details for owner review.</p>
+    <div class="field"><label>Business name</label><input id="businessName" placeholder="Registered or trading name"></div>
+    <div class="field"><label>Business description</label><textarea id="businessDescription" placeholder="Describe your business and products"></textarea></div>
+    <div class="field"><label>Business category</label><input id="businessCategory" placeholder="e.g. Fashion, Electronics, Agriculture"></div>
+    <div class="field"><label>Business phone</label><input id="businessPhone" type="tel" placeholder="Business contact number"></div>
+    <button class="goldbtn" onclick="applyBusiness()">Submit application</button><p id="businessMessage" class="muted"></p>
+  </section>
 
-<section id="market" class="hidden">
-<div class="card">
-<h2>Welcome to MWAKIFY Marketplace</h2>
-<nav>
-<button onclick="show('market')">Shop</button>
-<button onclick="show('profile')">My Profile</button>
-<button onclick="logout()">Logout</button>
-</nav>
-</div>
-<div class="card">
-<h2>Shop by category</h2>
-<p>Electronics • Fashion • Phones • Home • Beauty • Agriculture</p>
-</div>
-<div class="card">
-<h2>Products</h2>
-<div id="products">Products will appear here when sellers list them.</div>
-</div>
-</section>
+  <section id="affiliateView" class="panel hidden">
+    <button class="outlinebtn" onclick="openSection('marketView')">← Back to shopping</button>
+    <h2>MWAKIFY Affiliate Programme</h2>
+    <p>Apply to promote eligible marketplace products and earn commissions on qualifying sales. Applications are reviewed before participation is activated.</p>
+    <div class="notice">Submitting an application does not guarantee approval or earnings. Commission tracking and payouts depend on the platform's completed payment and referral systems.</div><br>
+    <button class="goldbtn" onclick="applyAffiliate()">Apply to become an affiliate</button><p id="affiliateMessage" class="muted"></p>
+  </section>
 
-<section id="profile" class="card hidden">
-<h2>My Profile</h2>
-<div id="profileInfo"></div>
-<button onclick="show('business')">Apply for Business Account</button>
-<button class="gold" onclick="show('affiliate')">Join Affiliate Programme</button>
-<button onclick="show('market')">Back to Marketplace</button>
-</section>
-
-<section id="business" class="card hidden">
-<h2>Business Account Application</h2>
-<input id="businessName" placeholder="Business name">
-<input id="businessType" placeholder="Business type">
-<input id="businessLocation" placeholder="Business location">
-<button onclick="applyBusiness()">Submit Application</button>
-<button class="gold" onclick="show('profile')">Back</button>
-</section>
-
-<section id="affiliate" class="card hidden">
-<h2>Affiliate Programme</h2>
-<p>Apply to promote products and earn commissions on eligible sales.</p>
-<button onclick="applyAffiliate()">Submit Affiliate Application</button>
-<button class="gold" onclick="show('profile')">Back</button>
-</section>
-
-<div class="small">MWAKIFY marketplace. Secure account access powered by Supabase.</div>
+  <section id="profileView" class="panel hidden">
+    <h2>My Profile</h2><p class="muted">Your MWAKIFY account information.</p>
+    <div id="profileInfo" class="profile-grid"></div><br>
+    <button class="outlinebtn" onclick="openSection('businessView')">Business account application</button>
+    <button class="outlinebtn" onclick="openSection('affiliateView')">Affiliate programme</button>
+    <button class="outlinebtn" onclick="logout()">Sign out</button>
+  </section>
+  <section id="adminView" class="panel hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><div class="eyebrow">Restricted area</div><h2 style="margin:5px 0">Owner Admin Dashboard</h2><p class="muted">Review applications and marketplace listings.</p></div>
+      <button class="outlinebtn" onclick="loadAdmin()">Refresh</button>
+    </div>
+    <div class="notice">Owner access is checked against your Supabase user role. Admin lists and approval actions also require owner-only database policies. If a section reports a permission error, those database policies still need to be configured.</div>
+    <div class="section-head"><h2>Business applications</h2></div>
+    <div id="adminBusinesses" class="empty">Loading…</div>
+    <div class="section-head"><h2>Affiliate applications</h2></div>
+    <div id="adminAffiliates" class="empty">Loading…</div>
+    <div class="section-head"><h2>Product listings</h2></div>
+    <div id="adminProducts" class="empty">Loading…</div>
+    <p id="adminMessage" class="muted" aria-live="polite"></p>
+  </section>
+  <div class="footer">MWAKIFY · Your Name. Your Brand. Your Business.</div>
 </main>
+
+<nav id="bottomNav" class="bottomnav hidden">
+  <button id="navHome" class="active" onclick="openSection('marketView')"><span>⌂</span>Home</button>
+  <button id="navBusiness" onclick="openSection('businessView')"><span>▣</span>Business</button>
+  <button id="navAffiliate" onclick="openSection('affiliateView')"><span>↗</span>Affiliate</button>
+  <button id="navProfile" onclick="openProfile()"><span>♙</span>My Profile</button>
+  <button id="navAdmin" class="hidden" onclick="openAdmin()"><span>⚙</span>Admin</button>
+</nav>
 
 <script>
 const SUPABASE_URL="https://xgdiotthwjvyrfmkjekc.supabase.co";
 const SUPABASE_KEY="sb_publishable_8QmGlpDszGBtAp4TCN-VXg_pK2SUD6X";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null;
+let activeCategory="";
 
-function show(id){
-document.querySelectorAll("main > section").forEach(s=>s.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
+function setMessage(id,message){const el=document.getElementById(id);if(el)el.textContent=message;}
+function showAuth(which){
+ document.getElementById("authView").classList.remove("hidden");
+ ["marketView","businessView","affiliateView","profileView","adminView"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+ document.getElementById("searchBar").classList.add("hidden");
+ document.getElementById("bottomNav").classList.add("hidden");
+ document.getElementById("loginForm").classList.toggle("hidden",which!=="login");
+ document.getElementById("signupForm").classList.toggle("hidden",which!=="signup");
+ document.getElementById("loginTab").classList.toggle("active",which==="login");
+ document.getElementById("signupTab").classList.toggle("active",which==="signup");
+ setMessage("authMessage","");
 }
-
+function openSection(id){
+ if(!currentUser){showAuth("login");return;}
+ ["authView","marketView","businessView","affiliateView","profileView","adminView"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.getElementById("searchBar").classList.toggle("hidden",id!=="marketView");
+ document.getElementById("bottomNav").classList.remove("hidden");
+ ["navHome","navBusiness","navAffiliate","navProfile","navAdmin"].forEach(x=>document.getElementById(x).classList.remove("active"));
+ const navMap={marketView:"navHome",businessView:"navBusiness",affiliateView:"navAffiliate",profileView:"navProfile",adminView:"navAdmin"};
+ if(navMap[id])document.getElementById(navMap[id]).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
 async function signup(){
-const name=document.getElementById("fullName").value.trim();
-const country=document.getElementById("country").value;
-const phone=document.getElementById("phone").value.trim();
-const email=document.getElementById("signupEmail").value.trim();
-const password=document.getElementById("signupPassword").value;
-if(!name||!country||!phone||!email||password.length<6){
-alert("Please complete all fields. Password must have at least 6 characters.");
-return;
+ const name=document.getElementById("fullName").value.trim();
+ const country=document.getElementById("country").value;
+ const phone=document.getElementById("phone").value.trim();
+ const email=document.getElementById("signupEmail").value.trim();
+ const password=document.getElementById("signupPassword").value;
+ if(!name||!country||!phone||!email||password.length<6){setMessage("authMessage","Complete all fields. Password must contain at least 6 characters.");return;}
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,country,phone}}});
+ if(error){setMessage("authMessage",error.message);return;}
+ setMessage("authMessage","Account created. Check your email if confirmation is required, then sign in.");
+ showAuth("login");
 }
-const {data,error}=await db.auth.signUp({
-email,password,
-options:{data:{full_name:name,country,phone}}
-});
-if(error){alert(error.message);return;}
-alert("Account created. Check your email if confirmation is required, then log in.");
-show("login");
-}
-
 async function login(){
-const email=document.getElementById("loginEmail").value.trim();
-const password=document.getElementById("loginPassword").value;
-const {data,error}=await db.auth.signInWithPassword({email,password});
-if(error){alert(error.message);return;}
-currentUser=data.user;
-await openMarketplace();
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ if(!email||!password){setMessage("authMessage","Enter your email and password.");return;}
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){setMessage("authMessage",error.message);return;}
+ currentUser=data.user;
+ await enterMarketplace();
 }
-
-async function openMarketplace(){
-show("market");
-await loadProducts();
+async function enterMarketplace(){
+ document.getElementById("headerLogin").classList.add("hidden");
+ document.getElementById("headerSignup").classList.add("hidden");
+ document.getElementById("headerLogout").classList.remove("hidden");
+ const owner=await checkOwner();
+ document.getElementById("navAdmin").classList.toggle("hidden",!owner);
+ openSection("marketView");
+ await loadProducts();
 }
-
+function chooseCategory(category){activeCategory=category;document.getElementById("searchInput").value=category;loadProducts();}
 async function loadProducts(){
-const box=document.getElementById("products");
-const {data,error}=await db.from("products").select("name,description,price,currency").limit(30);
-if(error){box.textContent="Product listings will be available after database setup.";return;}
-box.replaceChildren();
-if(!data.length){box.textContent="No products listed yet.";return;}
-data.forEach(p=>{
-const item=document.createElement("div");
-item.className="card";
-const title=document.createElement("h3");
-title.textContent=p.name;
-const description=document.createElement("p");
-description.textContent=p.description||"";
-const price=document.createElement("strong");
-price.textContent=(p.price??"") +" "+(p.currency||"");
-item.append(title,description,price);
-box.appendChild(item);
-});
-}
-
-
-async function openProfile(){
-const {data:{user},error}=await db.auth.getUser();
-if(error||!user){show("welcome");return;}
-currentUser=user;
-
-const meta=user.user_metadata||{};
-const {data:profile}=await db.from("profiles")
-.select("country,currency")
-.eq("id",user.id)
-.maybeSingle();
-
-const country=profile?.country||meta.country||"Not set";
-const currencies={"South Sudan":"SSP","Uganda":"UGX","Kenya":"KES"};
-const currency=profile?.currency||currencies[country]||"Not set";
-
-const info=document.getElementById("profileInfo");
-if(!info){alert("Profile display area not found.");return;}
-
-info.replaceChildren();
-
-const details=[
-["Full name",meta.full_name||"Not provided"],
-["Email",user.email||"Not provided"],
-["Phone number",user.phone||meta.phone||"Not provided"],
-["Country",country],
-["Currency",currency],
-["Account ID",user.id]
-];
-
-details.forEach(([label,value])=>{
-const p=document.createElement("p");
-const strong=document.createElement("strong");
-strong.textContent=label+": ";
-p.append(strong,document.createTextNode(value));
-info.appendChild(p);
-});
-
-show("profile");
-                                         }
-  
-
-async function applyBusiness(){
-const name=document.getElementById("businessName").value.trim();
-const type=document.getElementById("businessType").value.trim();
-const location=document.getElementById("businessLocation").value.trim();
-if(!name||!type||!location){alert("Complete all fields.");return;}
-const {data:{user}}=await db.auth.getUser();
-if(!user){alert("Please log in again.");return;}
-const {error}=await db.from("business_applications").insert({
-user_id:user.id,business_name:name,business_type:type,location:location,status:"pending"
-});
-if(error){alert("Application could not be submitted: "+error.message);return;}
-alert("Your business application has been submitted for admin approval.");
-show("profile");
-}
-
-async function applyAffiliate(){
-const {data:{user}}=await db.auth.getUser();
-if(!user){alert("Please log in again.");return;}
-const {error}=await db.from("affiliate_applications").insert({
-user_id:user.id,status:"pending"
-});
-if(error){alert("Application could not be submitted: "+error.message);return;}
-alert("Your affiliate application has been submitted for admin approval.");
-show("profile");
-}
-
-async function logout(){
-await db.auth.signOut();
-currentUser=null;
-show("welcome");
-}
-
-document.querySelector('#market nav button:nth-child(2)').onclick=openProfile;
-
-db.auth.getSession().then(({data})=>{
-if(data.session){currentUser=data.session.user;openMarketplace();}
-});
-</script>
-</body>
-</html>
+ const box=document.getElementById("products");
+ if(!box)return;
+ box.innerHTML='<div class="empty" style="grid-column:1/-1">Loading products…</div>';
+ const term=(document.getElementById("searchInput")?.value||"").trim();
+ let query=db.from("products").select("product_name,description,price,currency,image_url,business_id").eq("status","approved").order("created_at",{ascending:false}).limit(40);
+ if(term)query=query.ilike("product_name","%"+term+"%");
+ const {data,error}=await query;
+ if(error){box.innerHTML='<div class="empty" style="grid-column:1/-1">Products could not be loaded yet. Please check product table permissions and approved listings.</div>';return;}
+ if(!data||data.length===0){box.innerHTML='<div class="empty" style="grid-column:1/-1">No approved products found yet. Products will appear here when sellers are approved and list their goods.</div>';return;}
+ box.replaceChildren();
+ data.forEach(p=>{
+  const card=document.createElement("article");card.className="product";
+  if(p.image_url){const img=document.createElement("img");img.src=p.image_url;img.alt=p.product_name||"Product";img.loading="lazy";img.onerror=()=>{img.style.display="none";};card.appendChild(img);}
+  const body=document.createElement("div");body.className="pbody";
+  const title=document.createElement("h3");title.textContent=p.product_name||"Product";
+  const price=document.createElement("div");price.className="price";price.textContent=(p.price??"Price on request")+" "+(p.currency||
