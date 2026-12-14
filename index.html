@@ -173,14 +173,47 @@ box.appendChild(item);
 });
 }
 
+
 async function openProfile(){
-const {data:{user}}=await db.auth.getUser();
-if(!user){show("welcome");return;}
+const {data:{user},error}=await db.auth.getUser();
+if(error||!user){show("welcome");return;}
 currentUser=user;
+
+const meta=user.user_metadata||{};
+const {data:profile}=await db.from("profiles")
+.select("country,currency")
+.eq("id",user.id)
+.maybeSingle();
+
+const country=profile?.country||meta.country||"Not set";
+const currencies={"South Sudan":"SSP","Uganda":"UGX","Kenya":"KES"};
+const currency=profile?.currency||currencies[country]||"Not set";
+
 const info=document.getElementById("profileInfo");
-info.textContent="Email: "+user.email+" | Account ID: "+user.id;
+if(!info){alert("Profile display area not found.");return;}
+
+info.replaceChildren();
+
+const details=[
+["Full name",meta.full_name||"Not provided"],
+["Email",user.email||"Not provided"],
+["Phone number",user.phone||meta.phone||"Not provided"],
+["Country",country],
+["Currency",currency],
+["Account ID",user.id]
+];
+
+details.forEach(([label,value])=>{
+const p=document.createElement("p");
+const strong=document.createElement("strong");
+strong.textContent=label+": ";
+p.append(strong,document.createTextNode(value));
+info.appendChild(p);
+});
+
 show("profile");
-}
+                                         }
+  
 
 async function applyBusiness(){
 const name=document.getElementById("businessName").value.trim();
