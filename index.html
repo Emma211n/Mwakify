@@ -269,6 +269,90 @@ button {
 }
 </style>
 
+<section style="padding:15px;">
+  <div id="paymentSection" style="background:white;padding:16px;border-radius:9px;display:none;">
+
+    <h3>Choose Payment Method</h3>
+    <p style="margin:10px 0;color:#666;">
+      Advertising fee: <b>50,000 SSP</b>
+    </p>
+
+    <label class="payment-option">
+      <input type="radio" name="payment" value="MTN MoMo">
+      <span>🟡 MTN Mobile Money</span>
+    </label>
+
+    <label class="payment-option">
+      <input type="radio" name="payment" value="Digitel">
+      <span>📱 Digitel</span>
+    </label>
+
+    <label class="payment-option">
+      <input type="radio" name="payment" value="KCB Bank Transfer">
+      <span>🏦 KCB South Sudan Bank Transfer</span>
+    </label>
+
+    <div id="bankReceipt" style="display:none;margin-top:15px;">
+      <label>Upload KCB transfer receipt</label>
+      <input type="file" accept="image/*,application/pdf">
+    </div>
+
+    <button onclick="confirmPaymentMethod()"
+      style="background:#102b4e;color:white;padding:13px;width:100%;border:0;border-radius:6px;margin-top:15px;">
+      Continue
+    </button>
+
+    <p id="paymentMessage" style="margin-top:12px;"></p>
+  </div>
+</section>
+
+<style>
+.payment-option {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:15px;
+  border:1px solid #ddd;
+  margin-top:10px;
+  border-radius:7px;
+  cursor:pointer;
+}
+</style>
+
+<script>
+document.querySelectorAll('input[name="payment"]').forEach(option => {
+  option.addEventListener('change', function() {
+    document.getElementById('bankReceipt').style.display =
+      this.value === 'KCB Bank Transfer' ? 'block' : 'none';
+  });
+});
+
+function confirmPaymentMethod() {
+  const selected = document.querySelector('input[name="payment"]:checked');
+
+  if (!selected) {
+    document.getElementById('paymentMessage').textContent =
+      "Please select a payment method.";
+    return;
+  }
+
+  if (selected.value === "KCB Bank Transfer") {
+    const receipt = document.querySelector('#bankReceipt input[type="file"]');
+
+    if (!receipt.files.length) {
+      document.getElementById('paymentMessage').textContent =
+        "Please upload your bank transfer receipt.";
+      return;
+    }
+  }
+
+  document.getElementById('paymentMessage').textContent =
+    "Payment method selected: " + selected.value +
+    ". Payment verification will be required.";
+}
+</script>
+
+
 <script>
 function submitAdvert(event) {
   event.preventDefault();
