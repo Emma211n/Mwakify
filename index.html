@@ -112,13 +112,65 @@ function activateMenu(button) {
   <p>Your favourite products will appear here.</p>
 </div>
 
+
 <div id="sellPage" class="tab-page" style="display:none">
-  <h2>Sell on MWAKIFY</h2>
-  <p>Start advertising your products.</p>
-  <button onclick="alert('Product posting form coming next!')">
-    POST AN AD
-  </button>
+
+  <h2>Post an Advertisement</h2>
+  <p>Reach thousands of potential customers on MWAKIFY.</p>
+
+  <form id="productForm">
+
+    <label>Product Name</label>
+    <input type="text" id="productName"
+      placeholder="Enter product name" required>
+
+    <label>Category</label>
+    <select id="productCategory" required>
+      <option value="">Select category</option>
+      <option>Phones</option>
+      <option>Electronics</option>
+      <option>Vehicles</option>
+      <option>Fashion</option>
+      <option>Property</option>
+      <option>Furniture</option>
+      <option>Agriculture</option>
+      <option>Beauty</option>
+      <option>Other</option>
+    </select>
+
+    <label>Price</label>
+    <input type="number" id="productPrice"
+      placeholder="Enter price" min="0" required>
+
+    <label>Currency</label>
+    <select id="productCurrency">
+      <option value="SSP">SSP</option>
+      <option value="UGX">UGX</option>
+      <option value="KES">KES</option>
+      <option value="USD">USD</option>
+    </select>
+
+    <label>Product Location</label>
+    <input type="text" id="productLocation"
+      placeholder="Enter town or city" required>
+
+    <label>Product Description</label>
+    <textarea id="productDescription"
+      placeholder="Describe your product..."
+      rows="4" required></textarea>
+
+    <label>Product Photos</label>
+    <input type="file" id="productPhoto"
+      accept="image/*" multiple required>
+
+    <button type="submit">PUBLISH ADVERTISEMENT</button>
+
+  </form>
+
+  <p id="productMessage"></p>
+
 </div>
+
 
 <div id="messagesPage" class="tab-page" style="display:none">
   <h2>Messages</h2>
