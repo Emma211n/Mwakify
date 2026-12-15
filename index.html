@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b4e">
-<title>MWAKIFY - South Sudan Marketplace</title>
+
+<title>MWAKIFY | South Sudan</title>
 
 <style>
 * {
@@ -16,42 +17,117 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #f5f6f8;
+  background: #f3f5f8;
   color: #222;
 }
 
 header {
   background: #102b4e;
   color: white;
-  padding: 16px;
+  text-align: center;
+  padding: 35px 15px;
 }
 
 .logo {
-  color: #e5b84b;
-  font-size: 27px;
+  color: #16a34a;
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+header p {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.container {
+  max-width: 430px;
+  margin: 25px auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+}
+
+h2 {
+  text-align: center;
+  color: #102b4e;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin: 14px 0 7px;
+  font-size: 14px;
   font-weight: bold;
 }
 
-.tagline {
-  font-size: 12px;
-  margin-top: 4px;
-}
-
-.search-area {
-  padding: 15px;
-  background: white;
-}
-
-.search-area input {
+input {
   width: 100%;
   padding: 13px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+  border: 1px solid #d5d9df;
+  border-radius: 7px;
   font-size: 15px;
+  outline: none;
 }
 
-button {
+input:focus {
+  border-color: #102b4e;
+}
+
+.main-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 22px;
+  background: #102b4e;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: bold;
   cursor: pointer;
+}
+
+.switch {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.switch a {
+  color: #16a34a;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+#registerPage {
+  display: none;
+}
+
+.message {
+  margin-top: 15px;
+  font-size: 14px;
+  text-align: center;
+  color: #b00020;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+  font-size: 12px;
 }
 </style>
 </head>
@@ -60,354 +136,154 @@ button {
 
 <header>
   <div class="logo">MWAKIFY</div>
-  <div class="tagline">SOUTH SUDAN MARKETPLACE</div>
+  <p>YOUR NAME. YOUR BRAND. YOUR BUSINESS.</p>
+  <p>South Sudan Marketplace</p>
 </header>
 
-<div class="search-area">
-  <input type="search"
-  placeholder="Search for anything in South Sudan...">
+<main class="container">
 
-</div>
+<section class="card" id="loginPage">
 
-<section style="padding:15px;">
-  <h3>Explore Categories</h3>
+  <h2>Welcome Back</h2>
 
-  <div class="categories">
-    <button>📱 Phones</button>
-    <button>🚗 Vehicles</button>
-    <button>💻 Electronics</button>
-    <button>👗 Fashion</button>
-    <button>🏠 Property</button>
-    <button>🪑 Furniture</button>
-    <button>🌾 Agriculture</button>
-    <button>🔧 Services</button>
-  </div>
-</section>
-
-<style>
-.categories {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 15px;
-}
-
-.categories button {
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 7px;
-  padding: 17px 8px;
-  font-size: 15px;
-  text-align: left;
-}
-</style>
-
-</body>
-<section style="padding:15px;">
-  <h3 style="margin-bottom:15px;">Latest Products</h3>
-
-  <div class="products">
-
-    <div class="product">
-      <div class="product-photo">📱</div>
-      <div class="product-info">
-        <h4>Smartphones</h4>
-        <p class="price">Price: Contact seller</p>
-        <p>Juba, South Sudan</p>
-        <small>New advert</small>
-      </div>
-    </div>
-
-    <div class="product">
-      <div class="product-photo">💻</div>
-      <div class="product-info">
-        <h4>Laptop Computers</h4>
-        <p class="price">Price: Contact seller</p>
-        <p>Juba, South Sudan</p>
-        <small>New advert</small>
-      </div>
-    </div>
-
-    <div class="product">
-      <div class="product-photo">🚗</div>
-      <div class="product-info">
-        <h4>Cars and Vehicles</h4>
-        <p class="price">Price: Contact seller</p>
-        <p>South Sudan</p>
-        <small>New advert</small>
-      </div>
-    </div>
-
-    <div class="product">
-      <div class="product-photo">🪑</div>
-      <div class="product-info">
-        <h4>Furniture</h4>
-        <p class="price">Price: Contact seller</p>
-        <p>South Sudan</p>
-        <small>New advert</small>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<style>
-.products {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.product {
-  background: white;
-  border: 1px solid #e5e5e5;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.product-photo {
-  height: 125px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #edf0f4;
-  font-size: 55px;
-}
-
-.product-info {
-  padding: 10px;
-}
-
-.product-info h4 {
-  font-size: 15px;
-  margin-bottom: 8px;
-}
-
-.product-info p {
-  font-size: 12px;
-  margin-bottom: 6px;
-}
-
-.price {
-  color: #bd851a;
-  font-weight: bold;
-}
-
-.product-info small {
-  color: #16834a;
-}
-</style>
-  
-</html>
-
-<section style="padding:15px;">
-  <h3>Sell on MWAKIFY</h3>
-  <p style="margin:8px 0 15px;color:#666;">
-    Advertise your products across South Sudan.
+  <p class="subtitle">
+    Sign in to your MWAKIFY account
   </p>
 
-  <button onclick="document.getElementById('advertForm').style.display='block'"
-  style="background:#102b4e;color:white;padding:14px;width:100%;border:0;border-radius:6px;font-size:16px;">
-    + POST AN ADVERT
-  </button>
+  <form id="loginForm">
 
-  <div id="advertForm" style="display:none;background:white;padding:15px;margin-top:15px;border-radius:8px;">
+    <label>Phone Number</label>
+    <input
+      type="tel"
+      id="loginPhone"
+      placeholder="+211 9XX XXX XXX"
+      required
+    >
 
-    <h3>Post your product</h3>
+    <label>Password</label>
+    <input
+      type="password"
+      id="loginPassword"
+      placeholder="Enter your password"
+      required
+    >
 
-    <form onsubmit="submitAdvert(event)">
-      <label>Product name</label>
-      <input id="productName" required placeholder="Enter product name">
-
-      <label>Product price (SSP)</label>
-      <input id="productPrice" type="number" min="1" required placeholder="Enter price">
-
-      <label>Product description</label>
-      <textarea id="productDescription" required placeholder="Describe your product"></textarea>
-
-      <label>Product photo</label>
-      <input id="productPhoto" type="file" accept="image/*" required>
-
-      <label>Your location</label>
-      <input id="sellerLocation" required placeholder="e.g. Juba">
-
-      <label>Phone number</label>
-      <input id="sellerPhone" type="tel" required placeholder="+211">
-
-      <p style="margin:15px 0;font-weight:bold;color:#b17b12;">
-        Advertising fee: 50,000 SSP / 7 days
-      </p>
-
-      <button type="submit" style="background:#d6a52d;color:#102b4e;padding:13px;width:100%;border:0;border-radius:6px;font-weight:bold;">
-        Continue to payment
-      </button>
-    </form>
-
-    <p id="advertMessage" style="margin-top:12px;"></p>
-  </div>
-</section>
-
-<style>
-#advertForm label {
-  display:block;
-  margin-top:12px;
-  font-weight:bold;
-}
-
-#advertForm input,
-#advertForm textarea {
-  width:100%;
-  padding:12px;
-  margin-top:6px;
-  border:1px solid #ddd;
-  border-radius:5px;
-  font-size:15px;
-}
-
-#advertForm textarea {
-  min-height:90px;
-}
-</style>
-
-<section style="padding:15px;">
-  <div id="paymentSection" style="background:white;padding:16px;border-radius:9px;display:none;">
-
-    <h3>Choose Payment Method</h3>
-    <p style="margin:10px 0;color:#666;">
-      Advertising fee: <b>50,000 SSP</b>
-    </p>
-
-    <label class="payment-option">
-      <input type="radio" name="payment" value="MTN MoMo">
-      <span>🟡 MTN Mobile Money</span>
-    </label>
-
-    <label class="payment-option">
-      <input type="radio" name="payment" value="Digitel">
-      <span>📱 Digitel</span>
-    </label>
-
-    <label class="payment-option">
-      <input type="radio" name="payment" value="KCB Bank Transfer">
-      <span>🏦 KCB South Sudan Bank Transfer</span>
-    </label>
-
-    <div id="bankReceipt" style="display:none;margin-top:15px;">
-      <label>Upload KCB transfer receipt</label>
-      <input type="file" accept="image/*,application/pdf">
-    </div>
-
-    <button onclick="confirmPaymentMethod()"
-      style="background:#102b4e;color:white;padding:13px;width:100%;border:0;border-radius:6px;margin-top:15px;">
-      Continue
+    <button class="main-btn" type="submit">
+      SIGN IN
     </button>
 
-    <p id="paymentMessage" style="margin-top:12px;"></p>
+  </form>
+
+  <div class="switch">
+    Don't have an account?
+    <a onclick="showRegister()">Create Account</a>
   </div>
+
+  <div class="message" id="loginMessage"></div>
+
 </section>
 
-<style>
-.payment-option {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:15px;
-  border:1px solid #ddd;
-  margin-top:10px;
-  border-radius:7px;
-  cursor:pointer;
-}
-</style>
+<section class="card" id="registerPage">
+
+  <h2>Create Account</h2>
+
+  <p class="subtitle">
+    Join MWAKIFY South Sudan
+  </p>
+
+  <form id="registerForm">
+
+    <label>Full Name</label>
+    <input
+      type="text"
+      id="fullName"
+      placeholder="Enter your full name"
+      required
+    >
+
+    <label>Phone Number</label>
+    <input
+      type="tel"
+      id="registerPhone"
+      placeholder="+211 9XX XXX XXX"
+      required
+    >
+
+    <label>Create Password</label>
+    <input
+      type="password"
+      id="registerPassword"
+      placeholder="At least 8 characters"
+      minlength="8"
+      required
+    >
+
+    <label>Confirm Password</label>
+    <input
+      type="password"
+      id="confirmPassword"
+      placeholder="Confirm your password"
+      minlength="8"
+      required
+    >
+
+    <button class="main-btn" type="submit">
+      CREATE ACCOUNT
+    </button>
+
+  </form>
+
+  <div class="switch">
+    Already have an account?
+    <a onclick="showLogin()">Sign In</a>
+  </div>
+
+  <div class="message" id="registerMessage"></div>
+
+</section>
+
+</main>
+
+<footer>
+  © 2026 MWAKIFY South Sudan. All rights reserved.
+</footer>
 
 <script>
-document.querySelectorAll('input[name="payment"]').forEach(option => {
-  option.addEventListener('change', function() {
-    document.getElementById('bankReceipt').style.display =
-      this.value === 'KCB Bank Transfer' ? 'block' : 'none';
-  });
+
+function showRegister() {
+  document.getElementById("loginPage").style.display = "none";
+  document.getElementById("registerPage").style.display = "block";
+}
+
+function showLogin() {
+  document.getElementById("registerPage").style.display = "none";
+  document.getElementById("loginPage").style.display = "block";
+}
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  document.getElementById("loginMessage").textContent =
+    "Login authentication will be connected in the next step.";
 });
 
-function confirmPaymentMethod() {
-  const selected = document.querySelector('input[name="payment"]:checked');
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+  e.preventDefault();
 
-  if (!selected) {
-    document.getElementById('paymentMessage').textContent =
-      "Please select a payment method.";
+  const password = document.getElementById("registerPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+
+  if (password !== confirm) {
+    document.getElementById("registerMessage").textContent =
+      "Passwords do not match.";
     return;
   }
 
-  if (selected.value === "KCB Bank Transfer") {
-    const receipt = document.querySelector('#bankReceipt input[type="file"]');
+  document.getElementById("registerMessage").textContent =
+    "Registration interface ready. Secure account creation will be connected next.";
+});
 
-    if (!receipt.files.length) {
-      document.getElementById('paymentMessage').textContent =
-        "Please upload your bank transfer receipt.";
-      return;
-    }
-  }
-
-  document.getElementById('paymentMessage').textContent =
-    "Payment method selected: " + selected.value +
-    ". Payment verification will be required.";
-}
 </script>
 
-
-<script>
-
-function submitAdvert(event) {
-  event.preventDefault();
-
-  const payment = document.getElementById("paymentSection");
-
-  payment.style.display = "block";
-
-  document.getElementById("advertMessage").textContent =
-    "Your advert details are ready. Choose a payment method below.";
-
-  payment.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-}
-  
-
-<section style="padding:15px;">
-  <h3>My Account</h3>
-
-  <div style="background:white;padding:16px;border-radius:9px;margin-top:12px;">
-
-    <h4>Seller Dashboard</h4>
-    <p style="color:#666;margin:10px 0;">
-      Manage your MWAKIFY advertisements.
-    </p>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-
-      <div style="background:#edf2f8;padding:15px;border-radius:7px;">
-        <h2 id="totalAdverts">0</h2>
-        <small>My Adverts</small>
-      </div>
-
-      <div style="background:#fff4d9;padding:15px;border-radius:7px;">
-        <h2>7 days</h2>
-        <small>Advert duration</small>
-      </div>
-
-    </div>
-
-    <button onclick="document.getElementById('advertForm').style.display='block';document.getElementById('advertForm').scrollIntoView({behavior:'smooth'});"
-      style="background:#102b4e;color:white;padding:13px;width:100%;border:0;border-radius:6px;margin-top:15px;">
-      + Post New Advert
-    </button>
-
-    <div style="margin-top:20px;">
-      <h4>My Advertisements</h4>
-      <p style="color:#777;margin-top:8px;">
-        Your submitted adverts will appear here after we connect the database.
-      </p>
-    </div>
-
-  </div>
-</section>
-  
+</body>
+</html>
