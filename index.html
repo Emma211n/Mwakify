@@ -66,6 +66,41 @@ button {
 <div class="search-area">
   <input type="search"
   placeholder="Search for anything in South Sudan...">
+
 </div>
+
+<section style="padding:15px;">
+  <h3>Explore Categories</h3>
+
+  <div class="categories">
+    <button>📱 Phones</button>
+    <button>🚗 Vehicles</button>
+    <button>💻 Electronics</button>
+    <button>👗 Fashion</button>
+    <button>🏠 Property</button>
+    <button>🪑 Furniture</button>
+    <button>🌾 Agriculture</button>
+    <button>🔧 Services</button>
+  </div>
+</section>
+
+<style>
+.categories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.categories button {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  padding: 17px 8px;
+  font-size: 15px;
+  text-align: left;
+}
+</style>
+
 </body>
 </html>
