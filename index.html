@@ -371,3 +371,43 @@ function submitAdvert(event) {
   });
 }
   
+
+<section style="padding:15px;">
+  <h3>My Account</h3>
+
+  <div style="background:white;padding:16px;border-radius:9px;margin-top:12px;">
+
+    <h4>Seller Dashboard</h4>
+    <p style="color:#666;margin:10px 0;">
+      Manage your MWAKIFY advertisements.
+    </p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+
+      <div style="background:#edf2f8;padding:15px;border-radius:7px;">
+        <h2 id="totalAdverts">0</h2>
+        <small>My Adverts</small>
+      </div>
+
+      <div style="background:#fff4d9;padding:15px;border-radius:7px;">
+        <h2>7 days</h2>
+        <small>Advert duration</small>
+      </div>
+
+    </div>
+
+    <button onclick="document.getElementById('advertForm').style.display='block';document.getElementById('advertForm').scrollIntoView({behavior:'smooth'});"
+      style="background:#102b4e;color:white;padding:13px;width:100%;border:0;border-radius:6px;margin-top:15px;">
+      + Post New Advert
+    </button>
+
+    <div style="margin-top:20px;">
+      <h4>My Advertisements</h4>
+      <p style="color:#777;margin-top:8px;">
+        Your submitted adverts will appear here after we connect the database.
+      </p>
+    </div>
+
+  </div>
+</section>
+  
