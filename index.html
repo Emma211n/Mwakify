@@ -354,10 +354,20 @@ function confirmPaymentMethod() {
 
 
 <script>
+
 function submitAdvert(event) {
   event.preventDefault();
 
+  const payment = document.getElementById("paymentSection");
+
+  payment.style.display = "block";
+
   document.getElementById("advertMessage").textContent =
-    "Advert details entered. Payment integration and admin approval are the next steps.";
+    "Your advert details are ready. Choose a payment method below.";
+
+  payment.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
-</script>
+  
