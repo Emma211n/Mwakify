@@ -199,3 +199,81 @@ button {
 </style>
   
 </html>
+
+<section style="padding:15px;">
+  <h3>Sell on MWAKIFY</h3>
+  <p style="margin:8px 0 15px;color:#666;">
+    Advertise your products across South Sudan.
+  </p>
+
+  <button onclick="document.getElementById('advertForm').style.display='block'"
+  style="background:#102b4e;color:white;padding:14px;width:100%;border:0;border-radius:6px;font-size:16px;">
+    + POST AN ADVERT
+  </button>
+
+  <div id="advertForm" style="display:none;background:white;padding:15px;margin-top:15px;border-radius:8px;">
+
+    <h3>Post your product</h3>
+
+    <form onsubmit="submitAdvert(event)">
+      <label>Product name</label>
+      <input id="productName" required placeholder="Enter product name">
+
+      <label>Product price (SSP)</label>
+      <input id="productPrice" type="number" min="1" required placeholder="Enter price">
+
+      <label>Product description</label>
+      <textarea id="productDescription" required placeholder="Describe your product"></textarea>
+
+      <label>Product photo</label>
+      <input id="productPhoto" type="file" accept="image/*" required>
+
+      <label>Your location</label>
+      <input id="sellerLocation" required placeholder="e.g. Juba">
+
+      <label>Phone number</label>
+      <input id="sellerPhone" type="tel" required placeholder="+211">
+
+      <p style="margin:15px 0;font-weight:bold;color:#b17b12;">
+        Advertising fee: 50,000 SSP / 7 days
+      </p>
+
+      <button type="submit" style="background:#d6a52d;color:#102b4e;padding:13px;width:100%;border:0;border-radius:6px;font-weight:bold;">
+        Continue to payment
+      </button>
+    </form>
+
+    <p id="advertMessage" style="margin-top:12px;"></p>
+  </div>
+</section>
+
+<style>
+#advertForm label {
+  display:block;
+  margin-top:12px;
+  font-weight:bold;
+}
+
+#advertForm input,
+#advertForm textarea {
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border:1px solid #ddd;
+  border-radius:5px;
+  font-size:15px;
+}
+
+#advertForm textarea {
+  min-height:90px;
+}
+</style>
+
+<script>
+function submitAdvert(event) {
+  event.preventDefault();
+
+  document.getElementById("advertMessage").textContent =
+    "Advert details entered. Payment integration and admin approval are the next steps.";
+}
+</script>
