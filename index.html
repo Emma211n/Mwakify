@@ -73,3 +73,11 @@
 #homePage {
   padding-bottom: 85px;
 }
+
+function activateMenu(button) {
+  document.querySelectorAll('.menu-item').forEach(item => {
+    item.classList.remove('active');
+  });
+
+  button.classList.add('active');
+}
