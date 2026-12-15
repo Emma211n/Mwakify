@@ -103,4 +103,99 @@ button {
 </style>
 
 </body>
+<section style="padding:15px;">
+  <h3 style="margin-bottom:15px;">Latest Products</h3>
+
+  <div class="products">
+
+    <div class="product">
+      <div class="product-photo">📱</div>
+      <div class="product-info">
+        <h4>Smartphones</h4>
+        <p class="price">Price: Contact seller</p>
+        <p>Juba, South Sudan</p>
+        <small>New advert</small>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-photo">💻</div>
+      <div class="product-info">
+        <h4>Laptop Computers</h4>
+        <p class="price">Price: Contact seller</p>
+        <p>Juba, South Sudan</p>
+        <small>New advert</small>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-photo">🚗</div>
+      <div class="product-info">
+        <h4>Cars and Vehicles</h4>
+        <p class="price">Price: Contact seller</p>
+        <p>South Sudan</p>
+        <small>New advert</small>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-photo">🪑</div>
+      <div class="product-info">
+        <h4>Furniture</h4>
+        <p class="price">Price: Contact seller</p>
+        <p>South Sudan</p>
+        <small>New advert</small>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.product {
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.product-photo {
+  height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #edf0f4;
+  font-size: 55px;
+}
+
+.product-info {
+  padding: 10px;
+}
+
+.product-info h4 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.product-info p {
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.price {
+  color: #bd851a;
+  font-weight: bold;
+}
+
+.product-info small {
+  color: #16834a;
+}
+</style>
+  
 </html>
