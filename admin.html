@@ -38,6 +38,22 @@ button{border:0;padding:12px;border-radius:7px;color:white;font-weight:bold;curs
 </div>
 
 <div id="applications"></div>
+  
+<div class="card">
+  <h3>Registered Users</h3>
+  <div class="status">
+    Total registered users:
+    <h1 id="totalUsers">Loading...</h1>
+  </div>
+  <input
+    type="text"
+    id="userSearch"
+    placeholder="Search by name or phone number"
+    oninput="filterUsers()"
+  >
+  <div id="userList">Loading users...</div>
+</div>
+  
 <button class="refresh" onclick="loadApplications()">Refresh Applications</button>
 </main>
 
