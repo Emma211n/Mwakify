@@ -182,31 +182,66 @@ button:active {
 
 </div>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-document.getElementById("loginForm")
-.addEventListener("submit", function(event) {
+const SUPABASE_URL = "https://xgdiotthwjvyrfmkjekc.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_8QmGlpDszGBtAp4TCN-VXg_pK2SUD6X";
+
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const phone = document.getElementById("phone").value.trim();
   const password = document.getElementById("password").value;
   const message = document.getElementById("message");
+  const button = this.querySelector("button");
+
+  message.style.color = "#c0392b";
 
   if (!/^[0-9]{9}$/.test(phone)) {
-    message.textContent =
-      "Enter a valid 9-digit South Sudan phone number.";
+    message.textContent = "Enter a valid 9-digit South Sudan phone number.";
     return;
   }
 
-  if (password.length < 6) {
-    message.textContent =
-      "Password must contain at least 6 characters.";
+  if (!password) {
+    message.textContent = "Enter your password.";
     return;
   }
 
-  message.textContent =
-    "Login interface ready. Secure authentication will be connected next.";
+  button.disabled = true;
+  button.textContent = "LOGGING IN...";
+  message.textContent = "Checking your account...";
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      phone: "+211" + phone,
+      password: password
+    });
+
+    if (error) throw error;
+
+    if (!data.session) {
+      throw new Error("Login was not completed. Please try again.");
+    }
+
+    message.style.color = "#159447";
+    message.textContent = "Login successful! Opening MWAKIFY...";
+
+    window.location.href = "home.html";
+
+  } catch (error) {
+    message.style.color = "#c0392b";
+    message.textContent = error.message;
+    button.disabled = false;
+    button.textContent = "LOGIN";
+  }
 });
 </script>
+  
 
 </body>
 </html>
