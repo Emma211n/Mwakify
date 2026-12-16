@@ -186,7 +186,79 @@ async function loadApplications(){
   }
 }
 
-loadApplications();
+
+let allUsers = [];
+
+async function loadUsers(){
+  const total = document.getElementById("totalUsers");
+  const list = document.getElementById("userList");
+
+  total.textContent = "Loading...";
+  list.textContent = "Loading users...";
+
+  const {data:count,error:countError} =
+    await db.rpc("admin_user_count");
+
+  if(countError){
+    total.textContent = "Error";
+    list.textContent = countError.message;
+    return;
+  }
+
+  total.textContent = count;
+
+  const {data,error} = await db.rpc("admin_list_users");
+
+  if(error){
+    list.textContent = "Could not load users: " + error.message;
+    return;
+  }
+
+  allUsers = data || [];
+  filterUsers();
+}
+
+function filterUsers(){
+  const search = document.getElementById("userSearch").value.toLowerCase();
+  const list = document.getElementById("userList");
+
+  list.innerHTML = "";
+
+  const filtered = allUsers.filter(user =>
+    (user.full_name || "").toLowerCase().includes(search) ||
+    (user.phone || "").toLowerCase().includes(search)
+  );
+
+  if(filtered.length === 0){
+    list.textContent = "No users found.";
+    return;
+  }
+
+  filtered.forEach(user => {
+    const item = document.createElement("div");
+    item.className = "status";
+
+    const name = document.createElement("b");
+    name.textContent = user.full_name || "No name";
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Phone: " + (user.phone || "Not provided") +
+      " | Country: " + (user.country || "Not provided") +
+      " | Currency: " + (user.currency || "Not provided");
+
+    const date = document.createElement("small");
+    date.textContent = "Registered: " +
+      (user.registered_at
+        ? new Date(user.registered_at).toLocaleDateString()
+        : "Unknown");
+
+    item.append(name,details,date);
+    list.appendChild(item);
+  });
+}
+  
+  loadApplications();
 </script>
 </body>
 </html>
