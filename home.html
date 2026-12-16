@@ -314,6 +314,42 @@ if (searchInput) {
 </html>
 
 
+<script>
+async function loadFeaturedProducts() {
+  const container = document.getElementById("featuredProducts");
+
+  const { data, error } = await db
+    .from("products")
+    .select("id, product_name, description, price, currency, image_url, category")
+    .eq("status", "active")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.innerHTML = "<p>Could not load products.</p>";
+    console.error(error);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.innerHTML = "<p>No products available yet.</p>";
+    return;
+  }
+
+  container.innerHTML = data.map(product => `
+    <div class="product-card">
+      ${product.image_url
+        ? `<img src="${product.image_url}" alt="${product.product_name}">`
+        : ""}
+      <h4>${product.product_name}</h4>
+      <p>${product.description || ""}</p>
+      <strong>${Number(product.price).toLocaleString()} ${product.currency || ""}</strong>
+      <p>${product.category || ""}</p>
+    </div>
+  `).join("");
+}
+
+loadFeaturedProducts();
+</script>
 </body>
                          </html>
 
