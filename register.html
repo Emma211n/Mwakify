@@ -1,1 +1,222 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b4e">
+<title>MWAKIFY | Create Account</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f5f3;
+  padding: 20px;
+}
+
+.container {
+  max-width: 430px;
+  margin: 30px auto;
+  padding: 28px 23px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px rgba(0,0,0,.08);
+}
+
+.logo {
+  text-align: center;
+  font-size: 34px;
+  font-weight: 900;
+  color: #159447;
+}
+
+.tagline {
+  text-align: center;
+  font-size: 11px;
+  color: #777;
+  margin: 7px 0 30px;
+}
+
+h2 {
+  color: #102b4e;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 17px 0 7px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+input:focus {
+  outline: 1px solid #159447;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 8px;
+  background: #159447;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 18px;
+  font-size: 12px;
+  color: #555;
+}
+
+.terms input {
+  width: auto;
+  margin-top: 2px;
+}
+
+.terms a, .login a {
+  color: #159447;
+  text-decoration: none;
+}
+
+.login {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+#message {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">MWAKIFY</div>
+  <div class="tagline">SHOP • SELL • GROW</div>
+
+  <h2>Create Account</h2>
+  <p class="subtitle">Join MWAKIFY and grow your business.</p>
+
+  <form id="registerForm">
+
+    <label>Full Name</label>
+    <input type="text" id="name"
+      placeholder="Enter your full name" required>
+
+    <label>Country</label>
+    <input type="text"
+      value="South Sudan" readonly>
+
+    <label>Phone Number (+211)</label>
+    <input type="tel" id="phone"
+      placeholder="9-digit phone number"
+      maxlength="9" required>
+
+    <label>Email Address (Optional)</label>
+    <input type="email" id="email"
+      placeholder="Enter your email">
+
+    <label>Create Password</label>
+    <input type="password" id="password"
+      placeholder="At least 8 characters"
+      minlength="8" required>
+
+    <label>Confirm Password</label>
+    <input type="password" id="confirmPassword"
+      placeholder="Confirm your password" required>
+
+    <div class="terms">
+      <input type="checkbox" id="agree" required>
+      <span>I agree to the MWAKIFY Terms and Conditions.</span>
+    </div>
+
+    <button type="submit">CREATE ACCOUNT</button>
+
+    <p id="message"></p>
+
+  </form>
+
+  <div class="login">
+    Already have an account?
+    <a href="index.html">Login</a>
+  </div>
+
+</div>
+
+<script>
+document.getElementById("registerForm")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirmPassword").value;
+  const message = document.getElementById("message");
+
+  if (!name) {
+    message.textContent = "Enter your full name.";
+    return;
+  }
+
+  if (!/^[0-9]{9}$/.test(phone)) {
+    message.textContent = "Enter a valid 9-digit phone number.";
+    return;
+  }
+
+  if (password.length < 8) {
+    message.textContent = "Password must have at least 8 characters.";
+    return;
+  }
+
+  if (password !== confirm) {
+    message.textContent = "Passwords do not match.";
+    return;
+  }
+
+  if (!document.getElementById("agree").checked) {
+    message.textContent = "Please accept the terms.";
+    return;
+  }
+
+  message.style.color = "#c0392b";
+  message.textContent =
+    "Registration form ready. Secure account creation will be connected next.";
+});
+</script>
+
+</body>
+</html>
+
