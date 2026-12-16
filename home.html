@@ -1,1 +1,271 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b4e">
+<title>MWAKIFY | Home</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f5;
+  color: #102b4e;
+  padding-bottom: 85px;
+}
+
+header {
+  background: white;
+  padding: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px #00000010;
+}
+
+.logo {
+  color: #159447;
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.location {
+  color: #777;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.search {
+  margin-top: 15px;
+}
+
+.search input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+main {
+  padding: 18px 15px;
+}
+
+.welcome {
+  margin-bottom: 20px;
+}
+
+.welcome h2 {
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+
+.welcome p {
+  color: #777;
+  font-size: 13px;
+}
+
+.banner {
+  background: #102b4e;
+  color: white;
+  padding: 25px 18px;
+  border-radius: 13px;
+  margin-bottom: 25px;
+}
+
+.banner h2 {
+  font-size: 21px;
+  margin-bottom: 9px;
+}
+
+.banner p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+h3 {
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+.categories {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 20px;
+}
+
+.category {
+  min-width: 95px;
+  background: white;
+  padding: 15px 8px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 12px;
+  border: 1px solid #eee;
+}
+
+.category span {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.empty {
+  background: white;
+  padding: 30px 15px;
+  text-align: center;
+  border-radius: 12px;
+  color: #777;
+  font-size: 13px;
+}
+
+.empty strong {
+  display: block;
+  color: #102b4e;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.bottom-menu {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background: white;
+  border-top: 1px solid #ddd;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 999;
+}
+
+.menu-item {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #777;
+  font-size: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.menu-item .symbol {
+  font-size: 21px;
+}
+
+.menu-item.active {
+  color: #159447;
+  font-weight: bold;
+}
+
+button:focus-visible {
+  outline: 2px solid #159447;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MWAKIFY</div>
+  <div class="location">📍 South Sudan</div>
+
+  <div class="search">
+    <input id="searchInput"
+      type="search"
+      placeholder="Search products and businesses...">
+  </div>
+</header>
+
+<main>
+
+  <section class="welcome">
+    <h2>Welcome to MWAKIFY</h2>
+    <p>Shop, sell and grow your business.</p>
+  </section>
+
+  <section class="banner">
+    <h2>Your Marketplace, Your Opportunity.</h2>
+    <p>Discover products and connect with businesses across South Sudan.</p>
+  </section>
+
+  <h3>Categories</h3>
+
+  <section class="categories">
+    <div class="category"><span>📱</span>Electronics</div>
+    <div class="category"><span>👕</span>Fashion</div>
+    <div class="category"><span>🏠</span>Home</div>
+    <div class="category"><span>🛒</span>Groceries</div>
+    <div class="category"><span>🚗</span>Vehicles</div>
+    <div class="category"><span>💼</span>Services</div>
+  </section>
+
+  <h3>Featured Products</h3>
+
+  <section class="empty">
+    <strong>No products yet</strong>
+    Products uploaded by approved sellers will appear here.
+  </section>
+
+</main>
+
+<nav class="bottom-menu">
+
+  <button class="menu-item active" data-page="home.html">
+    <span class="symbol">⌂</span>
+    Home
+  </button>
+
+  <button class="menu-item" data-page="saved.html">
+    <span class="symbol">♡</span>
+    Saved
+  </button>
+
+  <button class="menu-item" data-page="sell.html">
+    <span class="symbol">＋</span>
+    Sell
+  </button>
+
+  <button class="menu-item" data-page="messages.html">
+    <span class="symbol">✉</span>
+    Messages
+  </button>
+
+  <button class="menu-item" data-page="profile.html">
+    <span class="symbol">♙</span>
+    Profile
+  </button>
+
+</nav>
+
+<script>
+document.querySelectorAll(".menu-item").forEach(button => {
+  button.addEventListener("click", () => {
+    window.location.href = button.dataset.page;
+  });
+});
+
+document.getElementById("searchInput")
+.addEventListener("input", function() {
+  const query = this.value.trim().toLowerCase();
+  document.querySelector(".empty").style.display =
+    query ? "none" : "block";
+});
+</script>
+
+</body>
+                         </html>
+
