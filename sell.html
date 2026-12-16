@@ -162,6 +162,7 @@ async function loadSellerAccount(){
   }
 
   document.getElementById("businessName").value = currentBusiness.business_name || "";
+  document.getElementById("businessForm").classList.add("hidden");
   document.getElementById("businessDescription").value = currentBusiness.description || "";
   document.getElementById("businessCategory").value = currentBusiness.category || "";
   document.getElementById("businessPhone").value = currentBusiness.phone || "";
