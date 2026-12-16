@@ -596,6 +596,11 @@ function refreshDashboard() {
 }
 
 refreshDashboard();
+  setInterval(() => {
+  loadProducts();
+  loadApplications();
+  loadUsers();
+}, 15000);
 </script>
 </body>
 </html>
