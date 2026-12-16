@@ -54,7 +54,7 @@ async function loadProducts(){
     .from("products")
     .select("id,product_name,description,price,currency,image_url")
     .eq("category",category)
-    .eq("status","approved")
+    .eq("status", "active")
     .order("created_at",{ascending:false});
 
   if(error){
