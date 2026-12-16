@@ -92,8 +92,18 @@ button:disabled{opacity:.5}
 <label>Product Name</label>
 <input id="productName" required placeholder="Enter product name">
 
-<label>Product Description</label>
-<textarea id="productDescription" required placeholder="Describe your product"></textarea>
+
+<label>Product Category</label>
+<select id="productCategory" required>
+  <option value="">Select product category</option>
+  <option value="Electronics">Electronics</option>
+  <option value="Fashion">Fashion</option>
+  <option value="Home">Home</option>
+  <option value="Groceries">Groceries</option>
+  <option value="Vehicles">Vehicles</option>
+  <option value="Services">Services</option>
+</select>
+  
 
 <label>Price (SSP)</label>
 <input id="productPrice" type="number" min="1" step="0.01" required placeholder="Enter price">
