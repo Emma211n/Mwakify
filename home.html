@@ -253,17 +253,19 @@ button:focus-visible {
 
 
 <script>
+
 document.querySelectorAll(".menu-item").forEach(button => {
   button.addEventListener("click", () => {
     const page = button.dataset.page;
 
-    if (page === "home.html") {
-      window.location.href = "home.html";
+    if (page === "home.html" || page === "profile.html") {
+      window.location.href = page;
     } else {
       alert("This MWAKIFY section is being prepared. Please check again soon.");
     }
   });
 });
+  
 
 document.getElementById("searchInput")
 .addEventListener("input", function() {
