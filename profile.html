@@ -236,7 +236,22 @@ document.getElementById("logoutButton")
   window.location.replace("index.html");
 });
 
+async function showAdminLink() {
+  const { data, error } = await db.rpc("is_mwakify_owner");
+
+  if (error || data !== true) return;
+
+  const adminLink = document.createElement("a");
+  adminLink.href = "admin.html";
+  adminLink.textContent = "⚙ ADMIN CENTRE";
+  adminLink.style.cssText =
+    "display:block;background:#142440;color:#e8b94f;padding:15px;margin:15px 0;border-radius:10px;text-align:center;text-decoration:none;font-weight:bold;";
+
+  document.querySelector("body").appendChild(adminLink);
+}
+
 loadProfile();
+showAdminLink();
 </script>
 
 </body>
