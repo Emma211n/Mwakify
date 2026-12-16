@@ -250,6 +250,7 @@ input {
     <a href="#users" class="nav-item">♙ Users</a>
     <a href="#subscriptions" class="nav-item">▣ Subscriptions</a>
     <a href="#products" class="nav-item">◇ Products</a>
+    <a href="#businesses" class="nav-item">🏢 Businesses</a>
 
     <div class="nav-title">MANAGEMENT</div>
     <a href="#overview" class="nav-item">⚙ Settings</a>
@@ -306,6 +307,14 @@ input {
       <div id="productStatus" class="status">Loading products...</div>
       <div id="pendingProducts"></div>
     </section>
+
+      <section class="card" id="businesses">
+  <h3>Business Management</h3>
+  <div id="businessStatus" class="status">
+    Loading businesses...
+  </div>
+  <div id="businessList"></div>
+      </section>
 
     <section class="card" id="users">
       <h3>Registered Users</h3>
@@ -594,11 +603,58 @@ async function loadProducts() {
   }
 }
 
-function refreshDashboard() {
+
+async function loadBusinesses() {
+  const status = document.getElementById("businessStatus");
+  const container = document.getElementById("businessList");
+
+  status.textContent = "Loading businesses...";
+  container.innerHTML = "";
+
+  const { data, error } = await db.rpc("admin_list_businesses");
+
+  if (error) {
+    status.textContent = "Could not load businesses: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    status.textContent = "No registered businesses found.";
+    return;
+  }
+
+  status.textContent = data.length + " registered business(es).";
+
+  data.forEach(business => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const name = document.createElement("h3");
+    name.textContent = business.business_name;
+
+    const country = document.createElement("p");
+    country.textContent = "Country: " + (business.country || "Unknown");
+
+    const phone = document.createElement("p");
+    phone.textContent = "Phone: " + (business.phone || "Not provided");
+
+    const category = document.createElement("p");
+    category.textContent = "Category: " + (business.category || "Not specified");
+
+    const businessStatus = document.createElement("p");
+    businessStatus.textContent = "Status: " + (business.status || "Unknown");
+
+    card.append(name, country, phone, category, businessStatus);
+    container.appendChild(card);
+  });
+}
+  
+  function refreshDashboard() {
   loadApplications();
   loadUsers();
   loadProducts();
-}
+  loadBusinesses();
+  }
 
 
 let previousProductCount = null;
@@ -674,6 +730,7 @@ setInterval(() => {
   loadProducts();
   loadApplications();
   loadUsers();
+  loadBusinesses();
   checkNotifications();
 }, 15000);
   
