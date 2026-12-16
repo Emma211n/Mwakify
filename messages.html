@@ -3,59 +3,61 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MWAKIFY | Messages</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f5f8;color:#172b45}
-header{background:#102b4e;color:white;padding:18px;text-align:center}
+body{margin:0;background:#f2f5f8;font-family:Arial,sans-serif;color:#172b45}
+header{background:#102b4e;color:white;padding:17px;text-align:center}
 header h2{color:#e5b94f;margin:0}
-.container{max-width:650px;margin:auto;padding:15px}
-.card{background:white;border-radius:12px;padding:18px;margin-top:16px}
-input{width:100%;padding:13px;border:1px solid #ccd3dc;border-radius:7px;margin:8px 0 12px;font-size:15px}
-button{background:#102b4e;color:white;border:0;border-radius:7px;padding:13px;cursor:pointer;font-weight:bold}
-#openChat{width:100%}
-#sendButton{min-width:90px}
-.chat{height:350px;overflow-y:auto;background:#f7f9fc;border-radius:8px;padding:12px;margin:15px 0}
-.message{padding:10px 13px;border-radius:10px;margin:8px 0;max-width:85%;overflow-wrap:anywhere}
-.sent{background:#dceaff;margin-left:auto}
-.received{background:#e7e9ed;margin-right:auto}
-.small{font-size:12px;color:#667085;margin-top:5px}
-.sendArea{display:flex;gap:8px;align-items:center}
-.sendArea input{flex:1;min-width:0;margin:0}
-.status{padding:12px;background:#eef3f8;border-radius:7px;font-size:14px}
-a{color:#e5b94f}
+.container{max-width:700px;margin:auto;padding:15px}
+.card{background:white;border-radius:12px;padding:16px;margin-bottom:15px}
+.status{background:#eef3f8;padding:12px;border-radius:7px;font-size:14px}
+.conversation{padding:13px;border-bottom:1px solid #eee;cursor:pointer}
+.conversation:hover{background:#f4f7fb}
+.conversation strong{display:block}
+.conversation small{color:#667085}
+#chatArea{display:none}
+#chatBox{height:350px;overflow-y:auto;background:#f7f9fc;padding:12px;border-radius:8px;margin:12px 0}
+.bubble{max-width:85%;padding:11px;border-radius:12px;margin:9px 0;overflow-wrap:anywhere}
+.mine{background:#dceaff;margin-left:auto}
+.theirs{background:#e6e9ef;margin-right:auto}
+.time{font-size:11px;color:#667085;margin-top:5px}
+.sendArea{display:flex;gap:8px}
+input{min-width:0;flex:1;padding:13px;border:1px solid #ccd3dc;border-radius:8px;font-size:15px}
+button{padding:13px;background:#102b4e;color:white;border:0;border-radius:8px;font-weight:bold}
+button:disabled{opacity:.5}
+.back{background:#e8edf4;color:#102b4e;margin-bottom:12px}
+a{color:#102b4e}
 </style>
 </head>
 <body>
 
 <header>
 <h2>MWAKIFY</h2>
-<p>Messages</p>
+<p>Customer & Seller Messages</p>
 </header>
 
 <div class="container">
 
 <div class="card">
-<h3>Start a Conversation</h3>
-<p>Enter the MWAKIFY user ID of the person you want to message.</p>
-<input id="recipientId" placeholder="Enter recipient user ID">
-<button id="openChat">Open Conversation</button>
+<h3>My Messages</h3>
+<div id="status" class="status">Loading your conversations...</div>
+<div id="inbox"></div>
 </div>
 
-<div class="card">
-<h3 id="chatTitle">Your Conversation</h3>
-<div id="status" class="status">Checking your login...</div>
-<div id="chatBox" class="chat"></div>
-
+<div class="card" id="chatArea">
+<button class="back" id="backButton">← Back to inbox</button>
+<h3 id="chatTitle">Conversation</h3>
+<div id="productInfo" class="status"></div>
+<div id="chatBox"></div>
 <div class="sendArea">
-<input id="messageInput" placeholder="Write a message..." disabled>
-<button id="sendButton" disabled>Send</button>
+<input id="messageInput" placeholder="Write a message..." maxlength="5000">
+<button id="sendButton">Send</button>
 </div>
 </div>
 
-<p><a href="home.html">← Back to Home</a></p>
-
+<p><a href="home.html">← Back to MWAKIFY Home</a></p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -64,89 +66,228 @@ a{color:#e5b94f}
 <script>
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
-let currentUser = null;
-let recipientId = null;
+let user = null;
+let activeConversation = null;
+let activeChannel = null;
+let otherUser = null;
 
 const statusBox = document.getElementById("status");
+const inbox = document.getElementById("inbox");
+const chatArea = document.getElementById("chatArea");
 const chatBox = document.getElementById("chatBox");
-const messageInput = document.getElementById("messageInput");
-const sendButton = document.getElementById("sendButton");
 
-async function startPage(){
+async function start(){
   const {data,error} = await db.auth.getUser();
 
   if(error || !data.user){
-    statusBox.textContent = "Please log in to use MWAKIFY Messages.";
+    statusBox.textContent = "Please log in to use messages.";
     return;
   }
 
-  currentUser = data.user;
-  statusBox.textContent = "You are logged in. Enter another user's ID to start a conversation.";
+  user = data.user;
+
+  const productId = new URLSearchParams(location.search).get("product_id");
+
+  if(productId){
+    await startProductConversation(productId);
+  }
+
+  await loadInbox();
 }
 
-async function openConversation(){
-  if(!currentUser){
-    alert("Please log in first.");
+async function startProductConversation(productId){
+  const {data:product,error} = await db
+    .from("products")
+    .select("id,product_name,image_url,price,currency,business_id")
+    .eq("id",productId)
+    .single();
+
+  if(error || !product){
+    statusBox.textContent = "Product not found or not available.";
     return;
   }
 
-  const id = document.getElementById("recipientId").value.trim();
+  const {data:business,error:businessError} = await db
+    .from("businesses")
+    .select("id,owner_id,business_name")
+    .eq("id",product.business_id)
+    .single();
 
-  const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-  if(!uuidPattern.test(id)){
-    alert("Please enter a valid MWAKIFY user ID.");
+  if(businessError || !business){
+    statusBox.textContent = "Seller information could not be loaded.";
     return;
   }
 
-  if(id === currentUser.id){
-    alert("You cannot message yourself.");
+  if(business.owner_id === user.id){
+    statusBox.textContent = "You are the seller of this product. Open your inbox to view customer conversations.";
     return;
   }
 
-  recipientId = id;
-  document.getElementById("chatTitle").textContent = "Conversation";
-  messageInput.disabled = false;
-  sendButton.disabled = false;
+  let {data:conversation,error:findError} = await db
+    .from("conversations")
+    .select("*")
+    .eq("buyer_id",user.id)
+    .eq("seller_id",business.owner_id)
+    .eq("product_id",product.id)
+    .maybeSingle();
 
-  await loadMessages();
+  if(findError){
+    statusBox.textContent = "Could not open conversation: " + findError.message;
+    return;
+  }
+
+  if(!conversation){
+    const result = await db
+      .from("conversations")
+      .insert({
+        buyer_id:user.id,
+        seller_id:business.owner_id,
+        product_id:product.id
+      })
+      .select()
+      .single();
+
+    if(result.error){
+      statusBox.textContent = "Could not start conversation: " + result.error.message;
+      return;
+    }
+
+    conversation = result.data;
+  }
+
+  await openChat(conversation,product,business);
 }
 
-async function loadMessages(){
-  if(!recipientId) return;
+async function loadInbox(){
+  const {data,error} = await db
+    .from("conversations")
+    .select("*")
+    .or("buyer_id.eq." + user.id + ",seller_id.eq." + user.id)
+    .order("created_at",{ascending:false});
 
-  statusBox.textContent = "Loading messages...";
-  chatBox.innerHTML = "";
+  if(error){
+    statusBox.textContent = "Inbox error: " + error.message;
+    return;
+  }
+
+  inbox.innerHTML = "";
+
+  if(!data.length){
+    statusBox.textContent = "You have no conversations yet. Open a product and tap Chat with Seller to start.";
+    return;
+  }
+
+  statusBox.textContent = "Your conversations";
+
+  for(const conversation of data){
+    const {data:product} = await db
+      .from("products")
+      .select("product_name,price,currency")
+      .eq("id",conversation.product_id)
+      .maybeSingle();
+
+    const {data:business} = await db
+      .from("businesses")
+      .select("business_name")
+      .eq("owner_id",conversation.seller_id)
+      .maybeSingle();
+
+    const item = document.createElement("div");
+    item.className = "conversation";
+
+    const name = document.createElement("strong");
+    name.textContent = conversation.buyer_id === user.id
+      ? "Seller: " + (business?.business_name || "Seller")
+      : "Customer";
+
+    const detail = document.createElement("small");
+    detail.textContent = "Product: " + (product?.product_name || "Product");
+
+    item.appendChild(name);
+    item.appendChild(detail);
+
+    item.addEventListener("click",async()=>{
+      const {data:fullProduct} = await db
+        .from("products")
+        .select("*")
+        .eq("id",conversation.product_id)
+        .maybeSingle();
+
+      const {data:fullBusiness} = await db
+        .from("businesses")
+        .select("*")
+        .eq("owner_id",conversation.seller_id)
+        .maybeSingle();
+
+      await openChat(conversation,fullProduct,fullBusiness);
+    });
+
+    inbox.appendChild(item);
+  }
+}
+
+async function openChat(conversation,product,business){
+  activeConversation = conversation;
+  otherUser = conversation.buyer_id === user.id
+    ? conversation.seller_id
+    : conversation.buyer_id;
+
+  chatArea.style.display = "block";
+  document.getElementById("chatTitle").textContent =
+    conversation.buyer_id === user.id
+      ? "Chat with " + (business?.business_name || "Seller")
+      : "Customer conversation";
+
+  document.getElementById("productInfo").textContent =
+    "Product: " + (product?.product_name || "Product") +
+    (product?.price != null ? " • " + product.price + " " + (product.currency || "") : "");
+
+  await loadChatMessages();
+
+  if(activeChannel){
+    await db.removeChannel(activeChannel);
+  }
+
+  activeChannel = db.channel("chat-" + conversation.id)
+    .on("postgres_changes",{
+      event:"INSERT",
+      schema:"public",
+      table:"messages",
+      filter:"conversation_id=eq." + conversation.id
+    },()=>{
+      loadChatMessages();
+    })
+    .subscribe();
+
+  chatArea.scrollIntoView({behavior:"smooth"});
+}
+
+async function loadChatMessages(){
+  if(!activeConversation) return;
 
   const {data,error} = await db
     .from("messages")
     .select("*")
-    .or(
-      "and(sender_id.eq." + currentUser.id + ",recipient_id.eq." + recipientId + "),and(sender_id.eq." + recipientId + ",recipient_id.eq." + currentUser.id + ")"
-    )
+    .eq("conversation_id",activeConversation.id)
     .order("created_at",{ascending:true});
 
   if(error){
-    statusBox.textContent = "Could not load messages: " + error.message;
+    chatBox.textContent = "Could not load messages: " + error.message;
     return;
   }
 
-  if(!data.length){
-    statusBox.textContent = "Conversation opened. Send your first message.";
-  }else{
-    statusBox.textContent = "Conversation loaded.";
-  }
+  chatBox.innerHTML = "";
 
   data.forEach(message=>{
     const bubble = document.createElement("div");
-    bubble.className = "message " +
-      (message.sender_id === currentUser.id ? "sent" : "received");
+    bubble.className = "bubble " +
+      (message.sender_id === user.id ? "mine" : "theirs");
 
     const content = document.createElement("div");
     content.textContent = message.message_text;
 
     const time = document.createElement("div");
-    time.className = "small";
+    time.className = "time";
     time.textContent = new Date(message.created_at).toLocaleString();
 
     bubble.appendChild(content);
@@ -158,48 +299,49 @@ async function loadMessages(){
 }
 
 async function sendMessage(){
-  if(!currentUser || !recipientId) return;
+  const input = document.getElementById("messageInput");
+  const button = document.getElementById("sendButton");
+  const message = input.value.trim();
 
-  const message = messageInput.value.trim();
+  if(!message || !activeConversation) return;
 
-  if(!message) return;
-
-  if(message.length > 5000){
-    alert("Your message is too long. Maximum 5,000 characters.");
-    return;
-  }
-
-  sendButton.disabled = true;
+  button.disabled = true;
 
   const {error} = await db.from("messages").insert({
-    sender_id:currentUser.id,
-    recipient_id:recipientId,
+    conversation_id:activeConversation.id,
+    sender_id:user.id,
+    recipient_id:otherUser,
     message_text:message
   });
 
-  sendButton.disabled = false;
+  button.disabled = false;
 
   if(error){
-    alert("Message could not be sent: " + error.message);
+    alert("Message failed: " + error.message);
     return;
   }
 
-  messageInput.value = "";
-  await loadMessages();
+  input.value = "";
+  await loadChatMessages();
 }
 
-document.getElementById("openChat").addEventListener("click",openConversation);
-sendButton.addEventListener("click",sendMessage);
+document.getElementById("sendButton").addEventListener("click",sendMessage);
 
-messageInput.addEventListener("keydown",event=>{
-  if(event.key === "Enter"){
-    sendMessage();
+document.getElementById("messageInput").addEventListener("keydown",e=>{
+  if(e.key === "Enter") sendMessage();
+});
+
+document.getElementById("backButton").addEventListener("click",async()=>{
+  chatArea.style.display = "none";
+  activeConversation = null;
+
+  if(activeChannel){
+    await db.removeChannel(activeChannel);
+    activeChannel = null;
   }
 });
 
-startPage();
+start();
 </script>
-
 </body>
-  </html>
-
+</html>
