@@ -1,1 +1,205 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MWAKIFY | Messages</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5f8;color:#172b45}
+header{background:#102b4e;color:white;padding:18px;text-align:center}
+header h2{color:#e5b94f;margin:0}
+.container{max-width:650px;margin:auto;padding:15px}
+.card{background:white;border-radius:12px;padding:18px;margin-top:16px}
+input{width:100%;padding:13px;border:1px solid #ccd3dc;border-radius:7px;margin:8px 0 12px;font-size:15px}
+button{background:#102b4e;color:white;border:0;border-radius:7px;padding:13px;cursor:pointer;font-weight:bold}
+#openChat{width:100%}
+#sendButton{min-width:90px}
+.chat{height:350px;overflow-y:auto;background:#f7f9fc;border-radius:8px;padding:12px;margin:15px 0}
+.message{padding:10px 13px;border-radius:10px;margin:8px 0;max-width:85%;overflow-wrap:anywhere}
+.sent{background:#dceaff;margin-left:auto}
+.received{background:#e7e9ed;margin-right:auto}
+.small{font-size:12px;color:#667085;margin-top:5px}
+.sendArea{display:flex;gap:8px;align-items:center}
+.sendArea input{flex:1;min-width:0;margin:0}
+.status{padding:12px;background:#eef3f8;border-radius:7px;font-size:14px}
+a{color:#e5b94f}
+</style>
+</head>
+<body>
+
+<header>
+<h2>MWAKIFY</h2>
+<p>Messages</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Start a Conversation</h3>
+<p>Enter the MWAKIFY user ID of the person you want to message.</p>
+<input id="recipientId" placeholder="Enter recipient user ID">
+<button id="openChat">Open Conversation</button>
+</div>
+
+<div class="card">
+<h3 id="chatTitle">Your Conversation</h3>
+<div id="status" class="status">Checking your login...</div>
+<div id="chatBox" class="chat"></div>
+
+<div class="sendArea">
+<input id="messageInput" placeholder="Write a message..." disabled>
+<button id="sendButton" disabled>Send</button>
+</div>
+</div>
+
+<p><a href="home.html">← Back to Home</a></p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<script>
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+let currentUser = null;
+let recipientId = null;
+
+const statusBox = document.getElementById("status");
+const chatBox = document.getElementById("chatBox");
+const messageInput = document.getElementById("messageInput");
+const sendButton = document.getElementById("sendButton");
+
+async function startPage(){
+  const {data,error} = await db.auth.getUser();
+
+  if(error || !data.user){
+    statusBox.textContent = "Please log in to use MWAKIFY Messages.";
+    return;
+  }
+
+  currentUser = data.user;
+  statusBox.textContent = "You are logged in. Enter another user's ID to start a conversation.";
+}
+
+async function openConversation(){
+  if(!currentUser){
+    alert("Please log in first.");
+    return;
+  }
+
+  const id = document.getElementById("recipientId").value.trim();
+
+  const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+  if(!uuidPattern.test(id)){
+    alert("Please enter a valid MWAKIFY user ID.");
+    return;
+  }
+
+  if(id === currentUser.id){
+    alert("You cannot message yourself.");
+    return;
+  }
+
+  recipientId = id;
+  document.getElementById("chatTitle").textContent = "Conversation";
+  messageInput.disabled = false;
+  sendButton.disabled = false;
+
+  await loadMessages();
+}
+
+async function loadMessages(){
+  if(!recipientId) return;
+
+  statusBox.textContent = "Loading messages...";
+  chatBox.innerHTML = "";
+
+  const {data,error} = await db
+    .from("messages")
+    .select("*")
+    .or(
+      "and(sender_id.eq." + currentUser.id + ",recipient_id.eq." + recipientId + "),and(sender_id.eq." + recipientId + ",recipient_id.eq." + currentUser.id + ")"
+    )
+    .order("created_at",{ascending:true});
+
+  if(error){
+    statusBox.textContent = "Could not load messages: " + error.message;
+    return;
+  }
+
+  if(!data.length){
+    statusBox.textContent = "Conversation opened. Send your first message.";
+  }else{
+    statusBox.textContent = "Conversation loaded.";
+  }
+
+  data.forEach(message=>{
+    const bubble = document.createElement("div");
+    bubble.className = "message " +
+      (message.sender_id === currentUser.id ? "sent" : "received");
+
+    const content = document.createElement("div");
+    content.textContent = message.message_text;
+
+    const time = document.createElement("div");
+    time.className = "small";
+    time.textContent = new Date(message.created_at).toLocaleString();
+
+    bubble.appendChild(content);
+    bubble.appendChild(time);
+    chatBox.appendChild(bubble);
+  });
+
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+async function sendMessage(){
+  if(!currentUser || !recipientId) return;
+
+  const message = messageInput.value.trim();
+
+  if(!message) return;
+
+  if(message.length > 5000){
+    alert("Your message is too long. Maximum 5,000 characters.");
+    return;
+  }
+
+  sendButton.disabled = true;
+
+  const {error} = await db.from("messages").insert({
+    sender_id:currentUser.id,
+    recipient_id:recipientId,
+    message_text:message
+  });
+
+  sendButton.disabled = false;
+
+  if(error){
+    alert("Message could not be sent: " + error.message);
+    return;
+  }
+
+  messageInput.value = "";
+  await loadMessages();
+}
+
+document.getElementById("openChat").addEventListener("click",openConversation);
+sendButton.addEventListener("click",sendMessage);
+
+messageInput.addEventListener("keydown",event=>{
+  if(event.key === "Enter"){
+    sendMessage();
+  }
+});
+
+startPage();
+</script>
+
+</body>
+  </html>
+
