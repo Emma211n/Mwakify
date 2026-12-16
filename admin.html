@@ -234,6 +234,63 @@ input {
     font-size: 22px;
   }
 }
+
+/* MWAKIFY MOBILE-FIRST DESIGN */
+@media (max-width: 600px) {
+  .layout {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .nav-item {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 5px 0;
+    font-size: 15px;
+  }
+
+  .main {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stat-card,
+  .card {
+    width: 100%;
+    padding: 18px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  button {
+    min-height: 44px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+}
+  
 </style>
 </head>
 
