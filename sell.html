@@ -331,8 +331,9 @@ document.getElementById("productForm").addEventListener("submit",async function(
       .insert({
         business_id:currentBusiness.id,
         product_name:document.getElementById("productName").value.trim(),
-        description:document.getElementById("productDescription").value.trim(),
-        price:Number(document.getElementById("productPrice").value),
+description:document.getElementById("productDescription").value.trim(),
+category:document.getElementById("productCategory").value,
+price:Number(document.getElementById("productPrice").value),
         currency:"SSP",
         image_url:imageData.publicUrl,
         status:"pending"
