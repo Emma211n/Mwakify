@@ -202,16 +202,41 @@ button:focus-visible {
     <p>Discover products and connect with businesses across South Sudan.</p>
   </section>
 
-  <h3>Categories</h3>
+  
+<h3>Categories</h3>
 
-  <section class="categories">
-    <div class="category"><span>📱</span>Electronics</div>
-    <div class="category"><span>👕</span>Fashion</div>
-    <div class="category"><span>🏠</span>Home</div>
-    <div class="category"><span>🛒</span>Groceries</div>
-    <div class="category"><span>🚗</span>Vehicles</div>
-    <div class="category"><span>💼</span>Services</div>
-  </section>
+<section class="categories">
+  <div class="category" onclick="openCategory('Electronics')">
+    <span>📱</span>Electronics
+  </div>
+
+  <div class="category" onclick="openCategory('Fashion')">
+    <span>👕</span>Fashion
+  </div>
+
+  <div class="category" onclick="openCategory('Home')">
+    <span>🏠</span>Home
+  </div>
+
+  <div class="category" onclick="openCategory('Groceries')">
+    <span>🛒</span>Groceries
+  </div>
+
+  <div class="category" onclick="openCategory('Vehicles')">
+    <span>🚗</span>Vehicles
+  </div>
+
+  <div class="category" onclick="openCategory('Services')">
+    <span>💼</span>Services
+  </div>
+</section>
+
+<script>
+function openCategory(name) {
+  window.location.href = "category.html?name=" + encodeURIComponent(name);
+}
+</script>
+  
 
   <h3>Featured Products</h3>
 
