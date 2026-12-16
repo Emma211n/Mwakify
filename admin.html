@@ -1,1 +1,177 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MWAKIFY Admin Centre</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f8;color:#172b45}
+header{background:#102b4e;color:white;padding:20px;text-align:center}
+header h2{color:#e5b94f;margin:0}
+main{max-width:750px;margin:20px auto;padding:12px}
+.card{background:white;padding:17px;border-radius:12px;margin-bottom:15px}
+.status{padding:12px;background:#eef3f8;border-radius:8px}
+.receipt{width:100%;max-height:350px;object-fit:contain;margin:12px 0;background:#eee}
+button{border:0;padding:12px;border-radius:7px;color:white;font-weight:bold;cursor:pointer}
+.approve{background:#16834a}
+.reject{background:#b42318}
+.refresh{background:#102b4e;width:100%}
+.actions{display:flex;gap:10px}
+.actions button{flex:1}
+.small{font-size:13px;color:#667085}
+</style>
+</head>
+<body>
+<header>
+<h2>MWAKIFY</h2>
+<p>Administrator Centre</p>
+</header>
+
+<main>
+<div class="card">
+<h3>Subscription Applications</h3>
+<div id="status" class="status">Checking administrator access...</div>
+</div>
+
+<div id="applications"></div>
+<button class="refresh" onclick="loadApplications()">Refresh Applications</button>
+</main>
+
+<script>
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+async function loadApplications(){
+  const status = document.getElementById("status");
+  const container = document.getElementById("applications");
+
+  status.textContent = "Loading applications...";
+  container.innerHTML = "";
+
+  const {data:userData,error:userError} = await db.auth.getUser();
+
+  if(userError || !userData.user){
+    status.textContent = "Please log in first.";
+    return;
+  }
+
+  const {data:applications,error} = await db.rpc(
+    "admin_pending_subscriptions"
+  );
+
+  if(error){
+    status.textContent = "Unable to load applications: " + error.message;
+    return;
+  }
+
+  if(!applications || applications.length === 0){
+    status.textContent = "No pending applications.";
+    return;
+  }
+
+  status.textContent = applications.length + " pending application(s).";
+
+  for(const app of applications){
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = app.business_name || "Business application";
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Payment: " + (app.payment_method || "Not specified") +
+      " | Amount: " + app.amount + " " + app.currency;
+
+    const state = document.createElement("p");
+    state.className = "small";
+    state.textContent = "Status: " + app.status;
+
+    card.append(title,details,state);
+
+    if(app.receipt_path){
+      const {data:urlData,error:urlError} = await db.storage
+        .from("payment-receipts")
+        .createSignedUrl(app.receipt_path,3600);
+
+      if(urlData && urlData.signedUrl){
+        const image = document.createElement("img");
+        image.src = urlData.signedUrl;
+        image.className = "receipt";
+        image.alt = "Payment receipt";
+        card.appendChild(image);
+      }else{
+        const warning = document.createElement("p");
+        warning.textContent = "Receipt could not be opened: " +
+          (urlError ? urlError.message : "Unknown error");
+        card.appendChild(warning);
+      }
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const approve = document.createElement("button");
+    approve.className = "approve";
+    approve.textContent = "Approve";
+
+    approve.onclick = async () => {
+      if(!confirm("Have you verified that this payment was received?")){
+        return;
+      }
+
+      approve.disabled = true;
+
+      const {error} = await db.rpc(
+        "admin_approve_subscription",
+        {p_subscription_id:app.subscription_id}
+      );
+
+      if(error){
+        alert("Approval failed: " + error.message);
+        approve.disabled = false;
+      }else{
+        alert("Subscription approved for 30 days.");
+        loadApplications();
+      }
+    };
+
+    const reject = document.createElement("button");
+    reject.className = "reject";
+    reject.textContent = "Reject";
+
+    reject.onclick = async () => {
+      if(!confirm("Are you sure you want to reject this application?")){
+        return;
+      }
+
+      reject.disabled = true;
+
+      const {error} = await db.rpc(
+        "admin_reject_subscription",
+        {p_subscription_id:app.subscription_id}
+      );
+
+      if(error){
+        alert("Rejection failed: " + error.message);
+        reject.disabled = false;
+      }else{
+        alert("Application rejected.");
+        loadApplications();
+      }
+    };
+
+    actions.append(approve,reject);
+    card.appendChild(actions);
+    container.appendChild(card);
+  }
+}
+
+loadApplications();
+</script>
+</body>
+</html>
+
