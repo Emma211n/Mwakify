@@ -252,30 +252,38 @@ button:focus-visible {
 </nav>
 
 
-<script>
 
+<script>
 document.querySelectorAll(".menu-item").forEach(button => {
   button.addEventListener("click", () => {
     const page = button.dataset.page;
 
     if (
-  page === "home.html" ||
-  page === "profile.html" ||
-  page === "saved.html"
-) {
-  window.location.href = page;
-} else {
-  alert("This MWAKIFY section is being prepared. Please check again soon.");
+      page === "home.html" ||
+      page === "profile.html" ||
+      page === "saved.html"
+    ) {
+      window.location.href = page;
+    } else {
+      alert("This MWAKIFY section is being prepared. Please check again soon.");
     }
-  
-
-document.getElementById("searchInput")
-.addEventListener("input", function() {
-  const query = this.value.trim().toLowerCase();
-  document.querySelector(".empty").style.display =
-    query ? "none" : "block";
+  });
 });
+
+const searchInput = document.getElementById("searchInput");
+
+if (searchInput) {
+  searchInput.addEventListener("input", function() {
+    const query = this.value.trim().toLowerCase();
+    const empty = document.querySelector(".empty");
+
+    if (empty) {
+      empty.style.display = query ? "none" : "block";
+    }
+  });
+}
 </script>
+  
 </body>
 </html>
 
