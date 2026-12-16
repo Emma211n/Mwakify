@@ -1,1 +1,137 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b4e">
+<title>MWAKIFY | Saved Items</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  color: #102b4e;
+  padding-bottom: 85px;
+}
+
+header {
+  background: #102b4e;
+  color: white;
+  padding: 20px;
+}
+
+header h2 {
+  margin: 0;
+  color: #d9b45b;
+}
+
+main {
+  padding: 22px 16px;
+  text-align: center;
+}
+
+.saved-box {
+  background: white;
+  padding: 35px 20px;
+  border-radius: 12px;
+  margin-top: 25px;
+}
+
+.saved-icon {
+  font-size: 45px;
+  margin-bottom: 12px;
+}
+
+p {
+  color: #667085;
+  line-height: 1.5;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 20px;
+  background: #102b4e;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.bottom-menu {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background: white;
+  border-top: 1px solid #ddd;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.menu-item {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #102b4e;
+  font-size: 12px;
+  padding: 8px 2px;
+  cursor: pointer;
+}
+
+.menu-item span {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>MWAKIFY</h2>
+  <p style="color:white; margin-bottom:0;">Your Saved Items</p>
+</header>
+
+<main>
+  <div class="saved-box">
+    <div class="saved-icon">♡</div>
+    <h3>No saved items yet</h3>
+    <p>Products you save will appear here so you can find them easily.</p>
+    <a class="back" href="home.html">Explore Products</a>
+  </div>
+</main>
+
+<nav class="bottom-menu">
+  <button class="menu-item" onclick="location.href='home.html'">
+    <span>⌂</span>Home
+  </button>
+
+  <button class="menu-item" onclick="location.href='saved.html'">
+    <span>♡</span>Saved
+  </button>
+
+  <button class="menu-item" onclick="alert('Sell section coming soon')">
+    <span>＋</span>Sell
+  </button>
+
+  <button class="menu-item" onclick="alert('Messages section coming soon')">
+    <span>✉</span>Messages
+  </button>
+
+  <button class="menu-item" onclick="location.href='profile.html'">
+    <span>♙</span>Profile
+  </button>
+</nav>
+
+</body>
+</html>
+
