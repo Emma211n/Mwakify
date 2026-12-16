@@ -175,9 +175,17 @@ button {
 
 </div>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-document.getElementById("registerForm")
-.addEventListener("submit", function(e) {
+const SUPABASE_URL = "https://xgdiotthwjvyrfmkjekc.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_8QmGlpDszGBtAp4TCN-VXg_pK2SUD6X";
+
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+document.getElementById("registerForm").addEventListener("submit", async function(e) {
   e.preventDefault();
 
   const name = document.getElementById("name").value.trim();
@@ -185,6 +193,9 @@ document.getElementById("registerForm")
   const password = document.getElementById("password").value;
   const confirm = document.getElementById("confirmPassword").value;
   const message = document.getElementById("message");
+  const button = this.querySelector("button");
+
+  message.style.color = "#c0392b";
 
   if (!name) {
     message.textContent = "Enter your full name.";
@@ -211,11 +222,63 @@ document.getElementById("registerForm")
     return;
   }
 
-  message.style.color = "#c0392b";
-  message.textContent =
-    "Registration form ready. Secure account creation will be connected next.";
+  button.disabled = true;
+  button.textContent = "CREATING ACCOUNT...";
+  message.textContent = "Please wait...";
+
+  try {
+    const fullPhone = "+211" + phone;
+
+    const { data, error } = await db.auth.signUp({
+      phone: fullPhone,
+      password: password,
+      options: {
+        data: {
+          full_name: name
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (!data.user) {
+      throw new Error("Account creation could not be confirmed.");
+    }
+
+    const { error: profileError } = await db
+      .from("profiles")
+      .insert({
+        id: data.user.id,
+        full_name: name,
+        phone: fullPhone,
+        country: "South Sudan",
+        currency: "SSP"
+      });
+
+    if (profileError) {
+      message.textContent =
+        "Account created, but profile setup failed: " + profileError.message;
+      button.disabled = false;
+      button.textContent = "CREATE ACCOUNT";
+      return;
+    }
+
+    message.style.color = "#159447";
+    message.textContent = "Account created successfully! Opening MWAKIFY...";
+
+    setTimeout(() => {
+      window.location.href = "home.html";
+    }, 1500);
+
+  } catch (error) {
+    message.style.color = "#c0392b";
+    message.textContent = error.message;
+    button.disabled = false;
+    button.textContent = "CREATE ACCOUNT";
+  }
 });
-</script>
+  </script>
+  
 
 </body>
 </html>
