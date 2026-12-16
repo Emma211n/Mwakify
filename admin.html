@@ -265,8 +265,13 @@ input {
         <h1>Administrator Dashboard</h1>
         <p>Manage your MWAKIFY marketplace</p>
       </div>
-      <div class="admin-label">OWNER ACCESS</div>
-    </header>
+      <div style="display:flex;align-items:center;gap:12px;">
+  <button id="notificationBell"
+    style="background:#fff3d6;color:#926500;font-size:20px;">
+    🔔 <span id="notificationCount">0</span>
+  </button>
+  <div class="admin-label">OWNER ACCESS</div>
+      </div>
 
     <section class="stats">
       <div class="stat-card">
@@ -595,12 +600,83 @@ function refreshDashboard() {
   loadProducts();
 }
 
+
+let previousProductCount = null;
+let previousApplicationCount = null;
+let notificationTotal = 0;
+let soundEnabled = false;
+
+const bell = document.getElementById("notificationBell");
+
+bell.onclick = () => {
+  soundEnabled = true;
+  alert("Notifications enabled. You will be alerted when new applications or products arrive.");
+};
+
+function playNotificationSound() {
+  if (!soundEnabled) return;
+
+  try {
+    const audio = new AudioContext();
+    const oscillator = audio.createOscillator();
+    const volume = audio.createGain();
+
+    oscillator.connect(volume);
+    volume.connect(audio.destination);
+    oscillator.frequency.value = 800;
+    volume.gain.value = 0.15;
+
+    oscillator.start();
+    oscillator.stop(audio.currentTime + 0.25);
+  } catch (error) {
+    console.log("Sound notification unavailable.");
+  }
+}
+
+async function checkNotifications() {
+  const { data: products } =
+    await db.rpc("admin_pending_products");
+
+  const { data: applications } =
+    await db.rpc("admin_pending_subscriptions");
+
+  if (!products || !applications) return;
+
+  const productCount = products.length;
+  const applicationCount = applications.length;
+
+  if (previousProductCount === null) {
+    previousProductCount = productCount;
+    previousApplicationCount = applicationCount;
+    return;
+  }
+
+  const newProducts = Math.max(0, productCount - previousProductCount);
+  const newApplications = Math.max(0, applicationCount - previousApplicationCount);
+
+  if (newProducts + newApplications > 0) {
+    notificationTotal += newProducts + newApplications;
+
+    document.getElementById("notificationCount").textContent =
+      notificationTotal;
+
+    playNotificationSound();
+  }
+
+  previousProductCount = productCount;
+  previousApplicationCount = applicationCount;
+}
+
 refreshDashboard();
-  setInterval(() => {
+checkNotifications();
+
+setInterval(() => {
   loadProducts();
   loadApplications();
   loadUsers();
+  checkNotifications();
 }, 15000);
+  
 </script>
 </body>
 </html>
