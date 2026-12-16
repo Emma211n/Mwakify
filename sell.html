@@ -168,11 +168,10 @@ async function loadSellerAccount(){
   document.getElementById("businessPhone").value = currentBusiness.phone || "";
 
   const {data:subscriptions,error:subError} = await db
-    .from("business_subscriptions")
-    .select("*")
-    .eq("business_id",currentBusiness.id)
-    .order("created_at",{ascending:false})
-    .limit(1);
+  .from("business_subscriptions")
+  .select("*")
+  .eq("business_id",currentBusiness.id)
+  .limit(1);
 
   if(subError){
     account.textContent = "Business found, but subscription could not be checked: " + subError.message;
