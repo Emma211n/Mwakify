@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,242 +12,40 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
-  font-family:Arial,sans-serif;
-  background:#f5f8f7;
-  color:#102b4e;
-  padding-bottom:90px;
-}
-
-header{
-  background:white;
-  padding:15px;
-  position:sticky;
-  top:0;
-  z-index:20;
-  box-shadow:0 2px 8px #0001;
-}
-
-.top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.logo{
-  color:#159447;
-  font-size:27px;
-  font-weight:900;
-}
-
-.tagline{
-  font-size:10px;
-  color:#102b4e;
-  font-weight:bold;
-  letter-spacing:1px;
-}
-
-.location{
-  margin-top:12px;
-  font-size:13px;
-  color:#536276;
-}
-
-.search{
-  margin-top:13px;
-}
-
-.search input{
-  width:100%;
-  padding:14px;
-  border:1px solid #dce4ed;
-  border-radius:25px;
-  font-size:14px;
-  background:#f4f7fb;
-  outline:none;
-}
-
+body{font-family:Arial,sans-serif;background:#f5f8f7;color:#102b4e;padding-bottom:90px}
+header{background:white;padding:15px;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px #0001}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{color:#159447;font-size:27px;font-weight:900}
+.tagline{font-size:10px;font-weight:bold;letter-spacing:1px}
+.location{margin-top:12px;font-size:13px;color:#536276}
+.search{margin-top:13px}
+.search input{width:100%;padding:14px;border:1px solid #dce4ed;border-radius:25px;font-size:14px;background:#f4f7fb;outline:none}
 main{padding:16px}
-
-.banner{
-  background:linear-gradient(120deg,#075b39,#159447);
-  color:white;
-  padding:25px 18px;
-  border-radius:16px;
-  margin:8px 0 25px;
-  min-height:155px;
-  position:relative;
-  overflow:hidden;
-}
-
-.banner h2{
-  font-size:23px;
-  line-height:1.2;
-  max-width:260px;
-}
-
+.banner{background:linear-gradient(120deg,#075b39,#159447);color:white;padding:25px 18px;border-radius:16px;margin:8px 0 25px;min-height:155px;position:relative;overflow:hidden}
+.banner h2{font-size:23px;line-height:1.2;max-width:260px}
 .banner h2 span{color:#ffe32d}
-
-.banner p{
-  font-size:13px;
-  line-height:1.5;
-  margin-top:12px;
-  max-width:250px;
-}
-
-.banner .shop-icon{
-  position:absolute;
-  right:12px;
-  bottom:15px;
-  font-size:65px;
-  opacity:.9;
-}
-
-.section-title{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin:22px 0 13px;
-}
-
+.banner p{font-size:13px;line-height:1.5;margin-top:12px;max-width:250px}
+.shop-icon{position:absolute;right:12px;bottom:15px;font-size:65px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 0 13px}
 .section-title h3{font-size:19px}
-
-.see-all{
-  color:#159447;
-  font-size:13px;
-  font-weight:bold;
-  text-decoration:none;
-}
-
-.categories{
-  display:flex;
-  gap:10px;
-  overflow-x:auto;
-  padding-bottom:8px;
-}
-
-.category{
-  min-width:88px;
-  background:#eaf2fc;
-  border-radius:13px;
-  padding:15px 8px;
-  text-align:center;
-  font-size:12px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.category span{
-  display:block;
-  font-size:27px;
-  margin-bottom:7px;
-}
-
-.products-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-
-.product-card{
-  background:white;
-  border:1px solid #e0e7ed;
-  border-radius:13px;
-  overflow:hidden;
-  min-width:0;
-  cursor:pointer;
-}
-
-.product-card img{
-  width:100%;
-  height:135px;
-  object-fit:cover;
-  display:block;
-  background:#edf2f5;
-}
-
+.see-all{color:#159447;font-size:13px;font-weight:bold;text-decoration:none;border:0;background:none}
+.categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.category{min-width:88px;background:#eaf2fc;border-radius:13px;padding:15px 8px;text-align:center;font-size:12px;font-weight:bold;cursor:pointer}
+.category span{display:block;font-size:27px;margin-bottom:7px}
+.products-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product-card{background:white;border:1px solid #e0e7ed;border-radius:13px;overflow:hidden;min-width:0;cursor:pointer}
+.product-card img{width:100%;height:135px;object-fit:cover;display:block;background:#edf2f5}
 .product-info{padding:10px}
-
-.product-card h4{
-  font-size:13px;
-  line-height:1.35;
-  min-height:34px;
-  margin-bottom:7px;
-}
-
-.price{
-  color:#087c32;
-  font-size:17px;
-  font-weight:900;
-  margin-bottom:7px;
-}
-
-.product-location{
-  font-size:11px;
-  color:#64748b;
-  margin-bottom:10px;
-}
-
-.chat-button{
-  width:100%;
-  padding:10px 5px;
-  border:0;
-  border-radius:8px;
-  background:#159447;
-  color:white;
-  font-size:12px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.empty{
-  grid-column:1/-1;
-  text-align:center;
-  background:white;
-  padding:25px;
-  border-radius:12px;
-  color:#64748b;
-  font-size:13px;
-}
-
-.bottom-menu{
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  height:75px;
-  background:white;
-  border-top:1px solid #ddd;
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-  z-index:30;
-}
-
-.menu-item{
-  border:0;
-  background:none;
-  color:#102b4e;
-  font-size:11px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:5px;
-  cursor:pointer;
-}
-
+.product-card h4{font-size:13px;line-height:1.35;min-height:34px;margin-bottom:7px}
+.price{color:#087c32;font-size:17px;font-weight:900;margin-bottom:7px}
+.product-location{font-size:11px;color:#64748b;margin-bottom:10px}
+.chat-button{width:100%;padding:10px 5px;border:0;border-radius:8px;background:#159447;color:white;font-size:12px;font-weight:bold;cursor:pointer}
+.empty{grid-column:1/-1;text-align:center;background:white;padding:25px;border-radius:12px;color:#64748b;font-size:13px}
+.bottom-menu{position:fixed;bottom:0;left:0;width:100%;height:75px;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center;z-index:30}
+.menu-item{border:0;background:none;color:#102b4e;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
 .menu-item span{font-size:23px}
-
-.menu-item.active{
-  color:#159447;
-  font-weight:bold;
-}
-
-@media(max-width:360px){
-  .product-card img{height:110px}
-  .price{font-size:15px}
-}
+.menu-item.active{color:#159447;font-weight:bold}
+@media(max-width:360px){.product-card img{height:110px}.price{font-size:15px}}
 </style>
 </head>
 
@@ -267,12 +64,11 @@ main{padding:16px}
 
   <div class="search">
     <input id="searchInput" type="search"
-      placeholder="🔍 Search products and businesses...">
+      placeholder="🔍 Search products...">
   </div>
 </header>
 
 <main>
-
   <section class="banner">
     <h2>Your Marketplace,<br><span>Your Opportunity.</span></h2>
     <p>Discover products and connect with businesses across South Sudan.</p>
@@ -285,53 +81,30 @@ main{padding:16px}
   </div>
 
   <section class="categories">
-    <div class="category" onclick="openCategory('Electronics')">
-      <span>📱</span>Electronics
-    </div>
-    <div class="category" onclick="openCategory('Fashion')">
-      <span>👕</span>Fashion
-    </div>
-    <div class="category" onclick="openCategory('Home')">
-      <span>🏠</span>Home
-    </div>
-    <div class="category" onclick="openCategory('Groceries')">
-      <span>🛒</span>Groceries
-    </div>
-    <div class="category" onclick="openCategory('Vehicles')">
-      <span>🚗</span>Vehicles
-    </div>
-    <div class="category" onclick="openCategory('Services')">
-      <span>💼</span>Services
-    </div>
+    <div class="category" onclick="openCategory('Electronics')"><span>📱</span>Electronics</div>
+    <div class="category" onclick="openCategory('Fashion')"><span>👕</span>Fashion</div>
+    <div class="category" onclick="openCategory('Home')"><span>🏠</span>Home</div>
+    <div class="category" onclick="openCategory('Groceries')"><span>🛒</span>Groceries</div>
+    <div class="category" onclick="openCategory('Vehicles')"><span>🚗</span>Vehicles</div>
+    <div class="category" onclick="openCategory('Services')"><span>💼</span>Services</div>
   </section>
 
   <div class="section-title">
     <h3>⭐ Featured Products</h3>
-    <span class="see-all">Shop Now</span>
+    <a class="see-all" href="category.html">Shop Now →</a>
   </div>
 
   <div id="featuredProducts" class="products-grid">
     <p class="empty">Loading products...</p>
   </div>
-
 </main>
 
 <nav class="bottom-menu">
-  <button class="menu-item active" onclick="goTo('home.html')">
-    <span>⌂</span>Home
-  </button>
-  <button class="menu-item" onclick="goTo('saved.html')">
-    <span>♡</span>Saved
-  </button>
-  <button class="menu-item" onclick="goTo('sell.html')">
-    <span>＋</span>Sell
-  </button>
-  <button class="menu-item" onclick="goTo('messages.html')">
-    <span>✉</span>Messages
-  </button>
-  <button class="menu-item" onclick="goTo('profile.html')">
-    <span>♙</span>Profile
-  </button>
+  <button class="menu-item active" onclick="goTo('home.html')"><span>⌂</span>Home</button>
+  <button class="menu-item" onclick="goTo('saved.html')"><span>♡</span>Saved</button>
+  <button class="menu-item" onclick="goTo('sell.html')"><span>＋</span>Sell</button>
+  <button class="menu-item" onclick="goTo('messages.html')"><span>✉</span>Messages</button>
+  <button class="menu-item" onclick="goTo('profile.html')"><span>♙</span>Profile</button>
 </nav>
 
 <script>
@@ -339,6 +112,8 @@ const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
+
+let allProducts = [];
 
 function escapeHTML(value){
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -364,33 +139,17 @@ function viewProduct(id){
     "product.html?id=" + encodeURIComponent(id);
 }
 
-async function loadFeaturedProducts(){
-  const container =
-    document.getElementById("featuredProducts");
+function displayProducts(products){
+  const container = document.getElementById("featuredProducts");
 
-  const {data,error} = await db
-    .from("products")
-    .select("id,product_name,description,price,currency,image_url,category")
-    .eq("status","active")
-    .order("created_at",{ascending:false});
-
-  if(error){
-    console.error(error);
+  if(!products.length){
     container.innerHTML =
-      '<p class="empty">Could not load products. Please try again.</p>';
+      '<p class="empty">No matching products found.</p>';
     return;
   }
 
-  if(!data || data.length === 0){
-    container.innerHTML =
-      '<p class="empty">No products available yet.</p>';
-    return;
-  }
-
-  container.innerHTML = data.map(product => `
-    <article class="product-card"
-      data-id="${escapeHTML(product.id)}">
-
+  container.innerHTML = products.map(product => `
+    <article class="product-card" data-id="${escapeHTML(product.id)}">
       <img
         src="${escapeHTML(product.image_url || '')}"
         alt="${escapeHTML(product.product_name)}"
@@ -404,9 +163,7 @@ async function loadFeaturedProducts(){
           ${escapeHTML(product.currency || "SSP")}
         </div>
 
-        <div class="product-location">
-          📍 South Sudan
-        </div>
+        <div class="product-location">📍 South Sudan</div>
 
         <button class="chat-button" type="button">
           ● Chat / View Product
@@ -422,44 +179,43 @@ async function loadFeaturedProducts(){
   });
 }
 
+async function loadFeaturedProducts(){
+  const container = document.getElementById("featuredProducts");
 
-const searchInput = document.getElementById("searchInput");
+  try {
+    const {data,error} = await db
+      .from("products")
+      .select("id,product_name,description,price,currency,image_url,category")
+      .eq("status","active")
+      .order("created_at",{ascending:false});
 
-searchInput.addEventListener("input", function(){
+    if(error) throw error;
+
+    allProducts = data || [];
+    displayProducts(allProducts);
+
+  } catch(error) {
+    console.error("Product loading error:", error);
+    container.innerHTML =
+      '<p class="empty">Could not load products. Please refresh and try again.</p>';
+  }
+}
+
+document.getElementById("searchInput")
+.addEventListener("input", function(){
   const query = this.value.toLowerCase().trim();
 
-  document.querySelectorAll(".product-card").forEach(card => {
-    const productText = card.innerText.toLowerCase();
+  const filtered = allProducts.filter(product => {
+    const text = [
+      product.product_name,
+      product.description,
+      product.category
+    ].join(" ").toLowerCase();
 
-    card.style.display = productText.includes(query)
-      ? "block"
-      : "none";
+    return text.includes(query);
   });
-});
 
-  const searchInput = document.getElementById("searchInput");
-
-searchInput.addEventListener("input", function(){
-  const query = this.value.toLowerCase().trim();
-
-  document.querySelectorAll(".product-card").forEach(card => {
-    const productText = card.innerText.toLowerCase();
-
-    card.style.display = productText.includes(query)
-      ? "block"
-      : "none";
-  });
-});
-
-loadFeaturedProducts();
-</script>
-
-  document.querySelectorAll(".product-card").forEach(card => {
-    card.style.display =
-      card.innerText.toLowerCase().includes(query)
-      ? ""
-      : "none";
-  
+  displayProducts(filtered);
 });
 
 loadFeaturedProducts();
