@@ -299,6 +299,30 @@ textarea {
   </nav>
 </div>
 
+<script>
+function showTab(id) {
+  document.querySelectorAll(".tab").forEach(function(tab) {
+    tab.classList.remove("show");
+  });
+
+  const selected = document.getElementById(id);
+
+  if (selected) {
+    selected.classList.add("show");
+  }
+
+  document.querySelectorAll(".bottom-nav button").forEach(function(btn) {
+    btn.classList.remove("active");
+
+    if (btn.getAttribute("onclick") === "showTab('" + id + "')") {
+      btn.classList.add("active");
+    }
+  });
+
+  window.scrollTo(0, 0);
+}
+</script>
+
 </body>
 </html>
 
