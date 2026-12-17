@@ -4,119 +4,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#159447">
-<title>MWAKIFY | My Profile</title>
+<meta name="theme-color" content="#123C69">
+<title>Product Details - MWAKIFY</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f2f5f3;
-  color: #102b4e;
-}
-
-header {
-  background: white;
-  padding: 20px;
-  box-shadow: 0 2px 8px #00000010;
-}
-
-.logo {
-  color: #159447;
-  font-size: 27px;
-  font-weight: 900;
-}
-
-main {
-  max-width: 450px;
-  margin: 25px auto;
-  padding: 15px;
-}
-
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 15px;
-  box-shadow: 0 4px 15px #00000008;
-}
-
-.avatar {
-  width: 75px;
-  height: 75px;
-  background: #e3f5e9;
-  color: #159447;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 32px;
-  margin: 0 auto 15px;
-}
-
-h2 {
-  text-align: center;
-  margin-bottom: 8px;
-}
-
-.subtitle {
-  text-align: center;
-  color: #777;
-  font-size: 13px;
-  margin-bottom: 25px;
-}
-
-.info {
-  border-bottom: 1px solid #eee;
-  padding: 15px 0;
-}
-
-.info small {
-  display: block;
-  color: #888;
-  margin-bottom: 6px;
-}
-
-.info strong {
-  font-size: 15px;
-  overflow-wrap: anywhere;
-}
-
-button {
-  width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 8px;
-  background: #159447;
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
-  margin-top: 20px;
-  cursor: pointer;
-}
-
-.logout {
-  background: #c0392b;
-}
-
-.back {
-  display: block;
-  text-align: center;
-  margin-top: 20px;
-  color: #159447;
-  text-decoration: none;
-}
-
-#message {
-  text-align: center;
-  margin: 15px 0;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#f1faee;color:#172b3a;font-family:Arial,sans-serif;padding-bottom:30px}
+header{background:#123c69;color:white;padding:16px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:23px;font-weight:900}
+header a{color:white;text-decoration:none;font-size:14px}
+main{max-width:750px;margin:auto}
+.gallery{background:#fff}
+.gallery img{width:100%;height:300px;object-fit:contain;background:white}
+.content{padding:16px}
+h1{font-size:21px;line-height:1.4;margin:8px 0}
+.price{font-size:25px;font-weight:bold;color:#2a9d8f;margin:12px 0}
+.muted{color:#777;font-size:13px}
+.card{background:white;padding:16px;border-radius:12px;margin:12px 0}
+button{border:0;border-radius:9px;padding:14px;font-weight:bold;font-size:15px;cursor:pointer}
+.primary{background:#123c69;color:white;width:100%}
+.teal{background:#2a9d8f;color:white;width:100%}
+.outline{background:white;border:1px solid #123c69;color:#123c69;width:100%}
+.actions{display:grid;gap:10px}
+.seller{font-weight:bold;color:#123c69}
+textarea{width:100%;min-height:85px;padding:12px;border:1px solid #ccc;border-radius:9px;font:inherit;resize:vertical}
+input{width:100%;padding:12px;border:1px solid #ccc;border-radius:9px;font:inherit;margin:7px 0}
+.hidden{display:none}
 </style>
 </head>
 
@@ -124,136 +40,225 @@ button {
 
 <header>
   <div class="logo">MWAKIFY</div>
+  <a href="home.html">← Back to shopping</a>
 </header>
 
 <main>
-  <div class="card">
+  <div id="loading" class="content">Loading product...</div>
 
-    <div class="avatar">♙</div>
-
-    <h2>My Profile</h2>
-    <p class="subtitle">Your MWAKIFY account information</p>
-
-    <p id="message">Loading your profile...</p>
-
-    <div class="info">
-      <small>Full Name</small>
-      <strong id="fullName">Loading...</strong>
+  <div id="details" class="hidden">
+    <div class="gallery">
+      <img id="productImage" alt="Product image">
     </div>
 
-    <div class="info">
-      <small>Phone Number</small>
-      <strong id="phone">Loading...</strong>
+    <div class="content">
+      <h1 id="productName"></h1>
+      <div class="price" id="productPrice"></div>
+
+      <div class="card">
+        <strong>Price History</strong>
+        <p class="muted" id="priceHistory">No price history available yet.</p>
+      </div>
+
+      <div class="card">
+        <strong>Seller</strong>
+        <p class="seller" id="sellerName">Loading seller...</p>
+        <p class="muted" id="sellerLocation"></p>
+      </div>
+
+      <div class="actions">
+        <button class="outline" onclick="requestCallback()">Request call back</button>
+        <button class="primary" onclick="showContact()">Show contact</button>
+        <button class="teal" onclick="startChat()">Chat with the seller</button>
+        <button class="outline" onclick="makeOffer()">Make an offer</button>
+        <button class="outline" onclick="checkAvailability()">Is this available?</button>
+      </div>
+
+      <div class="card">
+        <strong>Last price</strong>
+        <p class="price" id="lastPrice">--</p>
+      </div>
+
+      <div class="card">
+        <strong>Product description</strong>
+        <p id="productDescription" class="muted"></p>
+      </div>
+
+      <div class="card">
+        <strong>Chat with seller</strong>
+        <textarea id="messageText" placeholder="Type a message..."></textarea>
+        <button class="teal" style="margin-top:10px" onclick="sendMessage()">Start chat</button>
+      </div>
     </div>
-
-    <div class="info">
-      <small>Country</small>
-      <strong id="country">Loading...</strong>
-    </div>
-
-    <div class="info">
-      <small>Currency</small>
-      <strong id="currency">Loading...</strong>
-    </div>
-
-    <button class="logout" id="logoutButton">LOG OUT</button>
-
-    <a class="back" href="home.html">Back to Home</a>
-
   </div>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-const db = supabase.createClient(
-  "https://xgdiotthwjvyrfmkjekc.supabase.co",
-  "sb_publishable_8QmGlpDszGBtAp4TCN-VXg_pK2SUD6X"
-);
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
-async function loadProfile() {
-  const message = document.getElementById("message");
+let product = null;
+let seller = null;
+let currentUser = null;
 
-  try {
-    const { data: authData, error: authError } =
-      await db.auth.getUser();
+const productId = new URLSearchParams(location.search).get("id");
 
-    if (authError || !authData.user) {
-      window.location.replace("index.html");
-      return;
-    }
-
-    const user = authData.user;
-
-    const { data, error } = await db
-      .from("profiles")
-      .select("full_name, phone, country, currency")
-      .eq("id", user.id)
-      .maybeSingle();
-
-    if (error) throw error;
-
-    if (!data) {
-      throw new Error("Your profile record was not found.");
-    }
-
-    document.getElementById("fullName").textContent =
-      data.full_name || user.user_metadata?.full_name || "Not provided";
-
-    document.getElementById("phone").textContent =
-      data.phone || user.phone || "Not provided";
-
-    document.getElementById("country").textContent =
-      data.country || "South Sudan";
-
-    document.getElementById("currency").textContent =
-      data.currency || "SSP";
-
-    message.textContent = "Your profile is loaded.";
-    message.style.color = "#159447";
-
-  } catch (error) {
-    message.textContent = error.message;
-    message.style.color = "#c0392b";
-  }
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
 }
 
-document.getElementById("logoutButton")
-.addEventListener("click", async function() {
-  this.disabled = true;
-  this.textContent = "LOGGING OUT...";
+function money(){
+  return `${product.currency || "SSP"} ${Number(product.price || 0).toLocaleString()}`;
+}
 
-  const { error } = await db.auth.signOut();
+async function init(){
+  const {data:auth,error:authError}=await db.auth.getUser();
 
-  if (error) {
-    document.getElementById("message").textContent =
-      error.message;
-    this.disabled = false;
-    this.textContent = "LOG OUT";
+  if(authError || !auth.user){
+    location.replace("index.html");
     return;
   }
 
-  window.location.replace("index.html");
-});
+  currentUser=auth.user;
 
-async function showAdminLink() {
-  const { data, error } = await db.rpc("is_mwakify_owner");
+  if(!productId){
+    document.getElementById("loading").textContent="Product not found.";
+    return;
+  }
 
-  if (error || data !== true) return;
+  const {data,error}=await db
+    .from("products")
+    .select("*")
+    .eq("id",productId)
+    .eq("status","active")
+    .maybeSingle();
 
-  const adminLink = document.createElement("a");
-  adminLink.href = "admin.html";
-  adminLink.textContent = "⚙ ADMIN CENTRE";
-  adminLink.style.cssText =
-    "display:block;background:#142440;color:#e8b94f;padding:15px;margin:15px 0;border-radius:10px;text-align:center;text-decoration:none;font-weight:bold;";
+  if(error || !data){
+    document.getElementById("loading").textContent="Product not found or unavailable.";
+    return;
+  }
 
-  document.querySelector("body").appendChild(adminLink);
+  product=data;
+
+  const {data:business}=await db
+    .from("businesses")
+    .select("business_name,phone,country,owner_id")
+    .eq("id",product.business_id)
+    .maybeSingle();
+
+  seller=business;
+
+  document.getElementById("productName").textContent=product.product_name || "Product";
+  document.getElementById("productPrice").textContent=money();
+  document.getElementById("lastPrice").textContent=money();
+  document.getElementById("productDescription").textContent=product.description || "No description provided.";
+  document.getElementById("productImage").src=product.image_url || "https://placehold.co/600x400?text=MWAKIFY";
+  document.getElementById("productImage").onerror=function(){
+    this.src="https://placehold.co/600x400?text=MWAKIFY";
+  };
+
+  document.getElementById("sellerName").textContent=seller?.business_name || "MWAKIFY Seller";
+  document.getElementById("sellerLocation").textContent=seller?.country || "";
+
+  document.getElementById("loading").classList.add("hidden");
+  document.getElementById("details").classList.remove("hidden");
 }
 
-loadProfile();
-showAdminLink();
+async function showContact(){
+  if(!seller?.phone){
+    alert("Seller contact is not available.");
+    return;
+  }
+  alert("Seller contact: "+seller.phone);
+}
+
+async function startChat(){
+  await sendMessage("Hello, I am interested in your product.");
+}
+
+async function requestCallback(){
+  await sendMessage("Please call me about this product.");
+}
+
+async function checkAvailability(){
+  await sendMessage("Hello, is this product still available?");
+}
+
+async function makeOffer(){
+  const amount=prompt("Enter your offer amount:");
+  if(!amount || !Number.isFinite(Number(amount)) || Number(amount)<=0)return;
+  await sendMessage("My offer is "+amount+" "+(product.currency || "SSP")+".");
+}
+
+async function sendMessage(defaultText=""){
+  if(!seller?.owner_id){
+    alert("Seller information is unavailable.");
+    return;
+  }
+
+  if(seller.owner_id===currentUser.id){
+    alert("This is your own product.");
+    return;
+  }
+
+  const message=(defaultText || document.getElementById("messageText").value).trim();
+  if(!message){
+    alert("Please type a message.");
+    return;
+  }
+
+  const {data:existing,error:findError}=await db
+    .from("conversations")
+    .select("id")
+    .eq("buyer_id",currentUser.id)
+    .eq("seller_id",seller.owner_id)
+    .eq("product_id",product.id)
+    .maybeSingle();
+
+  if(findError){
+    alert("Could not open conversation: "+findError.message);
+    return;
+  }
+
+  let conversationId=existing?.id;
+
+  if(!conversationId){
+    const {data:newConversation,error:createError}=await db
+      .from("conversations")
+      .insert({
+        buyer_id:currentUser.id,
+        seller_id:seller.owner_id,
+        product_id:product.id
+      })
+      .select("id")
+      .single();
+
+    if(createError){
+      alert("Could not start chat: "+createError.message);
+      return;
+    }
+    conversationId=newConversation.id;
+  }
+
+  const {error:messageError}=await db
+    .from("messages")
+    .insert({
+      conversation_id:conversationId,
+      sender_id:currentUser.id,
+      recipient_id:seller.owner_id,
+      message_text:message
+    });
+
+  if(messageError){
+    alert("Message failed: "+messageError.message);
+    return;
+  }
+
+  location.href="messages.html";
+}
+
+init();
 </script>
-
 </body>
-  </html>
-
+</html>
