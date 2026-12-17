@@ -290,14 +290,16 @@ textarea {
     </div>
   </section>
 
-  <nav class="bottom-nav">
-    <button class="active" onclick="showTab('dashboard')">⌂<br>Home</button>
-    <button onclick="showTab('products')">▣<br>Products</button>
-    <button onclick="showTab('add')">＋<br>Sell</button>
-    <button onclick="showTab('messages')">✉<br>Messages</button>
-    <button onclick="showTab('profile')">♙<br>Profile</button>
-  </nav>
-</div>
+  
+<nav class="top-nav">
+  <a href="#" onclick="showTab('dashboard'); return false;">Dashboard</a>
+  <a href="#" onclick="showTab('products'); return false;">My Products</a>
+  <a href="#" onclick="showTab('subscription'); return false;">My Subscription</a>
+  <a href="#" onclick="showTab('add'); return false;">Add Products</a>
+  <a href="#" onclick="showTab('messages'); return false;">Customer Messages</a>
+  <a href="#" onclick="showTab('profile'); return false;">Business Profile</a>
+</nav>
+  
 
 <script>
 function showTab(id) {
