@@ -5,260 +5,178 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123C69">
-<title>Product Details - MWAKIFY</title>
+<title>My Profile - MWAKIFY</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1faee;color:#172b3a;font-family:Arial,sans-serif;padding-bottom:30px}
-header{background:#123c69;color:white;padding:16px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:23px;font-weight:900}
-header a{color:white;text-decoration:none;font-size:14px}
-main{max-width:750px;margin:auto}
-.gallery{background:#fff}
-.gallery img{width:100%;height:300px;object-fit:contain;background:white}
-.content{padding:16px}
-h1{font-size:21px;line-height:1.4;margin:8px 0}
-.price{font-size:25px;font-weight:bold;color:#2a9d8f;margin:12px 0}
-.muted{color:#777;font-size:13px}
-.card{background:white;padding:16px;border-radius:12px;margin:12px 0}
-button{border:0;border-radius:9px;padding:14px;font-weight:bold;font-size:15px;cursor:pointer}
-.primary{background:#123c69;color:white;width:100%}
-.teal{background:#2a9d8f;color:white;width:100%}
-.outline{background:white;border:1px solid #123c69;color:#123c69;width:100%}
-.actions{display:grid;gap:10px}
-.seller{font-weight:bold;color:#123c69}
-textarea{width:100%;min-height:85px;padding:12px;border:1px solid #ccc;border-radius:9px;font:inherit;resize:vertical}
-input{width:100%;padding:12px;border:1px solid #ccc;border-radius:9px;font:inherit;margin:7px 0}
-.hidden{display:none}
+body{margin:0;background:#F1FAEE;font-family:Arial,sans-serif;color:#172B3A;padding-bottom:85px}
+header{background:#123C69;color:white;padding:22px 17px}
+header h2{margin:0;font-size:24px}
+header p{margin:5px 0 0;font-size:12px}
+main{max-width:600px;margin:auto;padding:15px}
+.card{background:white;padding:18px;border-radius:14px;margin-bottom:15px;box-shadow:0 2px 8px #0000000d}
+.avatar{width:75px;height:75px;border-radius:50%;background:#2A9D8F;color:white;display:grid;place-items:center;font-size:30px;font-weight:bold;margin:auto}
+.name{text-align:center;font-size:21px;font-weight:bold;margin-top:12px}
+.phone{text-align:center;color:#777;margin-top:5px;font-size:14px}
+.info{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #eee;gap:10px}
+.info:last-child{border:0}
+.info span:first-child{color:#777}
+.info span:last-child{font-weight:bold;text-align:right;overflow-wrap:anywhere}
+h3{color:#123C69;margin:0 0 13px}
+.menu{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid #eee;text-decoration:none;color:#123C69;font-weight:bold}
+.menu:last-child{border:0}
+.menu span:first-child{font-size:18px;margin-right:12px}
+.menu-left{display:flex;align-items:center}
+.arrow{color:#2A9D8F}
+button{width:100%;padding:14px;border:0;border-radius:9px;background:#2A9D8F;color:white;font-weight:bold;font-size:15px}
+.logout{background:#b83232;margin-top:5px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 2px;box-shadow:0 -2px 10px #0002}
+nav a{text-decoration:none;color:#123C69;font-size:11px;text-align:center;font-weight:bold}
+nav a span{display:block;font-size:21px;margin-bottom:3px}
+nav a.current{color:#2A9D8F}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">MWAKIFY</div>
-  <a href="home.html">← Back to shopping</a>
+  <h2>My Profile</h2>
+  <p>Manage your MWAKIFY account</p>
 </header>
 
 <main>
-  <div id="loading" class="content">Loading product...</div>
 
-  <div id="details" class="hidden">
-    <div class="gallery">
-      <img id="productImage" alt="Product image">
-    </div>
+<div class="card">
+  <div class="avatar" id="avatar">M</div>
+  <div class="name" id="fullName">Loading...</div>
+  <div class="phone" id="phone"></div>
+</div>
 
-    <div class="content">
-      <h1 id="productName"></h1>
-      <div class="price" id="productPrice"></div>
+<div class="card">
+  <h3>Personal Information</h3>
 
-      <div class="card">
-        <strong>Price History</strong>
-        <p class="muted" id="priceHistory">No price history available yet.</p>
-      </div>
-
-      <div class="card">
-        <strong>Seller</strong>
-        <p class="seller" id="sellerName">Loading seller...</p>
-        <p class="muted" id="sellerLocation"></p>
-      </div>
-
-      <div class="actions">
-        <button class="outline" onclick="requestCallback()">Request call back</button>
-        <button class="primary" onclick="showContact()">Show contact</button>
-        <button class="teal" onclick="startChat()">Chat with the seller</button>
-        <button class="outline" onclick="makeOffer()">Make an offer</button>
-        <button class="outline" onclick="checkAvailability()">Is this available?</button>
-      </div>
-
-      <div class="card">
-        <strong>Last price</strong>
-        <p class="price" id="lastPrice">--</p>
-      </div>
-
-      <div class="card">
-        <strong>Product description</strong>
-        <p id="productDescription" class="muted"></p>
-      </div>
-
-      <div class="card">
-        <strong>Chat with seller</strong>
-        <textarea id="messageText" placeholder="Type a message..."></textarea>
-        <button class="teal" style="margin-top:10px" onclick="sendMessage()">Start chat</button>
-      </div>
-    </div>
+  <div class="info">
+    <span>Full name</span>
+    <span id="nameInfo">Loading...</span>
   </div>
+
+  <div class="info">
+    <span>Phone number</span>
+    <span id="phoneInfo">--</span>
+  </div>
+
+  <div class="info">
+    <span>Country</span>
+    <span id="countryInfo">--</span>
+  </div>
+
+  <div class="info">
+    <span>Currency</span>
+    <span id="currencyInfo">--</span>
+  </div>
+</div>
+
+<div class="card">
+  <h3>My Account</h3>
+
+  <a class="menu" href="sell.html">
+    <div class="menu-left"><span>🏪</span> Seller Centre</div>
+    <span class="arrow">›</span>
+  </a>
+
+  <a class="menu" href="saved.html">
+    <div class="menu-left"><span>❤️</span> Saved Products</div>
+    <span class="arrow">›</span>
+  </a>
+
+  <a class="menu" href="messages.html">
+    <div class="menu-left"><span>💬</span> My Messages</div>
+    <span class="arrow">›</span>
+  </a>
+
+  <a class="menu" href="home.html">
+    <div class="menu-left"><span>🛍️</span> Continue Shopping</div>
+    <span class="arrow">›</span>
+  </a>
+</div>
+
+<div class="card">
+  <h3>Account Security</h3>
+  <button class="logout" onclick="logout()">Sign Out</button>
+</div>
+
 </main>
 
+<nav>
+  <a href="home.html"><span>🏠</span>Home</a>
+  <a href="saved.html"><span>❤️</span>Saved</a>
+  <a href="sell.html"><span>➕</span>Sell</a>
+  <a href="messages.html"><span>💬</span>Messages</a>
+  <a href="profile.html" class="current"><span>👤</span>Profile</a>
+</nav>
+
 <script>
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
 
-let product = null;
-let seller = null;
-let currentUser = null;
-
-const productId = new URLSearchParams(location.search).get("id");
-
-function safe(value){
-  return String(value ?? "").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[c]);
-}
-
-function money(){
-  return `${product.currency || "SSP"} ${Number(product.price || 0).toLocaleString()}`;
-}
-
-async function init(){
-  const {data:auth,error:authError}=await db.auth.getUser();
+async function loadProfile(){
+  const {data:auth,error:authError} = await db.auth.getUser();
 
   if(authError || !auth.user){
     location.replace("index.html");
     return;
   }
 
-  currentUser=auth.user;
+  const user = auth.user;
 
-  if(!productId){
-    document.getElementById("loading").textContent="Product not found.";
-    return;
-  }
-
-  const {data,error}=await db
-    .from("products")
-    .select("*")
-    .eq("id",productId)
-    .eq("status","active")
+  const {data,error} = await db
+    .from("profiles")
+    .select("full_name,phone,country,currency")
+    .eq("id",user.id)
     .maybeSingle();
 
-  if(error || !data){
-    document.getElementById("loading").textContent="Product not found or unavailable.";
+  if(error){
+    alert("Could not load your profile: " + error.message);
     return;
   }
 
-  product=data;
+  const profile = data || {};
+  const name = profile.full_name || "MWAKIFY User";
+  const phone = profile.phone || user.phone || "Not provided";
+  const country = profile.country || "Not provided";
+  const currency = profile.currency || "Not provided";
 
-  const {data:business}=await db
-    .from("businesses")
-    .select("business_name,phone,country,owner_id")
-    .eq("id",product.business_id)
-    .maybeSingle();
+  document.getElementById("fullName").textContent = name;
+  document.getElementById("phone").textContent = phone;
+  document.getElementById("avatar").textContent =
+    name.charAt(0).toUpperCase();
 
-  seller=business;
-
-  document.getElementById("productName").textContent=product.product_name || "Product";
-  document.getElementById("productPrice").textContent=money();
-  document.getElementById("lastPrice").textContent=money();
-  document.getElementById("productDescription").textContent=product.description || "No description provided.";
-  document.getElementById("productImage").src=product.image_url || "https://placehold.co/600x400?text=MWAKIFY";
-  document.getElementById("productImage").onerror=function(){
-    this.src="https://placehold.co/600x400?text=MWAKIFY";
-  };
-
-  document.getElementById("sellerName").textContent=seller?.business_name || "MWAKIFY Seller";
-  document.getElementById("sellerLocation").textContent=seller?.country || "";
-
-  document.getElementById("loading").classList.add("hidden");
-  document.getElementById("details").classList.remove("hidden");
+  document.getElementById("nameInfo").textContent = name;
+  document.getElementById("phoneInfo").textContent = phone;
+  document.getElementById("countryInfo").textContent = country;
+  document.getElementById("currencyInfo").textContent = currency;
 }
 
-async function showContact(){
-  if(!seller?.phone){
-    alert("Seller contact is not available.");
-    return;
-  }
-  alert("Seller contact: "+seller.phone);
-}
+async function logout(){
+  if(!confirm("Are you sure you want to sign out?")) return;
 
-async function startChat(){
-  await sendMessage("Hello, I am interested in your product.");
-}
+  const {error} = await db.auth.signOut();
 
-async function requestCallback(){
-  await sendMessage("Please call me about this product.");
-}
-
-async function checkAvailability(){
-  await sendMessage("Hello, is this product still available?");
-}
-
-async function makeOffer(){
-  const amount=prompt("Enter your offer amount:");
-  if(!amount || !Number.isFinite(Number(amount)) || Number(amount)<=0)return;
-  await sendMessage("My offer is "+amount+" "+(product.currency || "SSP")+".");
-}
-
-async function sendMessage(defaultText=""){
-  if(!seller?.owner_id){
-    alert("Seller information is unavailable.");
+  if(error){
+    alert("Sign out failed: " + error.message);
     return;
   }
 
-  if(seller.owner_id===currentUser.id){
-    alert("This is your own product.");
-    return;
-  }
-
-  const message=(defaultText || document.getElementById("messageText").value).trim();
-  if(!message){
-    alert("Please type a message.");
-    return;
-  }
-
-  const {data:existing,error:findError}=await db
-    .from("conversations")
-    .select("id")
-    .eq("buyer_id",currentUser.id)
-    .eq("seller_id",seller.owner_id)
-    .eq("product_id",product.id)
-    .maybeSingle();
-
-  if(findError){
-    alert("Could not open conversation: "+findError.message);
-    return;
-  }
-
-  let conversationId=existing?.id;
-
-  if(!conversationId){
-    const {data:newConversation,error:createError}=await db
-      .from("conversations")
-      .insert({
-        buyer_id:currentUser.id,
-        seller_id:seller.owner_id,
-        product_id:product.id
-      })
-      .select("id")
-      .single();
-
-    if(createError){
-      alert("Could not start chat: "+createError.message);
-      return;
-    }
-    conversationId=newConversation.id;
-  }
-
-  const {error:messageError}=await db
-    .from("messages")
-    .insert({
-      conversation_id:conversationId,
-      sender_id:currentUser.id,
-      recipient_id:seller.owner_id,
-      message_text:message
-    });
-
-  if(messageError){
-    alert("Message failed: "+messageError.message);
-    return;
-  }
-
-  location.href="messages.html";
+  location.replace("index.html");
 }
 
-init();
+loadProfile();
 </script>
+
 </body>
 </html>
