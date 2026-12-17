@@ -3,423 +3,438 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b4e">
-<title>MWAKIFY | Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#159447">
+<title>MWAKIFY | Shop • Sell • Grow</title>
 
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f4f6f5;
-  color: #102b4e;
-  padding-bottom: 85px;
-}
-
-header {
-  background: white;
-  padding: 16px;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  box-shadow: 0 2px 8px #00000010;
-}
-
-.logo {
-  color: #159447;
-  font-size: 27px;
-  font-weight: 900;
-}
-
-.location {
-  color: #777;
-  font-size: 12px;
-  margin-top: 4px;
-}
-
-.search {
-  margin-top: 15px;
-}
-
-.search input {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #ddd;
-  border-radius: 9px;
-  font-size: 14px;
-}
-
-main {
-  padding: 18px 15px;
-}
-
-.welcome {
-  margin-bottom: 20px;
-}
-
-.welcome h2 {
-  font-size: 21px;
-  margin-bottom: 6px;
-}
-
-.welcome p {
-  color: #777;
-  font-size: 13px;
-}
-
-.banner {
-  background: #102b4e;
-  color: white;
-  padding: 25px 18px;
-  border-radius: 13px;
-  margin-bottom: 25px;
-}
-
-.banner h2 {
-  font-size: 21px;
-  margin-bottom: 9px;
-}
-
-.banner p {
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-h3 {
-  font-size: 17px;
-  margin-bottom: 15px;
-}
-
-.categories {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  padding-bottom: 20px;
-}
-
-.category {
-  min-width: 95px;
-  background: white;
-  padding: 15px 8px;
-  border-radius: 10px;
-  text-align: center;
-  font-size: 12px;
-  border: 1px solid #eee;
-}
-
-.category span {
-  display: block;
-  font-size: 25px;
-  margin-bottom: 7px;
-}
-
-.empty {
-  background: white;
-  padding: 30px 15px;
-  text-align: center;
-  border-radius: 12px;
-  color: #777;
-  font-size: 13px;
-}
-
-.empty strong {
-  display: block;
-  color: #102b4e;
-  margin-bottom: 8px;
-  font-size: 15px;
-}
-
-.bottom-menu {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 70px;
-  background: white;
-  border-top: 1px solid #ddd;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  z-index: 999;
-}
-
-.menu-item {
-  flex: 1;
-  border: none;
-  background: transparent;
-  color: #777;
-  font-size: 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  cursor: pointer;
-}
-
-.menu-item .symbol {
-  font-size: 21px;
-}
-
-.menu-item.active {
-  color: #159447;
-  font-weight: bold;
-}
-
-button:focus-visible {
-  outline: 2px solid #159447;
-}
-</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-  <script>
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
-  </script>
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#142440">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="google-site-verification" content="h95aD2Dzq0H-XMRE_Z2m4rjNPTfsJ-VkKbHBN12wzBk" />
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#f5f8f7;
+  color:#102b4e;
+  padding-bottom:90px;
+}
+
+header{
+  background:white;
+  padding:15px;
+  position:sticky;
+  top:0;
+  z-index:20;
+  box-shadow:0 2px 8px #0001;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  color:#159447;
+  font-size:27px;
+  font-weight:900;
+}
+
+.tagline{
+  font-size:10px;
+  color:#102b4e;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.location{
+  margin-top:12px;
+  font-size:13px;
+  color:#536276;
+}
+
+.search{
+  margin-top:13px;
+}
+
+.search input{
+  width:100%;
+  padding:14px;
+  border:1px solid #dce4ed;
+  border-radius:25px;
+  font-size:14px;
+  background:#f4f7fb;
+  outline:none;
+}
+
+main{padding:16px}
+
+.banner{
+  background:linear-gradient(120deg,#075b39,#159447);
+  color:white;
+  padding:25px 18px;
+  border-radius:16px;
+  margin:8px 0 25px;
+  min-height:155px;
+  position:relative;
+  overflow:hidden;
+}
+
+.banner h2{
+  font-size:23px;
+  line-height:1.2;
+  max-width:260px;
+}
+
+.banner h2 span{color:#ffe32d}
+
+.banner p{
+  font-size:13px;
+  line-height:1.5;
+  margin-top:12px;
+  max-width:250px;
+}
+
+.banner .shop-icon{
+  position:absolute;
+  right:12px;
+  bottom:15px;
+  font-size:65px;
+  opacity:.9;
+}
+
+.section-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:22px 0 13px;
+}
+
+.section-title h3{font-size:19px}
+
+.see-all{
+  color:#159447;
+  font-size:13px;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.categories{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding-bottom:8px;
+}
+
+.category{
+  min-width:88px;
+  background:#eaf2fc;
+  border-radius:13px;
+  padding:15px 8px;
+  text-align:center;
+  font-size:12px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.category span{
+  display:block;
+  font-size:27px;
+  margin-bottom:7px;
+}
+
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.product-card{
+  background:white;
+  border:1px solid #e0e7ed;
+  border-radius:13px;
+  overflow:hidden;
+  min-width:0;
+  cursor:pointer;
+}
+
+.product-card img{
+  width:100%;
+  height:135px;
+  object-fit:cover;
+  display:block;
+  background:#edf2f5;
+}
+
+.product-info{padding:10px}
+
+.product-card h4{
+  font-size:13px;
+  line-height:1.35;
+  min-height:34px;
+  margin-bottom:7px;
+}
+
+.price{
+  color:#087c32;
+  font-size:17px;
+  font-weight:900;
+  margin-bottom:7px;
+}
+
+.product-location{
+  font-size:11px;
+  color:#64748b;
+  margin-bottom:10px;
+}
+
+.chat-button{
+  width:100%;
+  padding:10px 5px;
+  border:0;
+  border-radius:8px;
+  background:#159447;
+  color:white;
+  font-size:12px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.empty{
+  grid-column:1/-1;
+  text-align:center;
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  color:#64748b;
+  font-size:13px;
+}
+
+.bottom-menu{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:75px;
+  background:white;
+  border-top:1px solid #ddd;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  z-index:30;
+}
+
+.menu-item{
+  border:0;
+  background:none;
+  color:#102b4e;
+  font-size:11px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  cursor:pointer;
+}
+
+.menu-item span{font-size:23px}
+
+.menu-item.active{
+  color:#159447;
+  font-weight:bold;
+}
+
+@media(max-width:360px){
+  .product-card img{height:110px}
+  .price{font-size:15px}
+}
+</style>
 </head>
 
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/service-worker.js")
-      .then(() => console.log("MWAKIFY app is ready"))
-      .catch(error => console.error("App setup error:", error));
-  });
-}
-</script>
-  <body>
+<body>
 
 <header>
-  <div class="logo">MWAKIFY</div>
+  <div class="top">
+    <div>
+      <div class="logo">🛒 MWAKIFY</div>
+      <div class="tagline">SHOP • SELL • GROW</div>
+    </div>
+    <div style="font-size:25px">☰</div>
+  </div>
+
   <div class="location">📍 South Sudan</div>
 
   <div class="search">
-    <input id="searchInput"
-      type="search"
-      placeholder="Search products and businesses...">
+    <input id="searchInput" type="search"
+      placeholder="🔍 Search products and businesses...">
   </div>
 </header>
 
 <main>
 
-  <section class="welcome">
-    <h2>Welcome to MWAKIFY</h2>
-    <p>Shop, sell and grow your business.</p>
-  </section>
-
   <section class="banner">
-    <h2>Your Marketplace, Your Opportunity.</h2>
+    <h2>Your Marketplace,<br><span>Your Opportunity.</span></h2>
     <p>Discover products and connect with businesses across South Sudan.</p>
+    <div class="shop-icon">🛍️</div>
   </section>
 
-  
-<h3>Categories</h3>
-
-<section class="categories">
-  <div class="category" onclick="openCategory('Electronics')">
-    <span>📱</span>Electronics
+  <div class="section-title">
+    <h3>▦ Categories</h3>
+    <a class="see-all" href="category.html">See All →</a>
   </div>
 
-  <div class="category" onclick="openCategory('Fashion')">
-    <span>👕</span>Fashion
+  <section class="categories">
+    <div class="category" onclick="openCategory('Electronics')">
+      <span>📱</span>Electronics
+    </div>
+    <div class="category" onclick="openCategory('Fashion')">
+      <span>👕</span>Fashion
+    </div>
+    <div class="category" onclick="openCategory('Home')">
+      <span>🏠</span>Home
+    </div>
+    <div class="category" onclick="openCategory('Groceries')">
+      <span>🛒</span>Groceries
+    </div>
+    <div class="category" onclick="openCategory('Vehicles')">
+      <span>🚗</span>Vehicles
+    </div>
+    <div class="category" onclick="openCategory('Services')">
+      <span>💼</span>Services
+    </div>
+  </section>
+
+  <div class="section-title">
+    <h3>⭐ Featured Products</h3>
+    <span class="see-all">Shop Now</span>
   </div>
 
-  <div class="category" onclick="openCategory('Home')">
-    <span>🏠</span>Home
+  <div id="featuredProducts" class="products-grid">
+    <p class="empty">Loading products...</p>
   </div>
-
-  <div class="category" onclick="openCategory('Groceries')">
-    <span>🛒</span>Groceries
-  </div>
-
-  <div class="category" onclick="openCategory('Vehicles')">
-    <span>🚗</span>Vehicles
-  </div>
-
-  <div class="category" onclick="openCategory('Services')">
-    <span>💼</span>Services
-  </div>
-</section>
-
-<script>
-function openCategory(name) {
-  window.location.href = "category.html?name=" + encodeURIComponent(name);
-}
-</script>
-  
-
-  <h3>Featured Products</h3>
-
-<div id="featuredProducts" class="products-grid">
-  <p>Loading products...</p>
-</div>
 
 </main>
 
 <nav class="bottom-menu">
-
-  <button class="menu-item active" data-page="home.html">
-    <span class="symbol">⌂</span>
-    Home
+  <button class="menu-item active" onclick="goTo('home.html')">
+    <span>⌂</span>Home
   </button>
-
-  <button class="menu-item" data-page="saved.html">
-    <span class="symbol">♡</span>
-    Saved
+  <button class="menu-item" onclick="goTo('saved.html')">
+    <span>♡</span>Saved
   </button>
-
-  <button class="menu-item" data-page="sell.html">
-    <span class="symbol">＋</span>
-    Sell
+  <button class="menu-item" onclick="goTo('sell.html')">
+    <span>＋</span>Sell
   </button>
-
-  <button class="menu-item" data-page="messages.html">
-    <span class="symbol">✉</span>
-    Messages
+  <button class="menu-item" onclick="goTo('messages.html')">
+    <span>✉</span>Messages
   </button>
-
-  <button class="menu-item" data-page="profile.html">
-    <span class="symbol">♙</span>
-    Profile
+  <button class="menu-item" onclick="goTo('profile.html')">
+    <span>♙</span>Profile
   </button>
-
 </nav>
 
-
-
 <script>
-document.querySelectorAll(".menu-item").forEach(button => {
-  button.addEventListener("click", () => {
-    const page = button.dataset.page;
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
 
-    if (
-      page === "home.html" ||
-page === "profile.html" ||
-page === "saved.html" ||
-page === "sell.html" ||
-page === "messages.html"
-    ) {
-      window.location.href = page;
-    } else {
-      alert("This MWAKIFY section is being prepared. Please check again soon.");
-    }
-  });
-});
-
-const searchInput = document.getElementById("searchInput");
-
-if (searchInput) {
-  searchInput.addEventListener("input", function() {
-    const query = this.value.trim().toLowerCase();
-    const empty = document.querySelector(".empty");
-
-    if (empty) {
-      empty.style.display = query ? "none" : "block";
-    }
-  });
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
 }
-</script>
-  
-</body>
-</html>
 
+function goTo(page){
+  window.location.href = page;
+}
 
-<script>
-async function loadFeaturedProducts() {
-  const container = document.getElementById("featuredProducts");
+function openCategory(name){
+  window.location.href =
+    "category.html?name=" + encodeURIComponent(name);
+}
 
-  const { data, error } = await db
+function viewProduct(id){
+  window.location.href =
+    "product.html?id=" + encodeURIComponent(id);
+}
+
+async function loadFeaturedProducts(){
+  const container =
+    document.getElementById("featuredProducts");
+
+  const {data,error} = await db
     .from("products")
-    .select("id, product_name, description, price, currency, image_url, category")
-    .eq("status", "active")
-    .order("created_at", { ascending: false });
+    .select("id,product_name,description,price,currency,image_url,category")
+    .eq("status","active")
+    .order("created_at",{ascending:false});
 
-  if (error) {
-    container.innerHTML = "<p>Could not load products.</p>";
+  if(error){
     console.error(error);
+    container.innerHTML =
+      '<p class="empty">Could not load products. Please try again.</p>';
     return;
   }
 
-  if (!data || data.length === 0) {
-    container.innerHTML = "<p>No products available yet.</p>";
+  if(!data || data.length === 0){
+    container.innerHTML =
+      '<p class="empty">No products available yet.</p>';
     return;
   }
 
   container.innerHTML = data.map(product => `
-    <div class="product-card">
-      ${product.image_url
-        ? `<img src="${product.image_url}" alt="${product.product_name}">`
-        : ""}
-      <h4>${product.product_name}</h4>
-      <p>${product.description || ""}</p>
-      <strong>${Number(product.price).toLocaleString()} ${product.currency || ""}</strong>
-      <p>${product.category || ""}</p>
-    </div>
+    <article class="product-card"
+      data-id="${escapeHTML(product.id)}">
+
+      <img
+        src="${escapeHTML(product.image_url || '')}"
+        alt="${escapeHTML(product.product_name)}"
+        onerror="this.style.display='none'">
+
+      <div class="product-info">
+        <h4>${escapeHTML(product.product_name)}</h4>
+
+        <div class="price">
+          ${Number(product.price).toLocaleString()}
+          ${escapeHTML(product.currency || "SSP")}
+        </div>
+
+        <div class="product-location">
+          📍 South Sudan
+        </div>
+
+        <button class="chat-button" type="button">
+          ● Chat / View Product
+        </button>
+      </div>
+    </article>
   `).join("");
+
+  container.querySelectorAll(".product-card").forEach(card => {
+    card.addEventListener("click", () => {
+      viewProduct(card.dataset.id);
+    });
+  });
 }
+
+document.getElementById("searchInput")
+.addEventListener("input", function(){
+  const query = this.value.toLowerCase().trim();
+
+  document.querySelectorAll(".product-card").forEach(card => {
+    card.style.display =
+      card.innerText.toLowerCase().includes(query)
+      ? ""
+      : "none";
+  });
+});
 
 loadFeaturedProducts();
-  </script>
-<style>
-.products-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  width: 100%;
-}
+</script>
 
-.product-card {
-  width: 100%;
-  min-width: 0;
-  padding: 8px;
-  border-radius: 10px;
-  background: white;
-  overflow: hidden;
-}
-
-.product-card img {
-  width: 100%;
-  height: 115px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.product-card h4 {
-  font-size: 13px;
-  margin: 7px 0;
-}
-
-.product-card p {
-  font-size: 11px;
-  line-height: 1.4;
-  margin: 4px 0;
-}
-
-.product-card strong {
-  font-size: 12px;
-}
-
-@media (max-width: 360px) {
-  .products-grid {
-    gap: 7px;
-  }
-
-  .product-card img {
-    height: 100px;
-  }
-  }
-</style>
 </body>
 </html>
-
