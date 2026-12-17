@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MWAKIFY - Product Details</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1faee;color:#172b4d;font-family:Arial,sans-serif}
+header{background:#123c69;color:white;padding:15px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#2a9d8f}
+header a{color:white;text-decoration:none}
+main{max-width:650px;margin:auto;padding:12px}
+.back{display:block;margin:8px 0 14px;color:#123c69;text-decoration:none;font-weight:bold}
+.card{background:white;border-radius:13px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px #123c6910}
+.photo{width:100%;height:250px;object-fit:contain;background:#f7f9fb;border-radius:10px}
+h1{font-size:21px;line-height:1.35;margin:12px 0 7px}
+.price{font-size:26px;font-weight:bold;color:#159447;margin:8px 0}
+.muted{font-size:13px;color:#667085}
+h2{font-size:17px;color:#123c69;margin:3px 0 12px}
+.description{line-height:1.6;white-space:pre-wrap}
+.seller{display:flex;align-items:center;gap:12px}
+.avatar{width:45px;height:45px;border-radius:50%;background:#123c69;color:white;display:grid;place-items:center;font-size:20px;font-weight:bold}
+button{border:0;border-radius:9px;padding:13px;font-size:14px;font-weight:bold;width:100%;margin-top:8px;cursor:pointer}
+.green{background:#159447;color:white}
+.blue{background:#123c69;color:white}
+.light{background:#e7f4f1;color:#123c69}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+textarea{width:100%;height:75px;padding:11px;border:1px solid #ccd3dd;border-radius:9px;font:inherit}
+#contact{display:none;margin-top:10px;padding:12px;background:#e7f4f1;border-radius:8px}
+#loading,#error{text-align:center;padding:35px}
+.buybar{position:sticky;bottom:0;background:white;padding:10px;box-shadow:0 -3px 12px #0001}
+.buybar button{margin:0}
+footer{text-align:center;padding:16px;color:#667085;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MWAKI<span>FY</span></div>
+  <a href="home.html">Home</a>
+</header>
+
+<main>
+<a class="back" href="home.html">← Back to products</a>
+<div id="loading">Loading product...</div>
+<div id="error" style="display:none;color:#b42318"></div>
+
+<div id="content" style="display:none">
+  <div class="card">
+    <img id="photo" class="photo" alt="Product photo">
+    <h1 id="name"></h1>
+    <div class="price" id="price"></div>
+    <div class="muted" id="location"></div>
+  </div>
+
+  <div class="card">
+    <h2>Product Description</h2>
+    <div class="description" id="description"></div>
+  </div>
+
+  <div class="card">
+    <h2>Price Information</h2>
+    <div id="lastPrice">Last price: Not available</div>
+    <p class="muted">Price history will appear here when price tracking is added.</p>
+  </div>
+
+  <div class="card">
+    <h2>Seller Information</h2>
+    <div class="seller">
+      <div class="avatar" id="avatar">S</div>
+      <div>
+        <strong id="sellerName">Seller</strong>
+        <div class="muted" id="sellerCountry"></div>
+      </div>
+    </div>
+    <button class="light" onclick="showContact()">Show Contact</button>
+    <div id="contact"></div>
+  </div>
+
+  <div class="card">
+    <h2>Contact Seller</h2>
+    <div class="row">
+      <button class="blue" onclick="quickMessage('Please call me about this product.')">Request Call Back</button>
+      <button class="light" onclick="quickMessage('I would like to make an offer for this product.')">Make an Offer</button>
+    </div>
+    <button class="light" onclick="quickMessage('Is this product available?')">Is This Available?</button>
+    <textarea id="message" placeholder="Type a message to the seller..."></textarea>
+    <button class="green" id="sendButton" onclick="sendMessage()">Start Chat</button>
+  </div>
+</div>
+</main>
+
+<div class="buybar" id="buybar" style="display:none">
+  <button class="green" onclick="buyNow()">Buy Now</button>
+</div>
+
+<footer>MWAKIFY • BUY • SELL • GROW</footer>
+
+<script>
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+let currentUser = null;
+let product = null;
+let seller = null;
+
+async function loadProduct(){
+  try{
+    const {data:auth,error:authError} = await db.auth.getUser();
+    if(authError || !auth.user){
+      location.href="index.html";
+      return;
+    }
+    currentUser=auth.user;
+
+    const productId=new URLSearchParams(location.search).get("id");
+    if(!productId) throw new Error("Product ID is missing.");
+
+    const {data,error}=await db.from("products")
+      .select("*")
+      .eq("id",productId)
+      .eq("status","active")
+      .maybeSingle();
+
+    if(error) throw error;
+    if(!data) throw new Error("Product not found or not available.");
+    product=data;
+
+    const {data:business,error:businessError}=await db.from("businesses")
+      .select("business_name,phone,country,owner_id")
+      .eq("id",product.business_id)
+      .maybeSingle();
+
+    if(businessError) throw businessError;
+    if(!business) throw new Error("Seller information not found.");
+    seller=business;
+
+    document.getElementById("name").textContent=product.product_name || "Product";
+    document.getElementById("price").textContent=
+      (product.currency || "SSP")+" "+Number(product.price || 0).toLocaleString();
+    document.getElementById("description").textContent=
+      product.description || "No description provided.";
+    document.getElementById("location").textContent=seller.country || "South Sudan";
+    document.getElementById("sellerName").textContent=
+      seller.business_name || "MWAKIFY Seller";
+    document.getElementById("sellerCountry").textContent=
+      seller.country || "South Sudan";
+    document.getElementById("avatar").textContent=
+      (seller.business_name || "S").charAt(0).toUpperCase();
+
+    const photo=document.getElementById("photo");
+    if(product.image_url){
+      photo.src=product.image_url;
+    }else{
+      photo.alt="No product photo available";
+    }
+    photo.onerror=()=>{photo.removeAttribute("src");photo.alt="No product photo available";};
+
+    document.getElementById("loading").style.display="none";
+    document.getElementById("content").style.display="block";
+    document.getElementById("buybar").style.display="block";
+
+  }catch(error){
+    document.getElementById("loading").style.display="none";
+    document.getElementById("error").textContent=error.message;
+    document.getElementById("error").style.display="block";
+  }
+}
+
+function showContact(){
+  const box=document.getElementById("contact");
+  box.style.display="block";
+  box.textContent=seller.phone
+    ? "Seller phone: "+seller.phone
+    : "Seller phone number is not available.";
+}
+
+function quickMessage(text){
+  document.getElementById("message").value=text;
+  sendMessage();
+}
+
+async function buyNow(){
+  if(!confirm("Send the seller a message that you want to buy this product?")) return;
+  document.getElementById("message").value=
+    "Hello, I want to buy this product. Please contact me about completing the purchase.";
+  await sendMessage();
+}
+
+async function sendMessage(){
+  const button=document.getElementById("sendButton");
+  const message=document.getElementById("message").value.trim();
+
+  if(!message){
+    alert("Please type a message first.");
+    return;
+  }
+  if(!seller || !seller.owner_id){
+    alert("Seller account information is missing.");
+    return;
+  }
+  if(seller.owner_id===currentUser.id){
+    alert("You cannot message your own business.");
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="Sending...";
+
+  try{
+    let {data:conversation,error}=await db.from("conversations")
+      .select("id")
+      .eq("buyer_id",currentUser.id)
+      .eq("seller_id",seller.owner_id)
+      .eq("product_id",product.id)
+      .maybeSingle();
+
+    if(error) throw error;
+
+    if(!conversation){
+      const result=await db.from("conversations")
+        .insert({
+          buyer_id:currentUser.id,
+          seller_id:seller.owner_id,
+          product_id:product.id
+        })
+        .select("id")
+        .single();
+
+      if(result.error) throw result.error;
+      conversation=result.data;
+    }
+
+    const {error:messageError}=await db.from("messages").insert({
+      conversation_id:conversation.id,
+      sender_id:currentUser.id,
+      recipient_id:seller.owner_id,
+      message_text:message
+    });
+
+    if(messageError) throw messageError;
+
+    alert("Message sent!");
+    location.href="messages.html";
+
+  }catch(error){
+    alert("Could not send message: "+error.message);
+    button.disabled=false;
+    button.textContent="Start Chat";
+  }
+}
+
+loadProduct();
+</script>
+</body>
+</html>
