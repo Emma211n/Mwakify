@@ -3,345 +3,310 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MWAKIFY | Messages</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f2f5f8;font-family:Arial,sans-serif;color:#172b45}
-header{background:#102b4e;color:white;padding:17px;text-align:center}
-header h2{color:#e5b94f;margin:0}
-.container{max-width:700px;margin:auto;padding:15px}
-.card{background:white;border-radius:12px;padding:16px;margin-bottom:15px}
-.status{background:#eef3f8;padding:12px;border-radius:7px;font-size:14px}
-.conversation{padding:13px;border-bottom:1px solid #eee;cursor:pointer}
-.conversation:hover{background:#f4f7fb}
-.conversation strong{display:block}
-.conversation small{color:#667085}
-#chatArea{display:none}
-#chatBox{height:350px;overflow-y:auto;background:#f7f9fc;padding:12px;border-radius:8px;margin:12px 0}
-.bubble{max-width:85%;padding:11px;border-radius:12px;margin:9px 0;overflow-wrap:anywhere}
-.mine{background:#dceaff;margin-left:auto}
-.theirs{background:#e6e9ef;margin-right:auto}
-.time{font-size:11px;color:#667085;margin-top:5px}
-.sendArea{display:flex;gap:8px}
-input{min-width:0;flex:1;padding:13px;border:1px solid #ccd3dc;border-radius:8px;font-size:15px}
-button{padding:13px;background:#102b4e;color:white;border:0;border-radius:8px;font-weight:bold}
-button:disabled{opacity:.5}
-.back{background:#e8edf4;color:#102b4e;margin-bottom:12px}
-a{color:#102b4e}
-</style>
-</head>
-<body>
-
-<header>
-<h2>MWAKIFY</h2>
-<p>Customer & Seller Messages</p>
-</header>
-
-<div class="container">
-
-<div class="card">
-<h3>My Messages</h3>
-<div id="status" class="status">Loading your conversations...</div>
-<div id="inbox"></div>
-</div>
-
-<div class="card" id="chatArea">
-<button class="back" id="backButton">← Back to inbox</button>
-<h3 id="chatTitle">Conversation</h3>
-<div id="productInfo" class="status"></div>
-<div id="chatBox"></div>
-<div class="sendArea">
-<input id="messageInput" placeholder="Write a message..." maxlength="5000">
-<button id="sendButton">Send</button>
-</div>
-</div>
-
-<p><a href="home.html">← Back to MWAKIFY Home</a></p>
-</div>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MWAKIFY Messenger</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  color: #17202a;
+}
+
+.header {
+  height: 75px;
+  background: #159447;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 22px;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.logo small {
+  display: block;
+  color: #ffe45c;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.layout {
+  display: flex;
+  height: calc(100vh - 140px);
+  background: white;
+}
+
+.conversation-panel {
+  width: 350px;
+  border-right: 1px solid #e5e5e5;
+  overflow-y: auto;
+  background: white;
+}
+
+.panel-title {
+  padding: 20px;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.search {
+  padding: 0 15px 15px;
+}
+
+.search input {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  outline: none;
+  border-radius: 25px;
+  background: #f0f2f5;
+  font-size: 14px;
+}
+
+.conversation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  cursor: pointer;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.conversation:hover {
+  background: #f4f8f5;
+}
+
+.conversation.active {
+  background: #e5f5eb;
+}
+
+.avatar {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #159447;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+  position: relative;
+}
+
+.online-dot {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  width: 13px;
+  height: 13px;
+  background: #20c66b;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+
+.conversation-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.conversation-info strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.conversation-info p {
+  margin: 0;
+  font-size: 12px;
+  color: #777;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.read-status {
+  color: #1687e8;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.unread-count {
+  background: #159447;
+  color: white;
+  border-radius: 50%;
+  min-width: 21px;
+  height: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.chat-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  padding: 15px 22px;
+  gap: 13px;
+  border-bottom: 1px solid #eee;
+}
+
+.chat-header strong {
+  font-size: 16px;
+}
+
+.chat-header p {
+  margin: 5px 0 0;
+  color: #159447;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="logo">
+    MWAKIFY
+    <small>BUY • SELL • GROW</small>
+  </div>
+  <div>🔔</div>
+</header>
+
+<style>
+@media(max-width:650px) {
+  .layout {
+    height: calc(100dvh - 135px);
+  }
+
+  .conversation-panel {
+    width: 100%;
+    border-right: none;
+  }
+
+  .chat-panel {
+    display: none;
+  }
+
+  .layout.chat-open .conversation-panel {
+    display: none;
+  }
+
+  .layout.chat-open .chat-panel {
+    display: flex;
+  }
+
+  .back-button {
+    display: block !important;
+  }
+}
+
+.back-button {
+  display: none;
+  border: none;
+  background: #e5f5eb;
+  color: #159447;
+  padding: 9px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+</style>
+
+<main class="layout" id="messengerLayout">
+
+  <section class="conversation-panel">
+    <div class="panel-title">Messages</div>
+
+    <div class="search">
+      <input type="search"
+        id="searchChats"
+        placeholder="Search conversations...">
+    </div>
+
+    <div id="contactList">
+      <p style="padding:15px;color:#777">
+        Your conversations will appear here.
+      </p>
+    </div>
+  </section>
+
+  <section class="chat-panel">
+
+    <div class="chat-header">
+      <button class="back-button" id="backButton">
+        ← Back
+      </button>
+
+      <div class="avatar" id="chatAvatar">M</div>
+
+      <div>
+        <strong id="chatName">MWAKIFY Messages</strong>
+        <p id="chatStatus">Select a conversation</p>
+      </div>
+    </div>
+
+    <div id="messageList"
+      style="flex:1;overflow-y:auto;padding:20px;background:#f7f9fc">
+      <p style="text-align:center;color:#777">
+        Select a person to start chatting.
+      </p>
+    </div>
+
+    <form id="messageForm"
+      style="display:flex;gap:10px;padding:15px;border-top:1px solid #eee">
+
+      <input id="messageText"
+        type="text"
+        placeholder="Write a message..."
+        style="flex:1;min-width:0;padding:13px;border:1px solid #ddd;border-radius:25px"
+        required>
+
+      <button type="submit"
+        style="background:#159447;color:white;border:0;border-radius:25px;padding:12px 20px">
+        Send
+      </button>
+
+    </form>
+
+  </section>
+</main>
+
+<nav style="height:65px;display:flex;justify-content:space-around;align-items:center;background:white;border-top:1px solid #ddd">
+  <a href="home.html">🏠<br>Home</a>
+  <a href="saved.html">♥<br>Saved</a>
+  <a href="sell.html">＋<br>Sell</a>
+  <a href="messages.html" style="color:#159447;font-weight:bold">💬<br>Messages</a>
+  <a href="profile.html">👤<br>Profile</a>
+</nav>
+
 <script>
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-
-let user = null;
-let activeConversation = null;
-let activeChannel = null;
-let otherUser = null;
-
-const statusBox = document.getElementById("status");
-const inbox = document.getElementById("inbox");
-const chatArea = document.getElementById("chatArea");
-const chatBox = document.getElementById("chatBox");
-
-async function start(){
-  const {data,error} = await db.auth.getUser();
-
-  if(error || !data.user){
-    statusBox.textContent = "Please log in to use messages.";
-    return;
-  }
-
-  user = data.user;
-
-  const productId = new URLSearchParams(location.search).get("product_id");
-
-  if(productId){
-    await startProductConversation(productId);
-  }
-
-  await loadInbox();
-}
-
-async function startProductConversation(productId){
-  const {data:product,error} = await db
-    .from("products")
-    .select("id,product_name,image_url,price,currency,business_id")
-    .eq("id",productId)
-    .single();
-
-  if(error || !product){
-    statusBox.textContent = "Product not found or not available.";
-    return;
-  }
-
-  const {data:business,error:businessError} = await db
-    .from("businesses")
-    .select("id,owner_id,business_name")
-    .eq("id",product.business_id)
-    .single();
-
-  if(businessError || !business){
-    statusBox.textContent = "Seller information could not be loaded.";
-    return;
-  }
-
-  if(business.owner_id === user.id){
-    statusBox.textContent = "You are the seller of this product. Open your inbox to view customer conversations.";
-    return;
-  }
-
-  let {data:conversation,error:findError} = await db
-    .from("conversations")
-    .select("*")
-    .eq("buyer_id",user.id)
-    .eq("seller_id",business.owner_id)
-    .eq("product_id",product.id)
-    .maybeSingle();
-
-  if(findError){
-    statusBox.textContent = "Could not open conversation: " + findError.message;
-    return;
-  }
-
-  if(!conversation){
-    const result = await db
-      .from("conversations")
-      .insert({
-        buyer_id:user.id,
-        seller_id:business.owner_id,
-        product_id:product.id
-      })
-      .select()
-      .single();
-
-    if(result.error){
-      statusBox.textContent = "Could not start conversation: " + result.error.message;
-      return;
-    }
-
-    conversation = result.data;
-  }
-
-  await openChat(conversation,product,business);
-}
-
-async function loadInbox(){
-  const {data,error} = await db
-    .from("conversations")
-    .select("*")
-    .or("buyer_id.eq." + user.id + ",seller_id.eq." + user.id)
-    .order("created_at",{ascending:false});
-
-  if(error){
-    statusBox.textContent = "Inbox error: " + error.message;
-    return;
-  }
-
-  inbox.innerHTML = "";
-
-  if(!data.length){
-    statusBox.textContent = "You have no conversations yet. Open a product and tap Chat with Seller to start.";
-    return;
-  }
-
-  statusBox.textContent = "Your conversations";
-
-  for(const conversation of data){
-    const {data:product} = await db
-      .from("products")
-      .select("product_name,price,currency")
-      .eq("id",conversation.product_id)
-      .maybeSingle();
-
-    const {data:business} = await db
-      .from("businesses")
-      .select("business_name")
-      .eq("owner_id",conversation.seller_id)
-      .maybeSingle();
-
-    const item = document.createElement("div");
-    item.className = "conversation";
-
-    const name = document.createElement("strong");
-    name.textContent = conversation.buyer_id === user.id
-      ? "Seller: " + (business?.business_name || "Seller")
-      : "Customer";
-
-    const detail = document.createElement("small");
-    detail.textContent = "Product: " + (product?.product_name || "Product");
-
-    item.appendChild(name);
-    item.appendChild(detail);
-
-    item.addEventListener("click",async()=>{
-      const {data:fullProduct} = await db
-        .from("products")
-        .select("*")
-        .eq("id",conversation.product_id)
-        .maybeSingle();
-
-      const {data:fullBusiness} = await db
-        .from("businesses")
-        .select("*")
-        .eq("owner_id",conversation.seller_id)
-        .maybeSingle();
-
-      await openChat(conversation,fullProduct,fullBusiness);
-    });
-
-    inbox.appendChild(item);
-  }
-}
-
-async function openChat(conversation,product,business){
-  activeConversation = conversation;
-  otherUser = conversation.buyer_id === user.id
-    ? conversation.seller_id
-    : conversation.buyer_id;
-
-  chatArea.style.display = "block";
-  document.getElementById("chatTitle").textContent =
-    conversation.buyer_id === user.id
-      ? "Chat with " + (business?.business_name || "Seller")
-      : "Customer conversation";
-
-  document.getElementById("productInfo").textContent =
-    "Product: " + (product?.product_name || "Product") +
-    (product?.price != null ? " • " + product.price + " " + (product.currency || "") : "");
-
-  await loadChatMessages();
-
-  if(activeChannel){
-    await db.removeChannel(activeChannel);
-  }
-
-  activeChannel = db.channel("chat-" + conversation.id)
-    .on("postgres_changes",{
-      event:"INSERT",
-      schema:"public",
-      table:"messages",
-      filter:"conversation_id=eq." + conversation.id
-    },()=>{
-      loadChatMessages();
-    })
-    .subscribe();
-
-  chatArea.scrollIntoView({behavior:"smooth"});
-}
-
-async function loadChatMessages(){
-  if(!activeConversation) return;
-
-  const {data,error} = await db
-    .from("messages")
-    .select("*")
-    .eq("conversation_id",activeConversation.id)
-    .order("created_at",{ascending:true});
-
-  if(error){
-    chatBox.textContent = "Could not load messages: " + error.message;
-    return;
-  }
-
-  chatBox.innerHTML = "";
-
-  data.forEach(message=>{
-    const bubble = document.createElement("div");
-    bubble.className = "bubble " +
-      (message.sender_id === user.id ? "mine" : "theirs");
-
-    const content = document.createElement("div");
-    content.textContent = message.message_text;
-
-    const time = document.createElement("div");
-    time.className = "time";
-    time.textContent = new Date(message.created_at).toLocaleString();
-
-    bubble.appendChild(content);
-    bubble.appendChild(time);
-    chatBox.appendChild(bubble);
-  });
-
-  chatBox.scrollTop = chatBox.scrollHeight;
-}
-
-async function sendMessage(){
-  const input = document.getElementById("messageInput");
-  const button = document.getElementById("sendButton");
-  const message = input.value.trim();
-
-  if(!message || !activeConversation) return;
-
-  button.disabled = true;
-
-  const {error} = await db.from("messages").insert({
-    conversation_id:activeConversation.id,
-    sender_id:user.id,
-    recipient_id:otherUser,
-    message_text:message
-  });
-
-  button.disabled = false;
-
-  if(error){
-    alert("Message failed: " + error.message);
-    return;
-  }
-
-  input.value = "";
-  await loadChatMessages();
-}
-
-document.getElementById("sendButton").addEventListener("click",sendMessage);
-
-document.getElementById("messageInput").addEventListener("keydown",e=>{
-  if(e.key === "Enter") sendMessage();
+document.getElementById("backButton").addEventListener("click", () => {
+  document.getElementById("messengerLayout").classList.remove("chat-open");
 });
-
-document.getElementById("backButton").addEventListener("click",async()=>{
-  chatArea.style.display = "none";
-  activeConversation = null;
-
-  if(activeChannel){
-    await db.removeChannel(activeChannel);
-    activeChannel = null;
-  }
-});
-
-start();
 </script>
+
 </body>
 </html>
