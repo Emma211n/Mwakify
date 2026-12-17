@@ -125,5 +125,94 @@ button:active {
 
 </div>
 
+
+  <section id="products" class="tab">
+    <div class="card">
+      <h2>📦 My Products</h2>
+      <p>Manage your marketplace listings.</p>
+      <div id="productList">
+        <p>Your products will appear here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="add" class="tab">
+    <div class="card">
+      <h2>🛍️ Add New Product</h2>
+      <p>Show customers what your business offers.</p>
+
+      <label>Product Name</label>
+      <input id="pName" type="text" placeholder="e.g. Men's Shoes">
+
+      <label>Category</label>
+      <input id="pCategory" type="text" placeholder="e.g. Fashion">
+
+      <label>Price (SSP)</label>
+      <input id="pPrice" type="number" placeholder="Enter price">
+
+      <label>Description</label>
+      <textarea id="pDescription" placeholder="Describe your product"></textarea>
+
+      <label>Product Image</label>
+      <input id="pImage" type="file" accept="image/*">
+
+      <button type="button" id="productSubmit" class="main-btn">
+        + Submit Product
+      </button>
+    </div>
+  </section>
+
+  <section id="subscription" class="tab">
+    <div class="card subscription-card">
+      <p class="gold-text">MWAKIFY SELLER MEMBERSHIP</p>
+      <h2>Unlock Your Business Potential</h2>
+      <div class="price">$10 <small>USD / 30 Days</small></div>
+
+      <p>Subscribe to enjoy these benefits:</p>
+
+      <ul>
+        <li>✓ List your products on MWAKIFY</li>
+        <li>✓ Reach more customers</li>
+        <li>✓ Manage your product listings</li>
+        <li>✓ Access Seller Centre tools</li>
+        <li>✓ Grow your business online</li>
+      </ul>
+
+      <button type="button" id="subscribeBtn" class="main-btn">
+        Subscribe Now
+      </button>
+
+      <p class="small-note">Payment is manually verified by MWAKIFY.</p>
+    </div>
+  </section>
+
+  <section id="messages" class="tab">
+    <div class="card">
+      <h2>💬 Customer Messages</h2>
+      <p>Connect with customers and manage conversations.</p>
+      <div id="messageList">
+        No messages yet.
+      </div>
+    </div>
+  </section>
+
+  <section id="profile" class="tab">
+    <div class="card">
+      <h2>🏪 Business Profile</h2>
+      <p>Manage your business information and contact details.</p>
+      <div id="businessProfile"></div>
+    </div>
+  </section>
+
+  <nav class="bottom-nav">
+    <button class="active" onclick="showTab('dashboard')">⌂<br>Home</button>
+    <button onclick="showTab('products')">▣<br>Products</button>
+    <button onclick="showTab('add')">＋<br>Sell</button>
+    <button onclick="showTab('messages')">✉<br>Messages</button>
+    <button onclick="showTab('profile')">♙<br>Profile</button>
+  </nav>
+</div>
+
 </body>
 </html>
+
