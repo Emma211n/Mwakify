@@ -437,14 +437,29 @@ searchInput.addEventListener("input", function(){
   });
 });
 
+  const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("input", function(){
   const query = this.value.toLowerCase().trim();
+
+  document.querySelectorAll(".product-card").forEach(card => {
+    const productText = card.innerText.toLowerCase();
+
+    card.style.display = productText.includes(query)
+      ? "block"
+      : "none";
+  });
+});
+
+loadFeaturedProducts();
+</script>
 
   document.querySelectorAll(".product-card").forEach(card => {
     card.style.display =
       card.innerText.toLowerCase().includes(query)
       ? ""
       : "none";
-  });
+  
 });
 
 loadFeaturedProducts();
