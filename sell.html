@@ -26,8 +26,17 @@ button{cursor:pointer}
 .navbtn.active,.navbtn:hover{background:#f4c34e;color:#061c43}
 .logout{margin-top:25px;border:1px solid #f4c34e;color:#f4c34e}
 main{flex:1;min-width:0;padding:20px;max-width:1400px;margin:auto}
-.tab{display:none}
-.tab.show{display:block}
+.tab{
+  display:none;
+  width:100%;
+  min-height:300px;
+}
+
+.tab.show{
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+}
 .card{background:white;border-radius:16px;padding:19px;margin-bottom:17px;box-shadow:0 4px 18px #061c4310}
 .card h3{margin:0 0 13px;color:#102b4e}
 .welcome{background:linear-gradient(115deg,#061c43,#123c78);color:white;border-bottom:8px solid #f4c34e;min-height:160px;display:flex;align-items:center;justify-content:space-between;gap:15px}
