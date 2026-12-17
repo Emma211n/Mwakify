@@ -312,6 +312,22 @@ function el(id){return document.getElementById(id)}
 function say(message,type=""){el("notice").textContent=message;el("notice").className="status "+type}
 function clean(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function showTab(id){
+  document.querySelectorAll(".tab").forEach(tab=>{
+    tab.style.display = "none";
+    tab.classList.remove("show");
+  });
+
+  const selected = document.getElementById(id);
+
+  if(selected){
+    selected.style.display = "block";
+    selected.classList.add("show");
+  }
+
+  document.querySelectorAll(".navbtn[data-tab]").forEach(btn=>{
+    btn.classList.toggle("active", btn.dataset.tab === id);
+  });
+}
  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("show"));
  el(id).classList.add("show");
  document.querySelectorAll(".navbtn[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));
