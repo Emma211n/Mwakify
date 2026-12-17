@@ -3,639 +3,127 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b4e">
-<title>MWAKIFY Seller Dashboard</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
+<title>MWAKIFY | Seller Centre</title>
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#eef2fb;color:#102b4e;font-family:Arial,sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.topbar{background:#061c43;color:white;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-size:22px;font-weight:900;color:#f4c34e}
-.brand small{display:block;font-size:11px;color:white}
-.topbar h2{margin:0;font-size:20px}
-.topbar p{margin:5px 0 0;color:#d8e1f1;font-size:12px}
-.layout{display:flex;min-height:calc(100vh - 75px)}
-.sidebar{width:225px;flex-shrink:0;background:#061c43;padding:18px 12px;color:white}
-.navbtn{display:block;width:100%;text-align:left;padding:14px 13px;margin-bottom:7px;border:0;border-radius:10px;background:transparent;color:white;font-weight:bold}
-.navbtn.active,.navbtn:hover{background:#f4c34e;color:#061c43}
-.logout{margin-top:25px;border:1px solid #f4c34e;color:#f4c34e}
-main{flex:1;min-width:0;padding:20px;max-width:1400px;margin:auto}
-.tab{
-  display:none;
-  width:100%;
-  min-height:300px;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.tab.show{
-  display:block !important;
-  visibility:visible !important;
-  opacity:1 !important;
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6f4;
+  color: #17243a;
+  padding-bottom: 85px;
 }
-.card{background:white;border-radius:16px;padding:19px;margin-bottom:17px;box-shadow:0 4px 18px #061c4310}
-.card h3{margin:0 0 13px;color:#102b4e}
-.welcome{background:linear-gradient(115deg,#061c43,#123c78);color:white;border-bottom:8px solid #f4c34e;min-height:160px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.welcome h2{font-size:25px;margin:0 0 9px}
-.welcome p{margin:0;color:#e1e9f7}
-.growth{font-size:65px;color:#f4c34e}
-.goldcard{background:linear-gradient(135deg,#ffe58c,#f4c34e);text-align:center}
-.price{font-size:32px;font-weight:900;color:#061c43;margin:8px}
-.action{border:0;border-radius:10px;padding:12px 16px;font-weight:bold}
-.goldbtn{background:#f4c34e;color:#061c43}
-.bluebtn{background:#102b4e;color:white}
-.redbtn{background:#b42318;color:white}
-.greenbtn{background:#168b45;color:white}
-.action:disabled{opacity:.55;cursor:not-allowed}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.stat{background:#092653;color:white;border-radius:14px;padding:20px;display:flex;align-items:center;gap:14px}
-.stat strong{font-size:28px;display:block}
-.stat span{font-size:13px}
-.stat .symbol{font-size:32px;color:#f4c34e}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.benefits{background:#092653;color:white}
-.benefits h3{color:#f4c34e}
-.benefits li{padding:5px 0;line-height:1.4}
-.status{padding:11px;border-radius:9px;background:#eef2f7;margin:10px 0;font-size:13px}
-.ok{background:#e5f7eb;color:#176b37}
-.warn{background:#fff3d6;color:#805800}
-.err{background:#fde8e7;color:#a32620}
-label{display:block;font-weight:bold;font-size:13px;margin:12px 0 5px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #d4dbe7;border-radius:9px;background:white}
-textarea{min-height:90px}
-.formcard{max-width:650px}
-.product{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #e4e8ef;border-radius:12px;margin:12px 0}
-.product img{width:90px;height:90px;object-fit:cover;border-radius:9px;background:#eee}
-.product-info{flex:1;min-width:0}
-.product-info h4{margin:0 0 6px}
-.product-info p{font-size:13px;color:#667085;margin:5px 0}
-.product-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
-.product-actions button{font-size:12px;padding:8px 10px}
-.hidden{display:none!important}
-.muted{font-size:13px;color:#667085;line-height:1.6}
-.contactline{background:#092653;color:white;padding:12px;border-radius:10px;margin:8px 0}
-.contactline a{color:white;text-decoration:none;font-weight:bold}
-footer{text-align:center;color:#8a94a5;font-size:12px;padding:20px}
-@media(max-width:760px){
- .layout{display:block}
- .sidebar{width:100%;padding:9px;display:flex;overflow-x:auto;gap:6px}
- .navbtn{width:auto;white-space:nowrap;margin:0;padding:11px 13px;font-size:12px}
- .logout{margin:0}
- main{padding:12px}
- .topbar{padding:14px}
- .topbar h2{font-size:16px}
- .brand{font-size:18px}
- .grid{grid-template-columns:1fr 1fr}
- .two{grid-template-columns:1fr}
- .welcome{min-height:130px}
- .welcome h2{font-size:20px}
- .growth{font-size:43px}
- .stat{padding:14px}
- .stat strong{font-size:23px}
- .stat .symbol{font-size:25px}
- .card{padding:15px}
+
+header {
+  background: #102b4e;
+  color: white;
+  padding: 20px;
 }
-@media(max-width:390px){
- .grid{grid-template-columns:1fr}
- .product img{width:70px;height:70px}
+
+.logo {
+  color: #159447;
+  font-size: 27px;
+  font-weight: 900;
 }
+
+header p {
+  color: #e5b84b;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 18px;
+}
+
+.card {
+  background: white;
+  border-radius: 13px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px #0000000c;
+}
+
+h2, h3 {
+  margin-bottom: 10px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 13px;
+  background: #159447;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: .7;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: white;
+  border-top: 1px solid #ddd;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 3px;
+  z-index: 1000;
+}
+
+.bottom-nav button {
+  background: transparent;
+  color: #102b4e;
+  padding: 7px;
+  font-size: 12px;
+}
+
+.bottom-nav button.active {
+  color: #159447;
+}
+
+.tab {
+  display: none;
+}
+
+.tab.show {
+  display: block;
+}
+
 </style>
 </head>
 
 <body>
 
-<header class="topbar">
-  <div class="brand">🛒 MWAKIFY<small>SHOP • SELL • GROW</small></div>
-  <div>
-    <h2>Seller Dashboard</h2>
-    <p>Manage your business with ease</p>
-  </div>
+<header>
+  <div class="logo">MWAKIFY</div>
+  <p>SELLER CENTRE • SHOP • SELL • GROW</p>
 </header>
 
-<div class="layout">
+<div class="container" id="app">
 
-<aside class="sidebar">
-  <button class="navbtn active" data-tab="dashboard">⌂ Dashboard</button>
-  <button class="navbtn" data-tab="products">▣ My Products</button>
-  <button class="navbtn" data-tab="add">＋ Add Product</button>
-  <button class="navbtn" data-tab="subscription">♙ Subscription</button>
-  <button class="navbtn" data-tab="business">▤ Business Details</button>
-  <button class="navbtn" data-tab="messages">✉ Messages</button>
-  <button class="navbtn logout" id="logoutButton">⇥ Logout</button>
-</aside>
-
-<main>
-
-<div id="notice" class="status">Loading your Seller Centre...</div>
-
-<!-- DASHBOARD -->
-<section id="dashboard" class="tab show">
-
-  <div class="card welcome">
-    <div>
-      <h2 id="welcomeName">Welcome, Seller!</h2>
-      <p>Grow your business on MWAKIFY.</p>
-    </div>
-    <div class="growth">↗</div>
-  </div>
-
-  <div id="subscribeCard" class="card goldcard">
-    <h3>Unlock Your Seller Benefits</h3>
-    <div class="price">$10 USD</div>
-    <strong>/ 30 Days</strong>
-    <p>Subscribe to unlock your Seller Centre tools.</p>
-    <button class="action bluebtn" onclick="showTab('subscription')">Subscribe Now</button>
-  </div>
-
-  <div id="pendingCard" class="card hidden">
-    <h3>Payment Under Review</h3>
-    <div class="status warn">Your payment has been submitted. Please wait for administrator approval.</div>
-  </div>
-
-  <div class="grid">
-    <div class="stat"><div class="symbol">▣</div><div><strong id="totalProducts">0</strong><span>Total Products</span></div></div>
-    <div class="stat"><div class="symbol">✓</div><div><strong id="activeProducts">0</strong><span>Active Products</span></div></div>
-    <div class="stat"><div class="symbol">◷</div><div><strong id="pendingProducts">0</strong><span>Pending Products</span></div></div>
-  </div>
-
-  <div class="two">
-    <div class="card benefits">
-      <h3>♛ Subscription Benefits</h3>
-      <ul>
-        <li>Add and advertise your products.</li>
-        <li>Upload product photos.</li>
-        <li>Edit and manage your listings.</li>
-        <li>Display your business phone and WhatsApp.</li>
-        <li>Receive customer enquiries through available contact tools.</li>
-        <li>Track product approval status.</li>
-        <li>Reach more buyers in South Sudan.</li>
-      </ul>
-      <button class="action goldbtn" onclick="showTab('subscription')">Subscribe Now – $10</button>
-    </div>
-
+  <section id="dashboard" class="tab show">
     <div class="card">
-      <h3>Your Subscription Status</h3>
-      <div id="dashboardSubStatus" class="status">Checking...</div>
-      <p class="muted" id="expiryText"></p>
+      <h2>Welcome to Seller Centre</h2>
+      <p>Manage your business and grow with MWAKIFY.</p>
     </div>
-  </div>
+  </section>
 
-  <div class="two">
-    <div class="card">
-      <h3>☎ Your Business Contact</h3>
-      <div class="contactline">Business Phone: <span id="dashPhone">Not added</span></div>
-      <div class="contactline">WhatsApp: <span id="dashWhatsApp">Not added</span></div>
-      <button class="action goldbtn" onclick="showTab('business')">Update Contact Details</button>
-      <p class="muted">Buyer contact buttons are available only when your business is approved and the product page is configured to display them.</p>
-    </div>
-    <div class="card">
-      <h3>Your Products</h3>
-      <div id="dashboardProducts" class="muted">Loading products...</div>
-      <button class="action bluebtn" onclick="showTab('products')">View All Products</button>
-    </div>
-  </div>
-
-</section>
-
-<!-- PRODUCTS -->
-<section id="products" class="tab">
-  <div class="card">
-    <h3>My Products</h3>
-    <p class="muted">Your existing listings are kept in your account.</p>
-    <div id="productList">
-  <p class="muted">Your products will appear here.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ADD PRODUCT -->
-<section id="add" class="tab">
-  <div class="card formcard">
-    <h3 id="formHeading">Add a Product</h3>
-    <p class="muted">New products are submitted for administrator approval.</p>
-    <form id="productForm">
-      <label>Product Name</label>
-      <input id="pName" required placeholder="Product name">
-
-      <label>Category</label>
-      <select id="pCategory" required>
-        <option value="">Choose category</option>
-        <option>Electronics</option>
-        <option>Phones & Accessories</option>
-        <option>Fashion and Clothing</option>
-        <option>Home & Furniture</option>
-        <option>Vehicles</option>
-        <option>Agriculture</option>
-        <option>Beauty & Health</option>
-        <option>Food & Groceries</option>
-        <option>Other</option>
-      </select>
-
-      <label>Price (SSP)</label>
-      <input id="pPrice" type="number" min="0" required>
-
-      <label>Description</label>
-      <textarea id="pDescription" required placeholder="Describe your product"></textarea>
-
-      <label>Product Photo</label>
-      <input id="pImage" type="file" accept="image/*">
-
-      <button id="productSubmit" class="action goldbtn" type="submit">Submit Product</button>
-      <button id="cancelEdit" class="action bluebtn hidden" type="button" onclick="cancelEdit()">Cancel</button>
-    </form>
-  </div>
-</section>
-
-<!-- SUBSCRIPTION -->
-<section id="subscription" class="tab">
-  <div class="card formcard">
-    <h3>MWAKIFY Seller Subscription</h3>
-    <div class="price">$10 USD / 30 Days</div>
-    <div id="subMessage" class="status">Checking subscription...</div>
-
-    <form id="subscriptionForm">
-      <label>Choose Payment Method</label>
-      <select id="payMethod" required>
-        <option value="">Select payment method</option>
-        <option>DigiCash</option>
-        <option>MoMo</option>
-        <option>KCB Bank Transfer</option>
-        <option>Ecobank Bank Transfer</option>
-      </select>
-
-      <label>Upload payment receipt or screenshot</label>
-      <input id="receipt" type="file" accept="image/*,.pdf" required>
-
-      <button id="payButton" class="action goldbtn" type="submit">Submit Payment for Approval</button>
-    </form>
-    <p class="muted">Your subscription starts after the administrator approves your payment. Do not upload a receipt before making the payment.</p>
-  </div>
-</section>
-
-<!-- BUSINESS DETAILS -->
-<section id="business" class="tab">
-  <div class="card formcard">
-    <h3>Business Details</h3>
-    <div id="businessApproval" class="status">Checking business approval...</div>
-
-    <form id="contactForm">
-      <label>Business Phone Number</label>
-      <input id="phone" type="tel" placeholder="+211...">
-
-      <label>WhatsApp Number</label>
-      <input id="whatsapp" type="tel" placeholder="+211...">
-
-      <button id="contactButton" class="action goldbtn" type="submit">Save Contact Details</button>
-    </form>
-    <p class="muted">Use the full international number, including the country code. Your numbers can be displayed to buyers after business approval when the product page is connected.</p>
-  </div>
-</section>
-
-<!-- MESSAGES -->
-<section id="messages" class="tab">
-  <div class="card">
-    <h3>Customer Messages</h3>
-    <p>Use your MWAKIFY Messages page to communicate with customers.</p>
-    <a href="messages.html">Open Messages</a>
-  </div>
-</section>
-
-</main>
 </div>
 
-<footer>MWAKIFY • SHOP • SELL • GROW</footer>
-
-<script>
-window.db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
-const db = window.db;
-  alert("MWAKIFY dashboard script is running");
-
-let user=null;
-let business=null;
-let products=[];
-let subscriptionActive=false;
-let subscriptionPending=false;
-let editingId=null;
-
-function el(id){return document.getElementById(id)}
-function say(message,type=""){el("notice").textContent=message;el("notice").className="status "+type}
-function clean(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showTab(id){
-  document.querySelectorAll(".tab").forEach(tab=>{
-    tab.style.display = "none";
-    tab.classList.remove("show");
-  });
-
-  const selected = document.getElementById(id);
-
-  if(selected){
-    selected.style.display = "block";
-    selected.classList.add("show");
-  }
-
-  document.querySelectorAll(".navbtn[data-tab]").forEach(btn=>{
-    btn.classList.toggle("active", btn.dataset.tab === id);
-  });
-}
-document.querySelectorAll(".navbtn[data-tab]").forEach(btn=>btn.addEventListener("click",()=>showTab(btn.dataset.tab)));
-
-el("logoutButton").addEventListener("click",async()=>{
- await db.auth.signOut();
- location.href="index.html";
-});
-
-async function start(){
- try{
-  const {data,error}=await db.auth.getUser();
-  if(error)throw error;
-  user=data.user;
-  if(!user){say("Please log in first.","warn");return;}
-
-  const {data:b,error:be}=await db.from("businesses")
-   .select("*").eq("owner_id",user.id)
-   .order("created_at",{ascending:false}).limit(1).maybeSingle();
-
-  if(be)throw be;
-  if(!b){say("No business account found. Please register your business first.","warn");return;}
-  business=b;
-
-  el("welcomeName").textContent="Welcome, "+(b.business_name||"Seller")+"!";
-  el("businessApproval").textContent="Business status: "+(b.status||"unknown");
-  el("phone").value=b.phone||"";
-  el("whatsapp").value=b.whatsapp||"";
-  el("dashPhone").textContent=b.phone||"Not added";
-  el("dashWhatsApp").textContent=b.whatsapp||"Not added";
-
-  await checkSubscription();
-  await loadProducts();
-  say("Seller Centre loaded successfully.","ok");
- }catch(e){
-  console.error(e);say("Loading error: "+e.message,"err");
- }
-}
-
-async function checkSubscription(){
- const {data,error}=await db.from("business_subscriptions")
-  .select("*").eq("business_id",business.id)
-  .order("created_at",{ascending:false});
- if(error)throw error;
-
- const now=new Date();
- const rows=data||[];
- const approved=rows.find(s=>
-  String(s.status||"").trim().toLowerCase()==="approved" &&
-  s.expires_at && new Date(s.expires_at)>now
- );
- const pending=rows.find(s=>String(s.status||"").trim().toLowerCase()==="pending");
-
- subscriptionActive=!!approved;
- subscriptionPending=!approved&&!!pending;
-
- if(subscriptionActive){
-  el("subscribeCard").classList.add("hidden");
-  el("pendingCard").classList.add("hidden");
-  el("dashboardSubStatus").textContent="✓ Active";
-  el("dashboardSubStatus").className="status ok";
-  el("subMessage").textContent="Your subscription is active.";
-  el("subMessage").className="status ok";
-  el("expiryText").textContent="Valid until: "+new Date(approved.expires_at).toLocaleDateString();
-  el("subscriptionForm").classList.add("hidden");
- }else if(subscriptionPending){
-  el("subscribeCard").classList.add("hidden");
-  el("pendingCard").classList.remove("hidden");
-  el("dashboardSubStatus").textContent="Payment awaiting approval";
-  el("dashboardSubStatus").className="status warn";
-  el("subMessage").textContent="Your payment is under review. Please wait for approval.";
-  el("subMessage").className="status warn";
-  el("expiryText").textContent="";
-  el("subscriptionForm").classList.add("hidden");
- }else{
-  el("subscribeCard").classList.remove("hidden");
-  el("pendingCard").classList.add("hidden");
-  el("dashboardSubStatus").textContent="Subscription required";
-  el("dashboardSubStatus").className="status warn";
-  el("subMessage").textContent="Subscribe for $10 USD for 30 days to unlock seller tools.";
-  el("subMessage").className="status warn";
-  el("expiryText").textContent="";
-  el("subscriptionForm").classList.remove("hidden");
- }
-}
-
-async function loadProducts(){
- const {data,error}=await db.from("products").select("*")
-  .eq("business_id",business.id).order("created_at",{ascending:false});
- if(error)throw error;
- products=data||[];
-
- el("totalProducts").textContent=products.length;
- el("activeProducts").textContent=products.filter(p=>p.status==="active").length;
- el("pendingProducts").textContent=products.filter(p=>p.status==="pending").length;
-
- renderProducts();
-}
-
-function renderProducts(){
- const target=el("productList");
- if(!products.length){
-  target.innerHTML="<p class='muted'>No products found yet.</p>";
-  el("dashboardProducts").textContent="No products added yet.";
-  return;
- }
-
- target.innerHTML=products.map(p=>{
-  const photo=p.image_url?`<img src="${clean(p.image_url)}" alt="Product">`:"";
-  return `<div class="product">${photo}<div class="product-info">
-   <h4>${clean(p.product_name)}</h4>
-   <strong>${Number(p.price||0).toLocaleString()} ${clean(p.currency||"SSP")}</strong>
-   <p>${clean(p.category||"Other")} • ${clean(p.status||"pending")}</p>
-   <div class="product-actions">
-    <button class="action bluebtn" onclick="editProduct('${clean(p.id)}')">Edit</button>
-    <button class="action redbtn" onclick="deleteProduct('${clean(p.id)}')">Delete</button>
-   </div></div></div>`;
- }).join("");
-
- el("dashboardProducts").innerHTML=products.slice(0,3).map(p=>
-  `<p><strong>${clean(p.product_name)}</strong> — ${Number(p.price||0).toLocaleString()} SSP (${clean(p.status||"pending")})</p>`
- ).join("");
-}
-
-function requireActive(){
- if(!subscriptionActive){
-  alert("Please subscribe and wait for approval before using seller tools.");
-  showTab("subscription");return false;
- }
- if(String(business.status||"").trim().toLowerCase()!=="approved"){
-  alert("Your business must be approved first.");
-  showTab("business");return false;
- }
- return true;
-}
-
-async function uploadImage(file){
- const ext=file.name.split(".").pop().toLowerCase();
- const path=business.id+"/"+Date.now()+"."+ext;
- const {error}=await db.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});
- if(error)throw error;
- return db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
-}
-
-el("productForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!requireActive())return;
-
- const button=el("productSubmit");
- button.disabled=true;button.textContent="Saving...";
- try{
-  const file=el("pImage").files[0];
-  let imageUrl=null;
-  if(file)imageUrl=await uploadImage(file);
-
-  const item={
-   business_id:business.id,
-   product_name:el("pName").value.trim(),
-   category:el("pCategory").value,
-   price:Number(el("pPrice").value),
-   currency:"SSP",
-   description:el("pDescription").value.trim()
-  };
-  if(imageUrl)item.image_url=imageUrl;
-
-  if(editingId){
-   const {error}=await db.from("products").update(item)
-    .eq("id",editingId).eq("business_id",business.id);
-   if(error)throw error;
-   alert("Product updated.");
-  }else{
-   item.status="pending";
-   const {error}=await db.from("products").insert(item);
-   if(error)throw error;
-   alert("Product submitted for administrator approval.");
-  }
-  cancelEdit();
-  await loadProducts();
-  showTab("products");
- }catch(err){
-  console.error(err);alert("Product error: "+err.message);
- }finally{
-  button.disabled=false;button.textContent="Submit Product";
- }
-});
-
-function editProduct(id){
- if(!requireActive())return;
- const p=products.find(x=>String(x.id)===String(id));
- if(!p)return;
- editingId=id;
- el("pName").value=p.product_name||"";
- el("pCategory").value=p.category||"";
- el("pPrice").value=p.price||"";
- el("pDescription").value=p.description||"";
- el("formHeading").textContent="Edit Product";
- el("productSubmit").textContent="Save Changes";
- el("cancelEdit").classList.remove("hidden");
- showTab("add");
-}
-
-function cancelEdit(){
- editingId=null;
- el("productForm").reset();
- el("formHeading").textContent="Add a Product";
- el("productSubmit").textContent="Submit Product";
- el("cancelEdit").classList.add("hidden");
-}
-
-async function deleteProduct(id){
- if(!requireActive())return;
- if(!confirm("Delete this product?"))return;
- try{
-  const {error}=await db.from("products").delete()
-‎   .eq("id",id).eq("business_id",business.id);
-‎  if(error)throw error;
-‎  await loadProducts();
-‎ }catch(e){alert("Delete failed: "+e.message);}
-‎}
-‎
-‎el("subscriptionForm").addEventListener("submit",async e=>{
-‎ e.preventDefault();
-‎ if(subscriptionActive||subscriptionPending)return;
-‎ if(!business||!user)return;
-‎
-‎ const file=el("receipt").files[0];
-‎ if(!file){alert("Please select your payment receipt.");return;}
-‎
-‎ const button=el("payButton");
-‎ button.disabled=true;button.textContent="Submitting...";
-‎ try{
-‎  const ext=file.name.split(".").pop().toLowerCase();
-‎  const path=business.id+"/"+Date.now()+"."+ext;
-‎  const {error:upError}=await db.storage.from("payment-receipts")
-‎   .upload(path,file,{upsert:false,contentType:file.type});
-‎  if(upError)throw upError;
-‎
-‎  const receiptUrl=db.storage.from("payment-receipts").getPublicUrl(path).data.publicUrl;
-‎  const {error}=await db.from("business_subscriptions").insert({
-‎   user_id:user.id,
-‎   business_id:business.id,
-‎   payment_method:el("payMethod").value,
-‎   receipt_url:receiptUrl,
-‎   amount:10,
-‎   currency:"USD",
-‎   status:"pending"
-‎  });
-‎  if(error)throw error;
-‎
-‎  alert("Receipt submitted. Please wait for administrator approval.");
-‎  el("subscriptionForm").reset();
-‎  await checkSubscription();
-‎  showTab("dashboard");
-‎ }catch(err){
-‎  console.error(err);alert("Payment submission failed: "+err.message);
-‎ }finally{
-
-button.disabled=false;button.textContent="Submit Payment for Approval";
-‎ }
-‎});
-‎
-‎el("contactForm").addEventListener("submit",async e=>{
-‎ e.preventDefault();
-‎ if(!business||!user)return;
-‎ if(String(business.status||"").trim().toLowerCase()!=="approved"){
-‎  alert("Your business must be approved before saving public contact details.");
-‎  return;
-‎ }
-‎
-‎ const button=el("contactButton");
-‎ button.disabled=true;button.textContent="Saving...";
-‎ try{
-‎  const phone=el("phone").value.trim();
-‎  const whatsapp=el("whatsapp").value.trim();
-‎
-‎  // Requires a "whatsapp" text column in the businesses table.
-‎  const {error}=await db.from("businesses").update({phone,whatsapp})
-‎   .eq("id",business.id).eq("owner_id",user.id);
-‎  if(error)throw error;
-‎
-‎  business.phone=phone;
-‎  business.whatsapp=whatsapp;
-‎  el("dashPhone").textContent=phone||"Not added";
-‎  el("dashWhatsApp").textContent=whatsapp||"Not added";
-‎  alert("Business contact details saved.");
-‎ }catch(err){
-‎  console.error(err);
-‎  alert("Could not save contact details: "+err.message);
-‎ }finally{
-‎  button.disabled=false;button.textContent="Save Contact Details";
-‎ }
-‎});
-‎
-‎start();
-‎</script>
-‎</body>
-‎</html
+</body>
+</html>
