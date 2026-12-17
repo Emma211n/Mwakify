@@ -344,10 +344,6 @@ function showTab(id){
     btn.classList.toggle("active", btn.dataset.tab === id);
   });
 }
- document.querySelectorAll(".tab").forEach(x=>x.classList.remove("show"));
- el(id).classList.add("show");
- document.querySelectorAll(".navbtn[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));
-}
 document.querySelectorAll(".navbtn[data-tab]").forEach(btn=>btn.addEventListener("click",()=>showTab(btn.dataset.tab)));
 
 el("logoutButton").addEventListener("click",async()=>{
