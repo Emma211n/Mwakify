@@ -580,4 +580,162 @@ document.getElementById("paymentForm").addEventListener("submit",async e=>{
  }catch(err){msg(err.message,true)}
  finally{button.disabled=false}
 });
-document.getElementB
+
+document.getElementById("productForm").addEventListener("submit", async e => {
+ e.preventDefault();
+
+ if (!activeSubscription) {
+  msg("Your subscription is not active. Please subscribe first.", true);
+  return;
+ }
+
+ const button = document.getElementById("saveProduct");
+ button.disabled = true;
+
+ try {
+  const name = document.getElementById("productName").value.trim();
+  const description = document.getElementById("productDescription").value.trim();
+  const category = document.getElementById("productCategory").value;
+  const price = Number(document.getElementById("productPrice").value);
+  const file = document.getElementById("productImage").files[0];
+
+  if (!name || !category || price <= 0) {
+   throw new Error("Please complete all required product details.");
+  }
+
+  let imageUrl = editingId
+   ? products.find(p => p.id === editingId)?.image_url || null
+   : null;
+
+  if (file) {
+   if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) {
+    throw new Error("Choose an image smaller than 5 MB.");
+   }
+
+   const path = currentUser.id + "/" + Date.now() + "_" +
+    file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+   const upload = await db.storage.from("product-images").upload(path, file);
+   if (upload.error) throw upload.error;
+
+   const publicResult = db.storage.from("product-images").getPublicUrl(path);
+   imageUrl = publicResult.data.publicUrl;
+  }
+
+  const record = {
+   business_id: currentBusiness.id,
+   product_name: name,
+   description: description,
+   category: category,
+   price: price,
+   currency: "SSP",
+   image_url: imageUrl,
+   status: "pending"
+  };
+
+  let result;
+
+  if (editingId) {
+   result = await db.from("products")
+    .update(record)
+    .eq("id", editingId)
+    .eq("business_id", currentBusiness.id);
+  } else {
+   result = await db.from("products").insert(record);
+  }
+
+  if (result.error) throw result.error;
+
+  msg(editingId
+   ? "Product updated and sent for approval."
+   : "Product submitted successfully for approval.");
+
+  e.target.reset();
+  editingId = null;
+  document.getElementById("productFormTitle").textContent = "Add New Product";
+  document.getElementById("cancelEdit").classList.add("hidden");
+
+  await loadBusiness();
+  openTab("products");
+
+ } catch (err) {
+  msg(err.message, true);
+ } finally {
+  button.disabled = false;
+ }
+});
+
+function editProduct(id) {
+ if (!activeSubscription) {
+  msg("Your subscription must be active to edit products.", true);
+  return;
+ }
+
+ const p = products.find(item => item.id === id);
+ if (!p) return;
+
+ editingId = id;
+ document.getElementById("productName").value = p.product_name || "";
+ document.getElementById("productDescription").value = p.description || "";
+ document.getElementById("productCategory").value = p.category || "";
+ document.getElementById("productPrice").value = p.price || "";
+ document.getElementById("productImage").value = "";
+ document.getElementById("productFormTitle").textContent = "Edit Product";
+ document.getElementById("saveProduct").textContent = "Save Changes";
+ document.getElementById("cancelEdit").classList.remove("hidden");
+
+ openTab("add", document.querySelectorAll(".tabs button")[1]);
+}
+
+function cancelEdit() {
+ editingId = null;
+ document.getElementById("productForm").reset();
+ document.getElementById("productFormTitle").textContent = "Add New Product";
+ document.getElementById("saveProduct").textContent = "Submit Product";
+ document.getElementById("cancelEdit").classList.add("hidden");
+}
+
+async function deleteProduct(id) {
+ if (!activeSubscription) {
+  msg("Your subscription must be active to manage products.", true);
+  return;
+ }
+
+ if (!confirm("Are you sure you want to delete this product?")) return;
+
+ try {
+  const result = await db.from("products")
+   .delete()
+   .eq("id", id)
+   .eq("business_id", currentBusiness.id);
+
+  if (result.error) throw result.error;
+
+  msg("Product deleted.");
+  await loadBusiness();
+
+ } catch (err) {
+  msg(err.message, true);
+ }
+}
+
+async function start() {
+ try {
+  const { data, error } = await db.auth.getUser();
+  if (error) throw error;
+
+  currentUser = data.user;
+
+  if (!currentUser) {
+   msg("Please log in to access Seller Centre.", true);
+   return;
+  }
+
+  await loadBusiness();
+
+ } catch (err) {
+  msg("Seller Centre error: " + err.message, true);
+ }
+}
+
+start();
