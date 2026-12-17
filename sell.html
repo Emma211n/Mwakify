@@ -310,7 +310,11 @@ footer{text-align:center;color:#8a94a5;font-size:12px;padding:20px}
 <footer>MWAKIFY • SHOP • SELL • GROW</footer>
 
 <script>
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+window.db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+const db = window.db;
 
 let user=null;
 let business=null;
