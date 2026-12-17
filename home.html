@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -421,8 +422,21 @@ async function loadFeaturedProducts(){
   });
 }
 
-document.getElementById("searchInput")
-.addEventListener("input", function(){
+
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("input", function(){
+  const query = this.value.toLowerCase().trim();
+
+  document.querySelectorAll(".product-card").forEach(card => {
+    const productText = card.innerText.toLowerCase();
+
+    card.style.display = productText.includes(query)
+      ? "block"
+      : "none";
+  });
+});
+
   const query = this.value.toLowerCase().trim();
 
   document.querySelectorAll(".product-card").forEach(card => {
