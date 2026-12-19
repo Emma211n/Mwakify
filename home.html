@@ -194,6 +194,24 @@ function money(price,currency){
 }
 
 function chooseCategory(category,element){
+  selectedCategory = category;
+
+  document.querySelectorAll(".category").forEach(item=>{
+    item.classList.remove("active");
+  });
+
+  element.classList.add("active");
+
+  document.getElementById("listingTitle").textContent =
+    category === "All" ? "Latest Products" : category + " Products";
+
+  applyFilters();
+
+  document.getElementById("products").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
  selectedCategory = category;
  document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
  element.classList.add("active");
