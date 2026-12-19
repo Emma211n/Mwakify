@@ -213,7 +213,7 @@ function draw(items){
    "https://placehold.co/500x350?text=MWAKIFY";
 
   return `<article class="product">
-   <a href="product.html?id=${id}">
+   <a href="product-details.html?id=${id}">
     <img src="${image}" alt="${name}" loading="lazy"
     onerror="this.onerror=null;this.src='https://placehold.co/500x350?text=MWAKIFY'">
    </a>
@@ -222,7 +222,7 @@ function draw(items){
     <div class="price">${price}</div>
     <div class="place">📍 ${place}</div>
     <div class="actions">
-     <a class="view" href="product.html?id=${id}">View</a>
+     <a href="product-details.html?id=${id}">
      <a class="chat" href="messages.html?product_id=${id}">Chat</a>
     </div>
    </div>
