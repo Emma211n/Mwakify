@@ -498,7 +498,7 @@ async function openChat(id){
    .eq("recipient_id",currentUser.id);
 
   if(error){
-   showError("Could not mark messages as read: "+error.message);
+   showError(error.message);
    return;
   }
 
@@ -509,11 +509,14 @@ async function openChat(id){
   productNames[currentConversation.product_id]||"Conversation";
 
  el("chatSubtitle").textContent="MWAKIFY Messages";
+
+ el("conversationList").style.display="none";
+ document.querySelector(".tabs").style.display="none";
+
  el("chatPanel").style.display="block";
 
  renderChat();
  updateCounts();
- renderConversations();
 
  el("chatPanel").scrollIntoView({behavior:"smooth"});
 }
