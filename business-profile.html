@@ -157,11 +157,12 @@ async function loadBusiness(){
   }
 }
 
-form.addEventListener("submit",async function(event){
+
+form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  if(!currentUser){
-    showMessage("Please log in first.",false);
+  if (!currentUser) {
+    showMessage("Please log in first.", false);
     return;
   }
 
@@ -176,18 +177,17 @@ form.addEventListener("submit",async function(event){
     country: "South Sudan"
   };
 
-  try{
+  try {
     let result;
 
-    if(existingBusiness){
+    if (existingBusiness) {
       result = await db
         .from("businesses")
         .update(businessData)
-        .eq("id",existingBusiness.id)
-        .eq("owner_id",currentUser.id)
-        .select()
-        .single();
-    }else{
+        .eq("id", existingBusiness.id)
+        .eq("owner_id", currentUser.id)
+        .select("id,business_name,description,category,phone,country,status");
+    } else {
       result = await db
         .from("businesses")
         .insert({
@@ -195,29 +195,50 @@ form.addEventListener("submit",async function(event){
           owner_id: currentUser.id,
           status: "pending"
         })
-        .select()
-.maybeSingle();
+        .select("id,business_name,description,category,phone,country,status");
     }
 
-    if(result.error) throw result.error;
+    if (result.error) throw result.error;
 
-    existingBusiness = result.data;
+    if (!result.data || result.data.length !== 1) {
+      throw new Error(
+        "No business record was saved or updated. Check your Supabase permissions."
+      );
+    }
+
+    existingBusiness = result.data[0];
+
+    document.getElementById("businessName").value =
+      existingBusiness.business_name || "";
+
+    document.getElementById("description").value =
+      existingBusiness.description || "";
+
+    document.getElementById("category").value =
+      existingBusiness.category || "";
+
+    document.getElementById("phone").value =
+      existingBusiness.phone || "";
 
     document.getElementById("businessStatus").textContent =
       "Your business status: " + (existingBusiness.status || "Pending");
 
-    showMessage("Business profile saved successfully!",true);
+    showMessage("Business profile saved successfully!", true);
     saveButton.textContent = "Update Business Profile";
 
-  }catch(error){
-    showMessage("Could not save: " + error.message,false);
-  }finally{
+  } catch (error) {
+    showMessage("Could not save: " + error.message, false);
+  } finally {
     saveButton.disabled = false;
-    if(saveButton.textContent === "Saving..."){
-      saveButton.textContent = "Save Business Profile";
+
+    if (saveButton.textContent === "Saving...") {
+      saveButton.textContent = existingBusiness
+        ? "Update Business Profile"
+        : "Save Business Profile";
     }
   }
 });
+  
 
 loadBusiness();
 </script>
