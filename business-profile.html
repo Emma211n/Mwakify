@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MWAKIFY Business Profile</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;font-family:Arial,sans-serif;color:#17202a}
+header{background:#102b46;color:white;padding:15px}
+.brand{font-size:24px;font-weight:bold;color:#27ae60}
+.slogan{font-size:11px;color:#e4bd52;margin-top:4px}
+nav{display:flex;gap:7px;overflow-x:auto;background:white;padding:12px}
+nav a{white-space:nowrap;text-decoration:none;background:#102b46;color:white;padding:11px;border-radius:7px;font-size:12px}
+nav a.active{background:#159447}
+main{max-width:650px;margin:auto;padding:15px}
+.panel{background:white;padding:18px;border-radius:12px;margin-top:15px}
+h2{margin-top:5px}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ccc;border-radius:7px;font-size:15px}
+textarea{min-height:100px;resize:vertical}
+button{width:100%;padding:14px;border:0;border-radius:8px;background:#159447;color:white;font-size:16px;font-weight:bold;margin-top:20px}
+button:disabled{opacity:.6}
+#message{margin-top:15px;padding:12px;border-radius:7px;white-space:pre-wrap}
+.bottom{display:flex;justify-content:space-around;background:white;padding:14px 3px;position:sticky;bottom:0;border-top:1px solid #ddd}
+.bottom a{text-decoration:none;color:#102b46;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">MWAKIFY</div>
+  <div class="slogan">YOUR NAME. YOUR BRAND. YOUR BUSINESS.</div>
+</header>
+
+<nav>
+  <a href="sell.html">Dashboard</a>
+  <a class="active" href="business-profile.html">Business Profile</a>
+  <a href="products.html">My Products</a>
+  <a href="add-product.html">Add Products</a>
+  <a href="subscription.html">Subscription</a>
+</nav>
+
+<main>
+  <div class="panel">
+    <h2>Business Profile</h2>
+    <p>Create your business profile or update your existing information.</p>
+
+    <form id="businessForm">
+      <label>Business Name</label>
+      <input id="businessName" type="text" placeholder="Enter business name" required>
+
+      <label>Business Description</label>
+      <textarea id="description" placeholder="Describe your business" required></textarea>
+
+      <label>Business Category</label>
+      <select id="category" required>
+        <option value="">Select category</option>
+        <option>Fashion and Clothing</option>
+        <option>Electronics</option>
+        <option>Phones and Tablets</option>
+        <option>Vehicles</option>
+        <option>Property and Real Estate</option>
+        <option>Home and Furniture</option>
+        <option>Food and Agriculture</option>
+        <option>Beauty and Personal Care</option>
+        <option>Health and Medical</option>
+        <option>Construction and Materials</option>
+        <option>Jobs and Services</option>
+        <option>Sports and Entertainment</option>
+        <option>Other</option>
+      </select>
+
+      <label>Business Phone Number</label>
+      <input id="phone" type="tel" placeholder="Enter business phone number" required>
+
+      <label>Country</label>
+      <input id="country" type="text" value="South Sudan" readonly>
+
+      <button id="saveButton" type="submit">Save Business Profile</button>
+    </form>
+
+    <div id="message"></div>
+  </div>
+
+  <div class="panel">
+    <h3>Business Approval</h3>
+    <p id="businessStatus">Checking your business status...</p>
+  </div>
+</main>
+
+<div class="bottom">
+  <a href="home.html">Home</a>
+  <a href="saved.html">Saved</a>
+  <a href="sell.html">Sell</a>
+  <a href="messages.html">Messages</a>
+  <a href="profile.html">Profile</a>
+</div>
+
+<script>
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let currentUser = null;
+let existingBusiness = null;
+
+const form = document.getElementById("businessForm");
+const message = document.getElementById("message");
+const saveButton = document.getElementById("saveButton");
+
+function showMessage(text,success){
+  message.textContent = text;
+  message.style.background = success ? "#e5f7eb" : "#fdeaea";
+  message.style.color = success ? "#176b35" : "#a12626";
+}
+
+async function loadBusiness(){
+  try{
+    const {data:{session},error:authError} = await db.auth.getSession();
+    if(authError) throw authError;
+
+    if(!session){
+      window.location.href = "index.html";
+      return;
+    }
+
+    currentUser = session.user;
+
+    const {data,error} = await db
+      .from("businesses")
+      .select("id,business_name,description,category,phone,country,status")
+      .eq("owner_id",currentUser.id)
+      .maybeSingle();
+
+    if(error) throw error;
+
+    existingBusiness = data;
+
+    if(existingBusiness){
+      document.getElementById("businessName").value = existingBusiness.business_name || "";
+      document.getElementById("description").value = existingBusiness.description || "";
+      document.getElementById("category").value = existingBusiness.category || "";
+      document.getElementById("phone").value = existingBusiness.phone || "";
+      document.getElementById("country").value = existingBusiness.country || "South Sudan";
+
+      document.getElementById("businessStatus").textContent =
+        "Your business status: " + (existingBusiness.status || "Pending");
+    }else{
+      document.getElementById("businessStatus").textContent =
+        "You have not created a business profile yet.";
+    }
+
+  }catch(error){
+    showMessage("Could not load business profile: " + error.message,false);
+    document.getElementById("businessStatus").textContent = "Unable to check status.";
+  }
+}
+
+form.addEventListener("submit",async function(event){
+  event.preventDefault();
+
+  if(!currentUser){
+    showMessage("Please log in first.",false);
+    return;
+  }
+
+  saveButton.disabled = true;
+  saveButton.textContent = "Saving...";
+
+  const businessData = {
+    business_name: document.getElementById("businessName").value.trim(),
+    description: document.getElementById("description").value.trim(),
+    category: document.getElementById("category").value,
+    phone: document.getElementById("phone").value.trim(),
+    country: "South Sudan"
+  };
+
+  try{
+    let result;
+
+    if(existingBusiness){
+      result = await db
+        .from("businesses")
+        .update(businessData)
+        .eq("id",existingBusiness.id)
+        .eq("owner_id",currentUser.id)
+        .select()
+        .single();
+    }else{
+      result = await db
+        .from("businesses")
+        .insert({
+          ...businessData,
+          owner_id: currentUser.id,
+          status: "pending"
+        })
+        .select()
+        .single();
+    }
+
+    if(result.error) throw result.error;
+
+    existingBusiness = result.data;
+
+    document.getElementById("businessStatus").textContent =
+      "Your business status: " + (existingBusiness.status || "Pending");
+
+    showMessage("Business profile saved successfully!",true);
+    saveButton.textContent = "Update Business Profile";
+
+  }catch(error){
+    showMessage("Could not save: " + error.message,false);
+  }finally{
+    saveButton.disabled = false;
+    if(saveButton.textContent === "Saving..."){
+      saveButton.textContent = "Save Business Profile";
+    }
+  }
+});
+
+loadBusiness();
+</script>
+</body>
+</html>
