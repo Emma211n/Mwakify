@@ -3,356 +3,74 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#073b78">
-<title>MWAKIFY | Shop • Sell • Grow</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b50">
+<title>MWAKIFY - Buy and Sell in South Sudan</title>
+<meta name="description" content="Buy and sell vehicles, phones, electronics, property, fashion and more across South Sudan on MWAKIFY.">
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f6f8;color:#202b38;padding-bottom:75px}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+header{background:#102b50;color:white;padding:13px 4%;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0002}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:25px;font-weight:900;color:#35c477}
+.logo span{color:#fff}
+.tagline{font-size:10px;color:#e5c66b;letter-spacing:1px;margin-top:3px}
+.sell-top{background:#35c477;color:#082b19;border:0;border-radius:5px;padding:10px 17px;font-weight:bold}
+.search-area{display:flex;gap:7px;margin-top:13px}
+.search-area input{width:100%;padding:12px;border:0;border-radius:5px;outline:none}
+.search-area button{background:#e9b83e;color:#15243a;border:0;border-radius:5px;padding:0 17px;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:14px}
+.location-box{background:white;padding:13px;border-radius:8px;margin-bottom:14px;box-shadow:0 1px 4px #0001}
+.location-box label{display:block;font-weight:bold;margin-bottom:8px;font-size:14px}
+.location-row{display:flex;gap:8px}
+.location-row select,.location-row input{width:100%;padding:11px;border:1px solid #d9dfe7;border-radius:5px;background:white}
+.section-title{font-size:18px;margin:18px 0 12px;font-weight:800;color:#172b45}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.category{background:white;border:1px solid #edf0f3;border-radius:8px;padding:13px 5px;text-align:center;cursor:pointer;min-height:88px}
+.category:active,.category.active{border:2px solid #24a765;background:#effbf4}
+.category .emoji{font-size:25px;display:block;margin-bottom:7px}
+.category span:last-child{font-size:11px;font-weight:600;line-height:1.3;display:block}
+.banner{margin:17px 0;background:linear-gradient(110deg,#102b50,#1c5372);color:white;padding:20px;border-radius:9px}
+.banner h2{font-size:21px;margin-bottom:7px}
+.banner p{font-size:13px;line-height:1.5;color:#e4edf5}
+.banner button{margin-top:13px;background:#35c477;border:0;padding:10px 16px;border-radius:5px;font-weight:bold;color:#092d1b}
+.filter-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:17px 0 10px}
+.filter-row h2{font-size:18px}
+.filter-row select{padding:8px;border:1px solid #ddd;border-radius:5px;background:white;font-size:12px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.product{background:white;border-radius:8px;overflow:hidden;border:1px solid #e9edf1;min-width:0}
+.product img{width:100%;height:145px;object-fit:cover;background:#e9edf1}
+.product-info{padding:10px}
+.product-name{font-size:13px;font-weight:bold;line-height:1.4;height:36px;overflow:hidden}
+.price{font-size:16px;font-weight:800;color:#159447;margin:7px 0}
+.product-location{font-size:11px;color:#687789;margin-bottom:9px}
+.product-actions{display:flex;gap:6px}
+.product-actions a{flex:1;text-align:center;padding:9px 3px;border-radius:5px;font-size:11px;font-weight:bold}
+.view{background:#102b50;color:white}
+.chat{background:#e9f8ef;color:#168344}
+.empty{grid-column:1/-1;background:white;padding:25px;text-align:center;border-radius:8px;color:#64748b;font-size:14px}
+.loading{grid-column:1/-1;text-align:center;padding:25px;color:#64748b}
+.more-info{background:white;border-radius:8px;padding:17px;margin-top:20px;line-height:1.6}
+.more-info h3{color:#102b50;margin-bottom:7px}
+.more-info p{font-size:13px;color:#657386}
+footer{text-align:center;padding:20px;color:#77818c;font-size:12px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:9px 2px calc(9px + env(safe-area-inset-bottom));z-index:20}
+.bottom-nav a{text-align:center;font-size:10px;color:#526174;flex:1}
+.bottom-nav b{display:block;font-size:20px;margin-bottom:3px}
+.bottom-nav a.current{color:#159447;font-weight:bold}
+@media(min-width:650px){
+ main{padding:22px}
+ .categories{grid-template-columns:repeat(6,1fr)}
+ .products{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .product img{height:175px}
+ .search-area{max-width:700px}
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f6fb;
-  color: #102b4e;
-  padding-bottom: 90px;
-}
-
-/* HEADER */
-header {
-  background: #073b78;
-  color: white;
-  padding: 15px 16px 17px;
-}
-
-.header-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.header-icon {
-  background: none;
-  border: none;
-  color: white;
-  font-size: 34px;
-  cursor: pointer;
-  line-height: 1;
-  width: 42px;
-}
-
-.brand {
-  text-align: center;
-  flex: 1;
-}
-
-.logo {
-  font-size: clamp(25px, 7vw, 43px);
-  font-weight: 900;
-  letter-spacing: -1px;
-  white-space: nowrap;
-}
-
-.logo .green {
-  color: #16d67a;
-}
-
-.tagline {
-  font-size: clamp(11px, 3vw, 17px);
-  font-weight: bold;
-  letter-spacing: 1px;
-  margin-top: 2px;
-}
-
-.menu-panel {
-  display: none;
-  background: white;
-  border-radius: 10px;
-  margin-top: 12px;
-  padding: 8px;
-}
-
-.menu-panel.show {
-  display: block;
-}
-
-.menu-panel a {
-  display: block;
-  padding: 12px;
-  color: #102b4e;
-  text-decoration: none;
-  border-bottom: 1px solid #eee;
-  font-weight: bold;
-}
-
-/* SEARCH */
-.search-area {
-  padding: 16px 16px 8px;
-  background: #f5f6fb;
-}
-
-.search-box {
-  display: flex;
-  align-items: center;
-  background: white;
-  border: 2px solid #e0e3eb;
-  border-radius: 35px;
-  padding: 0 16px;
-  height: 57px;
-}
-
-.search-symbol {
-  font-size: 27px;
-  color: #687385;
-  margin-right: 12px;
-}
-
-.search-box input {
-  flex: 1;
-  width: 100%;
-  border: none;
-  outline: none;
-  font-size: 16px;
-  background: transparent;
-  color: #102b4e;
-}
-
-/* CATEGORIES */
-.categories {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  padding: 12px 16px 16px;
-  scrollbar-width: none;
-}
-
-.categories::-webkit-scrollbar {
-  display: none;
-}
-
-.category {
-  flex-shrink: 0;
-  padding: 13px 20px;
-  border: 2px solid #e0e3eb;
-  border-radius: 30px;
-  background: #f0f1f7;
-  color: #172033;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.category.active {
-  background: #0750a6;
-  border-color: #0750a6;
-  color: white;
-}
-
-/* PRODUCT GRID */
-main {
-  padding: 0 13px 20px;
-}
-
-.products-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.product-card {
-  background: white;
-  border: 1px solid #e1e4eb;
-  border-radius: 17px;
-  overflow: hidden;
-  min-width: 0;
-  box-shadow: 0 2px 5px #00000008;
-}
-
-.product-image-wrap {
-  position: relative;
-  margin: 9px 9px 0;
-  height: 175px;
-  background: #eef0f7;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.product-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.product-info {
-  padding: 10px 11px 12px;
-}
-
-.product-name {
-  font-size: 15px;
-  font-weight: bold;
-  line-height: 1.35;
-  min-height: 39px;
-  margin-bottom: 5px;
-  color: #102b4e;
-  overflow-wrap: anywhere;
-}
-
-.product-price {
-  color: #087c49;
-  font-size: 19px;
-  font-weight: 900;
-  margin-bottom: 7px;
-  overflow-wrap: anywhere;
-}
-
-.product-location {
-  color: #536276;
-  font-size: 13px;
-  margin-bottom: 12px;
-}
-
-.product-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7px;
-}
-
-.buy-btn,
-.chat-btn {
-  padding: 11px 3px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.buy-btn {
-  border: 1px solid #0750a6;
-  background: #0750a6;
-  color: white;
-}
-
-.chat-btn {
-  border: 2px solid #159b5b;
-  background: white;
-  color: #13864e;
-}
-
-.empty {
-  grid-column: 1 / -1;
-  background: white;
-  padding: 30px 15px;
-  text-align: center;
-  border-radius: 12px;
-  color: #64748b;
-  line-height: 1.6;
-}
-
-.loading {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 30px;
-  color: #64748b;
-}
-
-/* BOTTOM NAVIGATION */
-.bottom-menu {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 77px;
-  background: white;
-  border-top: 1px solid #e1e4eb;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  z-index: 30;
-}
-
-.menu-item {
-  border: none;
-  background: none;
-  color: #344765;
-  font-size: 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-  min-width: 48px;
-}
-
-.menu-item span {
-  font-size: 26px;
-  line-height: 1;
-}
-
-.menu-item.active {
-  color: #0750a6;
-  font-weight: bold;
-}
-
-.sell-menu span {
-  background: #12b66b;
-  color: white;
-  border-radius: 50%;
-  width: 53px;
-  height: 53px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 36px;
-  margin-top: -25px;
-  border: 3px solid white;
-}
-
-@media(max-width: 380px) {
-  .product-image-wrap {
-    height: 135px;
-  }
-
-  .product-name {
-    font-size: 13px;
-  }
-
-  .product-price {
-    font-size: 16px;
-  }
-
-  .buy-btn,
-  .chat-btn {
-    font-size: 11px;
-  }
-
-  .category {
-    padding: 11px 16px;
-  }
-}
-
-@media(min-width: 700px) {
-  .products-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  main {
-    max-width: 1100px;
-    margin: auto;
-  }
-
-  .search-area,
-  .categories {
-    padding-left: max(16px, calc((100% - 1068px) / 2));
-    padding-right: max(16px, calc((100% - 1068px) / 2));
-  }
+@media(max-width:360px){
+ .categories{grid-template-columns:repeat(3,1fr)}
+ .location-row{flex-direction:column}
 }
 </style>
 </head>
@@ -360,275 +78,226 @@ main {
 <body>
 
 <header>
-  <div class="header-top">
-
-    <button class="header-icon" onclick="toggleMenu()" aria-label="Open menu">
-      ☰
-    </button>
-
-    <div class="brand">
-      <div class="logo">
-        🛒 MWAK<span class="green">IFY</span>
-      </div>
-      <div class="tagline">SHOP • SELL • GROW</div>
-    </div>
-
-    <button class="header-icon" onclick="focusSearch()" aria-label="Search">
-      ⌕
-    </button>
-
+ <div class="top">
+  <div>
+   <div class="logo">MWAKIFY<span>.</span></div>
+   <div class="tagline">SHOP • SELL • GROW</div>
   </div>
+  <button class="sell-top" onclick="location.href='sell.html'">＋ Sell</button>
+ </div>
 
-  <div class="menu-panel" id="menuPanel">
-    <a href="home.html">Home</a>
-    <a href="saved.html">Saved Products</a>
-    <a href="sell.html">Seller Centre</a>
-    <a href="messages.html">Messages</a>
-    <a href="profile.html">My Profile</a>
-  </div>
+ <div class="search-area">
+  <input id="searchInput" type="search" placeholder="Search phones, cars, houses, products...">
+  <button onclick="applyFilters()">Search</button>
+ </div>
 </header>
 
-<!-- SEARCH -->
-<section class="search-area">
-  <div class="search-box">
-    <span class="search-symbol">⌕</span>
-    <input
-      id="searchInput"
-      type="search"
-      placeholder="Search for products..."
-    >
-  </div>
-</section>
-
-<!-- CATEGORIES -->
-<nav class="categories">
-  <button class="category active" onclick="filterCategory('All', this)">All</button>
-  <button class="category" onclick="filterCategory('Electronics', this)">Electronics</button>
-  <button class="category" onclick="filterCategory('Fashion', this)">Fashion</button>
-  <button class="category" onclick="filterCategory('Home', this)">Home & Living</button>
-  <button class="category" onclick="filterCategory('Others', this)">Others</button>
-</nav>
-
-<!-- PRODUCTS -->
 <main>
-  <section id="featuredProducts" class="products-grid">
-    <p class="loading">Loading products...</p>
-  </section>
+
+ <section class="location-box">
+  <label>📍 Choose your location</label>
+  <div class="location-row">
+   <select id="locationSelect" onchange="applyFilters()">
+    <option value="All South Sudan">All South Sudan</option>
+    <option>Juba</option>
+    <option>Torit</option>
+    <option>Bor</option>
+    <option>Wau</option>
+    <option>Malakal</option>
+    <option>Yambio</option>
+    <option>Rumbek</option>
+    <option>Aweil</option>
+    <option>Bentiu</option>
+    <option>Yei</option>
+    <option>Other locations</option>
+   </select>
+   <input id="customLocation" placeholder="Or type another town/village" oninput="applyFilters()">
+  </div>
+ </section>
+
+ <h2 class="section-title">Explore Categories</h2>
+
+ <section class="categories" id="categories">
+  <div class="category active" onclick="chooseCategory('All',this)"><span class="emoji">🛍️</span><span>All Categories</span></div>
+  <div class="category" onclick="chooseCategory('Vehicles',this)"><span class="emoji">🚗</span><span>Vehicles</span></div>
+  <div class="category" onclick="chooseCategory('Property',this)"><span class="emoji">🏠</span><span>Property</span></div>
+  <div class="category" onclick="chooseCategory('Phones',this)"><span class="emoji">📱</span><span>Phones & Tablets</span></div>
+  <div class="category" onclick="chooseCategory('Electronics',this)"><span class="emoji">💻</span><span>Electronics</span></div>
+  <div class="category" onclick="chooseCategory('Furniture',this)"><span class="emoji">🛋️</span><span>Home & Furniture</span></div>
+  <div class="category" onclick="chooseCategory('Fashion',this)"><span class="emoji">👗</span><span>Fashion</span></div>
+  <div class="category" onclick="chooseCategory('Beauty',this)"><span class="emoji">💄</span><span>Beauty</span></div>
+  <div class="category" onclick="chooseCategory('Services',this)"><span class="emoji">🛠️</span><span>Services</span></div>
+  <div class="category" onclick="chooseCategory('Construction',this)"><span class="emoji">🏗️</span><span>Repair & Construction</span></div>
+  <div class="category" onclick="chooseCategory('Business',this)"><span class="emoji">🏢</span><span>Business Equipment</span></div>
+  <div class="category" onclick="chooseCategory('Leisure',this)"><span class="emoji">⚽</span><span>Leisure & Activities</span></div>
+  <div class="category" onclick="chooseCategory('Babies',this)"><span class="emoji">🧸</span><span>Babies & Kids</span></div>
+  <div class="category" onclick="chooseCategory('Agriculture',this)"><span class="emoji">🌾</span><span>Food & Agriculture</span></div>
+  <div class="category" onclick="chooseCategory('Animals',this)"><span class="emoji">🐄</span><span>Animals & Pets</span></div>
+  <div class="category" onclick="chooseCategory('Jobs',this)"><span class="emoji">💼</span><span>Jobs</span></div>
+  <div class="category" onclick="chooseCategory('Seeking Work',this)"><span class="emoji">📄</span><span>Seeking Work / CVs</span></div>
+  <div class="category" onclick="chooseCategory('Industry',this)"><span class="emoji">🏭</span><span>Business & Industry</span></div>
+ </section>
+
+ <section class="banner">
+  <h2>Buy and Sell Across South Sudan</h2>
+  <p>Find what you need near you. Advertise your products and connect with buyers in your town.</p>
+  <button onclick="location.href='sell.html'">Start Selling Today</button>
+ </section>
+
+ <div class="filter-row">
+  <h2 id="listingTitle">Latest Products</h2>
+  <select id="sortSelect" onchange="applyFilters()">
+   <option value="newest">Newest first</option>
+   <option value="low">Price: Low to High</option>
+   <option value="high">Price: High to Low</option>
+  </select>
+ </div>
+
+ <section class="products" id="products">
+  <div class="loading">Loading products...</div>
+ </section>
+
+ <section class="more-info">
+  <h3>Welcome to MWAKIFY</h3>
+  <p>MWAKIFY is a marketplace for South Sudan. Discover products and services, find sellers in your area, and connect with businesses. SHOP • SELL • GROW.</p>
+ </section>
+
 </main>
 
-<!-- BOTTOM NAVIGATION -->
-<nav class="bottom-menu">
+<footer>© 2026 MWAKIFY. Your Name. Your Brand. Your Business.</footer>
 
-  <button class="menu-item active" onclick="goTo('home.html')">
-    <span>⌂</span>
-    Home
-  </button>
-
-  <button class="menu-item" onclick="goTo('saved.html')">
-    <span>♡</span>
-    Saved
-  </button>
-
-  <button class="menu-item sell-menu" onclick="goTo('sell.html')">
-    <span>＋</span>
-    Sell
-  </button>
-
-  <button class="menu-item" onclick="goTo('messages.html')">
-    <span>●</span>
-    Messages
-  </button>
-
-  <button class="menu-item" onclick="goTo('profile.html')">
-    <span>♙</span>
-    Profile
-  </button>
-
+<nav class="bottom-nav">
+ <a class="current" href="home.html"><b>⌂</b>Home</a>
+ <a href="saved.html"><b>♡</b>Saved</a>
+ <a href="sell.html"><b>＋</b>Sell</a>
+ <a href="messages.html"><b>✉</b>Messages</a>
+ <a href="profile.html"><b>♙</b>Profile</a>
 </nav>
 
-<script>
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 
+<script>
+let db;
 let allProducts = [];
 let selectedCategory = "All";
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[char]));
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
-function goTo(page) {
-  window.location.href = page;
+function money(price,currency){
+ const number = Number(price);
+ return (currency || "SSP") + " " + (Number.isFinite(number) ? number.toLocaleString() : price);
 }
 
-function toggleMenu() {
-  document.getElementById("menuPanel").classList.toggle("show");
+function chooseCategory(category,element){
+ selectedCategory = category;
+ document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
+ element.classList.add("active");
+ document.getElementById("listingTitle").textContent =
+  category === "All" ? "Latest Products" : category + " Products";
+ applyFilters();
 }
 
-function focusSearch() {
-  document.getElementById("searchInput").focus();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function applyFilters(){
+ const search = document.getElementById("searchInput").value.trim().toLowerCase();
+ const selected = document.getElementById("locationSelect").value;
+ const custom = document.getElementById("customLocation").value.trim().toLowerCase();
+ const sort = document.getElementById("sortSelect").value;
+
+ let list = allProducts.filter(p=>{
+  const text = [p.product_name,p.description,p.category].join(" ").toLowerCase();
+  const category = String(p.category || "").toLowerCase();
+  const location = String(p.location || "").toLowerCase();
+
+  const matchesSearch = !search || text.includes(search);
+  const matchesCategory = selectedCategory === "All" ||
+   category.includes(selectedCategory.toLowerCase());
+
+  let matchesLocation = true;
+  if(custom){
+   matchesLocation = location.includes(custom);
+  }else if(selected !== "All South Sudan" && selected !== "Other locations"){
+   matchesLocation = location.includes(selected.toLowerCase());
+  }
+
+  return matchesSearch && matchesCategory && matchesLocation;
+ });
+
+ if(sort === "low") list.sort((a,b)=>Number(a.price)-Number(b.price));
+ if(sort === "high") list.sort((a,b)=>Number(b.price)-Number(a.price));
+
+ renderProducts(list);
 }
 
-function filterCategory(category, button) {
-  selectedCategory = category;
+function renderProducts(list){
+ const container = document.getElementById("products");
 
-  document.querySelectorAll(".category").forEach(item => {
-    item.classList.remove("active");
-  });
+ if(!list.length){
+  container.innerHTML = '<div class="empty">No products found in this search or location yet. Try another location or category.</div>';
+  return;
+ }
 
-  button.classList.add("active");
+ container.innerHTML = list.map(p=>{
+  const name = escapeHTML(p.product_name || "Product");
+  const location = escapeHTML(p.location || "South Sudan");
+  const image = p.image_url ? escapeHTML(p.image_url) : "";
+  const id = encodeURIComponent(p.id);
+  const price = escapeHTML(money(p.price,p.currency));
+
+  return `
+   <article class="product">
+    <a href="product.html?id=${id}">
+     <img src="${image}" alt="${name}" loading="lazy"
+      onerror="this.onerror=null;this.src='https://placehold.co/500x350?text=MWAKIFY+Product'">
+    </a>
+    <div class="product-info">
+     <div class="product-name">${name}</div>
+     <div class="price">${price}</div>
+     <div class="product-location">📍 ${location}</div>
+     <div class="product-actions">
+      <a class="view" href="product.html?id=${id}">View</a>
+      <a class="chat" href="messages.html?product_id=${id}">Chat</a>
+     </div>
+    </div>
+   </article>`;
+ }).join("");
+}
+
+async function loadProducts(){
+ const container = document.getElementById("products");
+
+ try{
+  if(!window.supabase || typeof SUPABASE_URL === "undefined" ||
+     typeof SUPABASE_ANON_KEY === "undefined"){
+   throw new Error("Supabase configuration was not loaded. Check config.js.");
+  }
+
+  db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+  const {data,error} = await db
+   .from("products")
+   .select("id,product_name,description,price,currency,image_url,category,location,created_at")
+   .eq("status","active")
+   .order("created_at",{ascending:false});
+
+  if(error) throw error;
+
+  allProducts = data || [];
   applyFilters();
+
+ }catch(error){
+  console.error("MWAKIFY products error:",error);
+  container.innerHTML =
+   '<div class="empty">We could not load products. Please check your internet connection and Supabase setup, then refresh the page.</div>';
+ }
 }
 
-function viewProduct(id, action) {
-  window.location.href =
-    "product.html?id=" + encodeURIComponent(id) +
-    "&action=" + encodeURIComponent(action);
-}
-
-function displayProducts(products) {
-  const container = document.getElementById("featuredProducts");
-
-  if (!products.length) {
-    container.innerHTML =
-      '<p class="empty">No products found. Try another search or category.</p>';
-    return;
-  }
-
-  container.innerHTML = products.map(product => `
-    <article class="product-card">
-
-      <div class="product-image-wrap">
-        <img
-          class="product-image"
-          src="${escapeHTML(product.image_url || '')}"
-          alt="${escapeHTML(product.product_name)}"
-          onerror="this.style.display='none'"
-        >
-      </div>
-
-      <div class="product-info">
-
-        <h3 class="product-name">
-          ${escapeHTML(product.product_name)}
-        </h3>
-
-        <div class="product-price">
-          ${escapeHTML(product.currency || "SSP")}
-          ${Number(product.price || 0).toLocaleString()}
-        </div>
-
-        <div class="product-location">
-          📍 South Sudan
-        </div>
-
-        <div class="product-actions">
-
-          <button
-            class="buy-btn"
-            type="button"
-            onclick="viewProduct('${escapeHTML(product.id)}','buy')"
-          >
-            🛒 Buy
-          </button>
-
-          <button
-            class="chat-btn"
-            type="button"
-            onclick="viewProduct('${escapeHTML(product.id)}','chat')"
-          >
-            💬 Chat
-          </button>
-
-        </div>
-      </div>
-    </article>
-  `).join("");
-}
-
-function applyFilters() {
-  const query = document
-    .getElementById("searchInput")
-    .value.toLowerCase()
-    .trim();
-
-  const filtered = allProducts.filter(product => {
-
-    const searchText = [
-      product.product_name,
-      product.description,
-      product.category
-    ].join(" ").toLowerCase();
-
-    const matchesSearch = searchText.includes(query);
-
-    const category = String(product.category || "").toLowerCase();
-
-    let matchesCategory = true;
-
-    if (selectedCategory === "Electronics") {
-      matchesCategory = category.includes("electronic") ||
-        category.includes("phone");
-    } else if (selectedCategory === "Fashion") {
-      matchesCategory = category.includes("fashion") ||
-        category.includes("clothing");
-    } else if (selectedCategory === "Home") {
-      matchesCategory = category.includes("home") ||
-        category.includes("furniture");
-    } else if (selectedCategory === "Others") {
-      matchesCategory = !(
-        category.includes("electronic") ||
-        category.includes("phone") ||
-        category.includes("fashion") ||
-        category.includes("clothing") ||
-        category.includes("home") ||
-        category.includes("furniture")
-      );
-    }
-
-    return matchesSearch && matchesCategory;
-  });
-
-  displayProducts(filtered);
-}
-
-async function loadFeaturedProducts() {
-  const container = document.getElementById("featuredProducts");
-
-  try {
-    const { data, error } = await db
-      .from("products")
-      .select("id,product_name,description,price,currency,image_url,category")
-      .eq("status", "active")
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
-
-    allProducts = data || [];
-    applyFilters();
-
-  } catch (error) {
-    console.error("Product loading error:", error);
-
-    container.innerHTML =
-      '<p class="empty">Could not load products. Please refresh and try again.</p>';
-  }
-}
-
-document
-  .getElementById("searchInput")
-  .addEventListener("input", applyFilters);
-
-loadFeaturedProducts();
+document.getElementById("searchInput").addEventListener("input",applyFilters);
+loadProducts();
 </script>
 
 </body>
