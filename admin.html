@@ -492,6 +492,26 @@ async function checkOwner() {
     console.log("MWAKIFY owner verified.");
 }
 
+async function loadStatistics() {
+    const tables = [
+        ["profiles", "totalUsers"],
+        ["products", "totalProducts"],
+        ["businesses", "totalBusinesses"],
+        ["subscriptions", "totalSubscriptions"]
+    ];
+
+    for (const [table, elementId] of tables) {
+        const { count, error } = await db
+            .from(table)
+            .select("*", { count: "exact", head: true });
+
+        const element = document.getElementById(elementId);
+
+        if (element) {
+            element.textContent = error ? "Error" : count;
+        }
+    }
+}
 checkOwner();
 </script>
 </body>
