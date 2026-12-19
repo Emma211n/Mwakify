@@ -151,8 +151,6 @@ if(!sessionData.session){
 
 currentUser=sessionData.session.user;
 
-    currentUser=auth.user;
-
     const productId=new URLSearchParams(location.search).get("id");
     if(!productId) throw new Error("Product ID is missing.");
 
