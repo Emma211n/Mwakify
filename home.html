@@ -3,170 +3,138 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102b50">
-<title>MWAKIFY - Buy and Sell in South Sudan</title>
-<meta name="description" content="Buy and sell vehicles, phones, electronics, property, fashion and more across South Sudan on MWAKIFY.">
-
+<title>MWAKIFY | South Sudan Marketplace</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f6f8;color:#202b38;padding-bottom:75px}
-a{text-decoration:none;color:inherit}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:#202b38;font-family:Arial,sans-serif;padding-bottom:75px}
 button,input,select{font:inherit}
-header{background:#102b50;color:white;padding:13px 4%;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0002}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-size:25px;font-weight:900;color:#35c477}
-.logo span{color:#fff}
-.tagline{font-size:10px;color:#e5c66b;letter-spacing:1px;margin-top:3px}
-.sell-top{background:#35c477;color:#082b19;border:0;border-radius:5px;padding:10px 17px;font-weight:bold}
-.search-area{display:flex;gap:7px;margin-top:13px}
-.search-area input{width:100%;padding:12px;border:0;border-radius:5px;outline:none}
-.search-area button{background:#e9b83e;color:#15243a;border:0;border-radius:5px;padding:0 17px;font-weight:bold}
+header{background:#102b50;color:white;padding:15px;position:sticky;top:0;z-index:5}
+.head{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:26px;font-weight:900;color:#35c477}
+.logo span{color:white}
+.tag{font-size:10px;color:#e9c45d;letter-spacing:1px}
+.sell{background:#35c477;color:#10351f;border:0;padding:11px 17px;border-radius:5px;font-weight:bold}
+.search{display:flex;gap:7px;margin-top:14px}
+.search input{flex:1;min-width:0;padding:12px;border:0;border-radius:5px}
+.search button{background:#e9b83e;border:0;padding:0 16px;border-radius:5px;font-weight:bold}
 main{max-width:1100px;margin:auto;padding:14px}
-.location-box{background:white;padding:13px;border-radius:8px;margin-bottom:14px;box-shadow:0 1px 4px #0001}
-.location-box label{display:block;font-weight:bold;margin-bottom:8px;font-size:14px}
-.location-row{display:flex;gap:8px}
-.location-row select,.location-row input{width:100%;padding:11px;border:1px solid #d9dfe7;border-radius:5px;background:white}
-.section-title{font-size:18px;margin:18px 0 12px;font-weight:800;color:#172b45}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.category{background:white;border:1px solid #edf0f3;border-radius:8px;padding:13px 5px;text-align:center;cursor:pointer;min-height:88px}
-.category:active,.category.active{border:2px solid #24a765;background:#effbf4}
-.category .emoji{font-size:25px;display:block;margin-bottom:7px}
-.category span:last-child{font-size:11px;font-weight:600;line-height:1.3;display:block}
-.banner{margin:17px 0;background:linear-gradient(110deg,#102b50,#1c5372);color:white;padding:20px;border-radius:9px}
-.banner h2{font-size:21px;margin-bottom:7px}
-.banner p{font-size:13px;line-height:1.5;color:#e4edf5}
-.banner button{margin-top:13px;background:#35c477;border:0;padding:10px 16px;border-radius:5px;font-weight:bold;color:#092d1b}
-.filter-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:17px 0 10px}
-.filter-row h2{font-size:18px}
-.filter-row select{padding:8px;border:1px solid #ddd;border-radius:5px;background:white;font-size:12px}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.product{background:white;border-radius:8px;overflow:hidden;border:1px solid #e9edf1;min-width:0}
-.product img{width:100%;height:145px;object-fit:cover;background:#e9edf1}
-.product-info{padding:10px}
-.product-name{font-size:13px;font-weight:bold;line-height:1.4;height:36px;overflow:hidden}
-.price{font-size:16px;font-weight:800;color:#159447;margin:7px 0}
-.product-location{font-size:11px;color:#687789;margin-bottom:9px}
-.product-actions{display:flex;gap:6px}
-.product-actions a{flex:1;text-align:center;padding:9px 3px;border-radius:5px;font-size:11px;font-weight:bold}
+.location{background:white;padding:14px;border-radius:8px;margin-bottom:18px}
+.location label{display:block;font-weight:bold;margin-bottom:9px}
+.location select,.location input{width:100%;padding:11px;border:1px solid #ddd;border-radius:5px;margin-bottom:7px}
+h2{font-size:18px;color:#172b45;margin:18px 0 12px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.cat{background:white;border:1px solid #e4e8ed;border-radius:8px;padding:13px 5px;min-height:85px;text-align:center;cursor:pointer;color:#25364b}
+.cat .emoji{display:block;font-size:25px;margin-bottom:7px}
+.cat span:last-child{font-size:11px;font-weight:bold}
+.cat.active{background:#e8f8ee;border:2px solid #159447;color:#12743b}
+.banner{background:linear-gradient(120deg,#102b50,#205879);color:white;padding:20px;border-radius:8px;margin:20px 0}
+.banner h2{color:white;margin:0 0 8px;font-size:21px}
+.banner p{font-size:13px;line-height:1.5}
+.banner button{background:#35c477;border:0;padding:11px 17px;border-radius:5px;font-weight:bold}
+.listhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.listhead select{padding:8px;border:1px solid #ddd;border-radius:5px;background:white}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product{background:white;border:1px solid #e5e8ec;border-radius:8px;overflow:hidden}
+.product img{width:100%;height:145px;object-fit:cover;background:#eee}
+.info{padding:10px}
+.name{font-size:13px;font-weight:bold;height:34px;overflow:hidden}
+.price{color:#159447;font-weight:900;margin:8px 0}
+.place{font-size:11px;color:#687789;margin-bottom:10px}
+.actions{display:flex;gap:6px}
+.actions a{flex:1;text-align:center;padding:9px 3px;border-radius:5px;font-size:11px;font-weight:bold;text-decoration:none}
 .view{background:#102b50;color:white}
-.chat{background:#e9f8ef;color:#168344}
-.empty{grid-column:1/-1;background:white;padding:25px;text-align:center;border-radius:8px;color:#64748b;font-size:14px}
-.loading{grid-column:1/-1;text-align:center;padding:25px;color:#64748b}
-.more-info{background:white;border-radius:8px;padding:17px;margin-top:20px;line-height:1.6}
-.more-info h3{color:#102b50;margin-bottom:7px}
-.more-info p{font-size:13px;color:#657386}
-footer{text-align:center;padding:20px;color:#77818c;font-size:12px}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:9px 2px calc(9px + env(safe-area-inset-bottom));z-index:20}
-.bottom-nav a{text-align:center;font-size:10px;color:#526174;flex:1}
-.bottom-nav b{display:block;font-size:20px;margin-bottom:3px}
-.bottom-nav a.current{color:#159447;font-weight:bold}
+.chat{background:#e8f8ee;color:#12743b}
+.message{grid-column:1/-1;text-align:center;background:white;padding:25px;border-radius:8px;color:#687789}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:9px 0 calc(9px + env(safe-area-inset-bottom));z-index:10}
+.bottom a{text-align:center;flex:1;text-decoration:none;color:#526174;font-size:10px}
+.bottom b{display:block;font-size:20px;margin-bottom:3px}
+.bottom .current{color:#159447;font-weight:bold}
+footer{text-align:center;padding:20px;color:#78818b;font-size:12px}
 @media(min-width:650px){
  main{padding:22px}
  .categories{grid-template-columns:repeat(6,1fr)}
- .products{grid-template-columns:repeat(4,minmax(0,1fr))}
- .product img{height:175px}
- .search-area{max-width:700px}
-}
-@media(max-width:360px){
- .categories{grid-template-columns:repeat(3,1fr)}
- .location-row{flex-direction:column}
+ .products{grid-template-columns:repeat(4,1fr)}
+ .product img{height:180px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="top">
+ <div class="head">
   <div>
    <div class="logo">MWAKIFY<span>.</span></div>
-   <div class="tagline">SHOP • SELL • GROW</div>
+   <div class="tag">SHOP • SELL • GROW</div>
   </div>
-  <button class="sell-top" onclick="location.href='sell.html'">＋ Sell</button>
+  <button class="sell" onclick="location.href='sell.html'">＋ Sell</button>
  </div>
-
- <div class="search-area">
-  <input id="searchInput" type="search" placeholder="Search phones, cars, houses, products...">
-  <button onclick="applyFilters()">Search</button>
+ <div class="search">
+  <input id="search" placeholder="Search cars, phones, houses..." type="search">
+  <button id="searchBtn">Search</button>
  </div>
 </header>
 
 <main>
-
- <section class="location-box">
+ <section class="location">
   <label>📍 Choose your location</label>
-  <div class="location-row">
-   <select id="locationSelect" onchange="applyFilters()">
-    <option value="All South Sudan">All South Sudan</option>
-    <option>Juba</option>
-    <option>Torit</option>
-    <option>Bor</option>
-    <option>Wau</option>
-    <option>Malakal</option>
-    <option>Yambio</option>
-    <option>Rumbek</option>
-    <option>Aweil</option>
-    <option>Bentiu</option>
-    <option>Yei</option>
-    <option>Other locations</option>
-   </select>
-   <input id="customLocation" placeholder="Or type another town/village" oninput="applyFilters()">
-  </div>
+  <select id="town">
+   <option value="">All South Sudan</option>
+   <option>Juba</option><option>Torit</option><option>Bor</option>
+   <option>Wau</option><option>Malakal</option><option>Yambio</option>
+   <option>Rumbek</option><option>Aweil</option><option>Bentiu</option>
+   <option>Yei</option><option>Other locations</option>
+  </select>
+  <input id="otherTown" placeholder="Or type any town or village">
  </section>
 
- <h2 class="section-title">Explore Categories</h2>
-
+ <h2>Explore Categories</h2>
  <section class="categories" id="categories">
-  <div class="category active" onclick="chooseCategory('All',this)"><span class="emoji">🛍️</span><span>All Categories</span></div>
-  <div class="category" onclick="chooseCategory('Vehicles',this)"><span class="emoji">🚗</span><span>Vehicles</span></div>
-  <div class="category" onclick="chooseCategory('Property',this)"><span class="emoji">🏠</span><span>Property</span></div>
-  <div class="category" onclick="chooseCategory('Phones',this)"><span class="emoji">📱</span><span>Phones & Tablets</span></div>
-  <div class="category" onclick="chooseCategory('Electronics',this)"><span class="emoji">💻</span><span>Electronics</span></div>
-  <div class="category" onclick="chooseCategory('Furniture',this)"><span class="emoji">🛋️</span><span>Home & Furniture</span></div>
-  <div class="category" onclick="chooseCategory('Fashion',this)"><span class="emoji">👗</span><span>Fashion</span></div>
-  <div class="category" onclick="chooseCategory('Beauty',this)"><span class="emoji">💄</span><span>Beauty</span></div>
-  <div class="category" onclick="chooseCategory('Services',this)"><span class="emoji">🛠️</span><span>Services</span></div>
-  <div class="category" onclick="chooseCategory('Construction',this)"><span class="emoji">🏗️</span><span>Repair & Construction</span></div>
-  <div class="category" onclick="chooseCategory('Business',this)"><span class="emoji">🏢</span><span>Business Equipment</span></div>
-  <div class="category" onclick="chooseCategory('Leisure',this)"><span class="emoji">⚽</span><span>Leisure & Activities</span></div>
-  <div class="category" onclick="chooseCategory('Babies',this)"><span class="emoji">🧸</span><span>Babies & Kids</span></div>
-  <div class="category" onclick="chooseCategory('Agriculture',this)"><span class="emoji">🌾</span><span>Food & Agriculture</span></div>
-  <div class="category" onclick="chooseCategory('Animals',this)"><span class="emoji">🐄</span><span>Animals & Pets</span></div>
-  <div class="category" onclick="chooseCategory('Jobs',this)"><span class="emoji">💼</span><span>Jobs</span></div>
-  <div class="category" onclick="chooseCategory('Seeking Work',this)"><span class="emoji">📄</span><span>Seeking Work / CVs</span></div>
-  <div class="category" onclick="chooseCategory('Industry',this)"><span class="emoji">🏭</span><span>Business & Industry</span></div>
+  <button class="cat active" data-cat="All"><span class="emoji">🛍️</span><span>All Categories</span></button>
+  <button class="cat" data-cat="Vehicles"><span class="emoji">🚗</span><span>Vehicles</span></button>
+  <button class="cat" data-cat="Property"><span class="emoji">🏠</span><span>Property</span></button>
+  <button class="cat" data-cat="Phones"><span class="emoji">📱</span><span>Phones & Tablets</span></button>
+  <button class="cat" data-cat="Electronics"><span class="emoji">💻</span><span>Electronics</span></button>
+  <button class="cat" data-cat="Furniture"><span class="emoji">🛋️</span><span>Home & Furniture</span></button>
+  <button class="cat" data-cat="Fashion"><span class="emoji">👗</span><span>Fashion</span></button>
+  <button class="cat" data-cat="Beauty"><span class="emoji">💄</span><span>Beauty & Personal Care</span></button>
+  <button class="cat" data-cat="Services"><span class="emoji">🛠️</span><span>Services</span></button>
+  <button class="cat" data-cat="Construction"><span class="emoji">🏗️</span><span>Repair & Construction</span></button>
+  <button class="cat" data-cat="Business"><span class="emoji">🏢</span><span>Business Equipment</span></button>
+  <button class="cat" data-cat="Leisure"><span class="emoji">⚽</span><span>Leisure & Activities</span></button>
+  <button class="cat" data-cat="Babies"><span class="emoji">🧸</span><span>Babies & Kids</span></button>
+  <button class="cat" data-cat="Agriculture"><span class="emoji">🌾</span><span>Food & Agriculture</span></button>
+  <button class="cat" data-cat="Animals"><span class="emoji">🐄</span><span>Animals & Pets</span></button>
+  <button class="cat" data-cat="Jobs"><span class="emoji">💼</span><span>Jobs</span></button>
+  <button class="cat" data-cat="Seeking Work"><span class="emoji">📄</span><span>Seeking Work / CVs</span></button>
+  <button class="cat" data-cat="Industry"><span class="emoji">🏭</span><span>Business & Industry</span></button>
  </section>
 
  <section class="banner">
   <h2>Buy and Sell Across South Sudan</h2>
-  <p>Find what you need near you. Advertise your products and connect with buyers in your town.</p>
+  <p>Find products near you. Connect with sellers in Juba, Torit, Bor, Wau and other towns.</p>
   <button onclick="location.href='sell.html'">Start Selling Today</button>
  </section>
 
- <div class="filter-row">
-  <h2 id="listingTitle">Latest Products</h2>
-  <select id="sortSelect" onchange="applyFilters()">
+ <div class="listhead">
+  <h2 id="heading">Latest Products</h2>
+  <select id="sort">
    <option value="newest">Newest first</option>
-   <option value="low">Price: Low to High</option>
-   <option value="high">Price: High to Low</option>
+   <option value="low">Lowest price</option>
+   <option value="high">Highest price</option>
   </select>
  </div>
 
  <section class="products" id="products">
-  <div class="loading">Loading products...</div>
- </section>
-
- <section class="more-info">
-  <h3>Welcome to MWAKIFY</h3>
-  <p>MWAKIFY is a marketplace for South Sudan. Discover products and services, find sellers in your area, and connect with businesses. SHOP • SELL • GROW.</p>
+  <div class="message">Loading products...</div>
  </section>
 
 </main>
 
-<footer>© 2026 MWAKIFY. Your Name. Your Brand. Your Business.</footer>
+<footer>© 2026 MWAKIFY • SHOP • SELL • GROW</footer>
 
-<nav class="bottom-nav">
+<nav class="bottom">
  <a class="current" href="home.html"><b>⌂</b>Home</a>
  <a href="saved.html"><b>♡</b>Saved</a>
  <a href="sell.html"><b>＋</b>Sell</a>
@@ -178,173 +146,147 @@ footer{text-align:center;padding:20px;color:#77818c;font-size:12px}
 <script src="config.js"></script>
 
 <script>
+(function(){
+"use strict";
 
-let db;
-let allProducts = [];
-let selectedCategory = "All";
+let db = null;
+let products = [];
+let category = "All";
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
+const get = id => document.getElementById(id);
+
+function safe(value){
+ return String(value ?? "").replace(/[&<>"']/g, ch => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[ch]));
 }
 
-function money(price, currency) {
-  const number = Number(price);
-  return (currency || "SSP") + " " +
-    (Number.isFinite(number) ? number.toLocaleString() : price);
+function showProducts(){
+ const search = get("search").value.trim().toLowerCase();
+ const town = get("otherTown").value.trim().toLowerCase() ||
+              get("town").value.trim().toLowerCase();
+ const sort = get("sort").value;
+
+ let result = products.filter(p=>{
+  const name = String(p.product_name || "").toLowerCase();
+  const description = String(p.description || "").toLowerCase();
+  const cat = String(p.category || "").toLowerCase();
+  const place = String(p.location || "").toLowerCase();
+
+  const searchOK = !search ||
+   (name+" "+description+" "+cat).includes(search);
+
+  const categoryOK = category === "All" ||
+   cat.includes(category.toLowerCase()) ||
+   (category === "Phones" && cat.includes("tablet")) ||
+   (category === "Furniture" && cat.includes("home")) ||
+   (category === "Beauty" && cat.includes("personal")) ||
+   (category === "Construction" && cat.includes("repair"));
+
+  const locationOK = !town ||
+   town === "other locations" ||
+   place.includes(town);
+
+  return searchOK && categoryOK && locationOK;
+ });
+
+ if(sort === "low") result.sort((a,b)=>Number(a.price)-Number(b.price));
+ if(sort === "high") result.sort((a,b)=>Number(b.price)-Number(a.price));
+
+ draw(result);
 }
 
-function chooseCategory(category, element) {
-  selectedCategory = category;
+function draw(items){
+ const area = get("products");
 
-  document.querySelectorAll(".category").forEach(item => {
-    item.classList.remove("active");
-  });
+ if(items.length === 0){
+  area.innerHTML = '<div class="message">No products found. Try another category or location.</div>';
+  return;
+ }
 
-  element.classList.add("active");
+ area.innerHTML = items.map(p=>{
+  const id = encodeURIComponent(p.id);
+  const name = safe(p.product_name || "Product");
+  const place = safe(p.location || "South Sudan");
+  const price = safe((p.currency || "SSP")+" "+Number(p.price || 0).toLocaleString());
+  const image = p.image_url ? safe(p.image_url) :
+   "https://placehold.co/500x350?text=MWAKIFY";
 
-  document.getElementById("listingTitle").textContent =
-    category === "All" ? "Latest Products" : category + " Products";
-
-  applyFilters();
-
-  document.getElementById("products").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+  return `<article class="product">
+   <a href="product.html?id=${id}">
+    <img src="${image}" alt="${name}" loading="lazy"
+    onerror="this.onerror=null;this.src='https://placehold.co/500x350?text=MWAKIFY'">
+   </a>
+   <div class="info">
+    <div class="name">${name}</div>
+    <div class="price">${price}</div>
+    <div class="place">📍 ${place}</div>
+    <div class="actions">
+     <a class="view" href="product.html?id=${id}">View</a>
+     <a class="chat" href="messages.html?product_id=${id}">Chat</a>
+    </div>
+   </div>
+  </article>`;
+ }).join("");
 }
 
-function applyFilters() {
-  const search = document.getElementById("searchInput").value.trim().toLowerCase();
-  const selected = document.getElementById("locationSelect").value;
-  const custom = document.getElementById("customLocation").value.trim().toLowerCase();
-  const sort = document.getElementById("sortSelect").value;
+function choose(cat,button){
+ category = cat;
 
-  let list = allProducts.filter(p => {
-    const text = [
-      p.product_name,
-      p.description,
-      p.category
-    ].join(" ").toLowerCase();
+ document.querySelectorAll(".cat").forEach(b=>{
+  b.classList.toggle("active",b === button);
+ });
 
-    const category = String(p.category || "").toLowerCase();
-    const location = String(p.location || "").toLowerCase();
+ get("heading").textContent =
+  cat === "All" ? "Latest Products" : cat+" Products";
 
-    const matchesSearch = !search || text.includes(search);
+ showProducts();
+ get("heading").scrollIntoView({behavior:"smooth",block:"start"});
+}
 
-    const matchesCategory =
-      selectedCategory === "All" ||
-      category.includes(selectedCategory.toLowerCase()) ||
-      (selectedCategory === "Phones" && category.includes("tablet")) ||
-      (selectedCategory === "Furniture" && category.includes("home")) ||
-      (selectedCategory === "Beauty" && category.includes("personal")) ||
-      (selectedCategory === "Construction" && category.includes("repair"));
+document.querySelectorAll(".cat").forEach(button=>{
+ button.addEventListener("click",function(){
+  choose(this.dataset.cat,this);
+ });
+});
 
-    let matchesLocation = true;
+get("searchBtn").addEventListener("click",showProducts);
+get("search").addEventListener("input",showProducts);
+get("town").addEventListener("change",showProducts);
+get("otherTown").addEventListener("input",showProducts);
+get("sort").addEventListener("change",showProducts);
 
-    if (custom) {
-      matchesLocation = location.includes(custom);
-    } else if (
-      selected !== "All South Sudan" &&
-      selected !== "Other locations"
-    ) {
-      matchesLocation = location.includes(selected.toLowerCase());
-    }
-
-    return matchesSearch && matchesCategory && matchesLocation;
-  });
-
-  if (sort === "low") {
-    list.sort((a, b) => Number(a.price) - Number(b.price));
+async function start(){
+ try{
+  if(!window.supabase ||
+     typeof SUPABASE_URL === "undefined" ||
+     typeof SUPABASE_ANON_KEY === "undefined"){
+   throw new Error("Supabase configuration is missing.");
   }
 
-  if (sort === "high") {
-    list.sort((a, b) => Number(b.price) - Number(a.price));
-  }
+  db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
-  renderProducts(list);
+  const {data,error} = await db
+   .from("products")
+   .select("id,product_name,description,price,currency,image_url,category,location,created_at")
+   .eq("status","active")
+   .order("created_at",{ascending:false});
+
+  if(error) throw error;
+
+  products = data || [];
+  showProducts();
+
+ }catch(error){
+  console.error("MWAKIFY loading error:",error);
+  get("products").innerHTML =
+   '<div class="message">Products could not load. Check your Supabase configuration and internet connection.</div>';
+ }
 }
 
-function renderProducts(list) {
-  const container = document.getElementById("products");
-
-  if (!list.length) {
-    container.innerHTML =
-      '<div class="empty">No products found. Try another category or location.</div>';
-    return;
-  }
-
-  container.innerHTML = list.map(p => {
-    const name = escapeHTML(p.product_name || "Product");
-    const location = escapeHTML(p.location || "South Sudan");
-    const image = p.image_url ? escapeHTML(p.image_url) : "";
-    const id = encodeURIComponent(p.id);
-    const price = escapeHTML(money(p.price, p.currency));
-
-    return `
-      <article class="product">
-        <a href="product.html?id=${id}">
-          <img src="${image}" alt="${name}" loading="lazy"
-          onerror="this.onerror=null;this.src='https://placehold.co/500x350?text=MWAKIFY+Product'">
-        </a>
-        <div class="product-info">
-          <div class="product-name">${name}</div>
-          <div class="price">${price}</div>
-          <div class="product-location">📍 ${location}</div>
-          <div class="product-actions">
-            <a class="view" href="product.html?id=${id}">View</a>
-            <a class="chat" href="messages.html?product_id=${id}">Chat</a>
-          </div>
-        </div>
-      </article>`;
-  }).join("");
-}
-
-async function loadProducts() {
-  const container = document.getElementById("products");
-
-  try {
-    if (
-      !window.supabase ||
-      typeof SUPABASE_URL === "undefined" ||
-      typeof SUPABASE_ANON_KEY === "undefined"
-    ) {
-      throw new Error("Supabase configuration not loaded.");
-    }
-
-    db = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_ANON_KEY
-    );
-
-    const { data, error } = await db
-      .from("products")
-      .select("id,product_name,description,price,currency,image_url,category,location,created_at")
-      .eq("status", "active")
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
-
-    allProducts = data || [];
-    applyFilters();
-
-  } catch (error) {
-    console.error("MWAKIFY error:", error);
-    container.innerHTML =
-      '<div class="empty">Products could not load. Please check your connection and Supabase setup.</div>';
-  }
-}
-
-document.getElementById("searchInput").addEventListener("input", applyFilters);
-
-loadProducts();
-   
-
+start();
+})();
+</script>
 
 </body>
 </html>
