@@ -3,797 +3,463 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MWAKIFY | Admin Centre</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08264e">
+<title>MWAKIFY Owner Admin</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f7fc;
+ color:#102b4e;
+ padding-bottom:85px;
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f3f5f9;
-  color: #182238;
+header{
+ background:#08264e;
+ color:white;
+ padding:17px 15px;
+ border-bottom:4px solid #f5c400;
 }
-
-.layout {
-  display: flex;
-  min-height: 100vh;
+.top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
 }
-
-.sidebar {
-  width: 250px;
-  background: #101d35;
-  color: white;
-  padding: 25px 18px;
-  flex-shrink: 0;
+.brand{
+ font-size:25px;
+ font-weight:900;
+ color:#35c75d;
 }
-
-.brand {
-  font-size: 25px;
-  font-weight: bold;
-  color: #e8b94f;
-  margin-bottom: 5px;
+.brand small{
+ display:block;
+ font-size:11px;
+ color:#ffce00;
+ letter-spacing:1px;
+ margin-top:4px;
 }
-
-.brand-sub {
-  font-size: 11px;
-  color: #aebbd0;
-  letter-spacing: 2px;
-  margin-bottom: 40px;
+.owner{
+ background:#009c4b;
+ padding:11px;
+ border-radius:25px;
+ font-size:12px;
+ font-weight:bold;
 }
-
-.nav-title {
-  color: #8999b2;
-  font-size: 11px;
-  margin: 25px 10px 12px;
-  text-transform: uppercase;
+.container{padding:14px;max-width:650px;margin:auto}
+.heading{
+ background:white;
+ padding:17px;
+ border-bottom:3px solid #19a94c;
+ margin-bottom:15px;
 }
+.heading h1{font-size:22px;margin:0 0 5px}
+.heading p{margin:0;color:#52657c;font-size:14px}
 
-.nav-item {
-  display: block;
-  padding: 13px;
-  margin: 5px 0;
-  color: #dce4f0;
-  text-decoration: none;
-  border-radius: 8px;
-  font-size: 14px;
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-bottom:18px;
 }
-
-.nav-item.active,
-.nav-item:hover {
-  background: #263b5e;
-  color: #e8b94f;
+.stat{
+ border-radius:20px;
+ padding:15px 10px;
+ min-height:105px;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ border:2px solid transparent;
 }
+.stat .symbol{font-size:34px}
+.stat strong{display:block;font-size:27px}
+.stat span{font-size:13px;font-weight:bold}
+.blue{background:#dcecff;color:#0754a9;border-color:#9ccaff}
+.green{background:#d9fbe6;color:#087a39;border-color:#8ceeb0}
+.orange{background:#fff0cf;color:#a85a00;border-color:#ffd477}
+.purple{background:#eee2ff;color:#6323b2;border-color:#d0aeff}
 
-.main {
-  flex: 1;
-  min-width: 0;
-  padding: 28px;
+.section{
+ background:white;
+ border-radius:15px;
+ margin:16px 0;
+ overflow:hidden;
+ border:1px solid #d7e2f0;
+ box-shadow:0 3px 10px #102b4e0c;
 }
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 30px;
+.section-title{
+ background:#08264e;
+ color:white;
+ padding:15px;
+ font-size:17px;
+ font-weight:bold;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
 }
-
-.topbar h1 {
-  font-size: 25px;
+.section-content{padding:13px}
+.pending{
+ background:#ffcb00;
+ color:#171717;
+ padding:8px 12px;
+ border-radius:25px;
+ font-size:12px;
 }
-
-.topbar p {
-  color: #778399;
-  font-size: 13px;
-  margin-top: 6px;
+.receipt{
+ border:1px dashed #9aabc0;
+ background:#f5f8fc;
+ border-radius:12px;
+ padding:15px;
+ text-align:center;
+ margin-bottom:12px;
 }
-
-.admin-label {
-  background: #fff3d6;
-  color: #926500;
-  padding: 10px 15px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: bold;
+.receipt img{
+ max-width:100%;
+ max-height:230px;
+ object-fit:contain;
+ display:none;
+ margin:auto;
+ border-radius:8px;
 }
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  margin-bottom: 25px;
+.receipt p{font-size:13px;color:#63758a}
+.details{
+ font-size:14px;
+ line-height:2;
+ color:#152f50;
 }
-
-.stat-card {
-  background: white;
-  padding: 22px;
-  border-radius: 13px;
-  border: 1px solid #e8ebf1;
-  box-shadow: 0 3px 12px #15213a08;
+.actions{display:flex;gap:9px;margin-top:12px}
+.btn{
+ border:0;
+ padding:13px 10px;
+ border-radius:12px;
+ color:white;
+ font-size:14px;
+ font-weight:bold;
+ flex:1;
+ cursor:pointer;
 }
+.approve{background:#08a944}
+.reject{background:#ed2929}
+.view{background:#0875ed}
+.delete{background:#e52c2c}
+.gold{background:#ffca05;color:#102b4e}
 
-.stat-card p {
-  color: #778399;
-  font-size: 13px;
+.menu-list{
+ display:flex;
+ flex-direction:column;
+ gap:9px;
 }
-
-.stat-card h2 {
-  font-size: 27px;
-  margin-top: 12px;
-  color: #142440;
+.menu-item{
+ width:100%;
+ display:flex;
+ align-items:center;
+ gap:14px;
+ padding:14px;
+ background:white;
+ border:1px solid #d4e1f0;
+ border-radius:13px;
+ text-align:left;
+ color:#102b4e;
+ cursor:pointer;
 }
-
-.card {
-  background: white;
-  padding: 22px;
-  border-radius: 13px;
-  border: 1px solid #e8ebf1;
-  margin-bottom: 22px;
-  box-shadow: 0 3px 12px #15213a08;
+.menu-icon{
+ font-size:28px;
+ width:38px;
+ text-align:center;
 }
-
-.card h3 {
-  margin-bottom: 18px;
-  font-size: 18px;
+.menu-item strong{display:block;font-size:15px}
+.menu-item small{display:block;color:#60748d;margin-top:4px}
+.menu-item .arrow{margin-left:auto;font-size:24px}
+.panel{display:none}
+.panel.active{display:block}
+.back{
+ border:0;
+ background:#102b4e;
+ color:white;
+ padding:10px 15px;
+ border-radius:9px;
+ margin-bottom:10px;
 }
-
-.status {
-  color: #778399;
-  font-size: 13px;
-  margin-bottom: 12px;
+.info{
+ background:#e6f7ed;
+ padding:12px;
+ border-radius:10px;
+ font-size:13px;
+ color:#116735;
+ line-height:1.6;
 }
-
-button {
-  border: none;
-  padding: 10px 16px;
-  border-radius: 7px;
-  cursor: pointer;
-  font-weight: bold;
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{
+ padding:10px 7px;
+ border-bottom:1px solid #e1e8f0;
+ text-align:left;
 }
-
-.approve {
-  background: #168653;
-  color: white;
+th{background:#eaf1fa}
+.table-wrap{overflow-x:auto}
+footer{
+ text-align:center;
+ color:#718096;
+ font-size:12px;
+ padding:20px;
 }
-
-.reject {
-  background: #c83d48;
-  color: white;
+.bottom{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ background:#08264e;
+ display:flex;
+ justify-content:space-around;
+ padding:10px 2px 13px;
+ z-index:10;
 }
-
-.refresh {
-  background: #172b4d;
-  color: white;
+.bottom button{
+ background:none;
+ border:0;
+ color:white;
+ font-size:11px;
+ font-weight:bold;
+ cursor:pointer;
 }
-
-input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #dce1ea;
-  border-radius: 8px;
-  margin-bottom: 15px;
-}
-
-.receipt {
-  max-width: 100%;
-  width: 220px;
-  border-radius: 8px;
-  display: block;
-  margin: 12px 0;
-}
-
-.actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 15px;
-}
-
-@media(max-width: 850px) {
-  .sidebar {
-    width: 190px;
-  }
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media(max-width: 600px) {
-  .layout {
-    display: block;
-  }
-  .sidebar {
-    width: 100%;
-    padding: 16px;
-  }
-  .brand-sub {
-    margin-bottom: 15px;
-  }
-  .nav-title {
-    margin-top: 15px;
-  }
-  .main {
-    padding: 16px;
-  }
-  .topbar h1 {
-    font-size: 20px;
-  }
-  .stats {
-    gap: 10px;
-  }
-  .stat-card {
-    padding: 15px;
-  }
-  .stat-card h2 {
-    font-size: 22px;
-  }
-}
-
-/* MWAKIFY MOBILE-FIRST DESIGN */
-@media (max-width: 600px) {
-  .layout {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .sidebar {
-    width: 100%;
-    padding: 20px;
-  }
-
-  .nav-item {
-    display: block;
-    width: 100%;
-    padding: 15px;
-    margin: 5px 0;
-    font-size: 15px;
-  }
-
-  .main {
-    width: 100%;
-    padding: 15px;
-  }
-
-  .stats {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .stat-card,
-  .card {
-    width: 100%;
-    padding: 18px;
-  }
-
-  .topbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  button {
-    min-height: 44px;
-  }
-
-  .actions {
-    flex-direction: column;
-  }
-
-  .actions button {
-    width: 100%;
-  }
-}
-  
+.bottom span{display:block;font-size:22px;margin-bottom:4px}
+.bottom button.active{color:#ffca05}
 </style>
 </head>
 
 <body>
 
-<div class="layout">
-
-  <aside class="sidebar">
-    <div class="brand">MWAKIFY</div>
-    <div class="brand-sub">SHOP • SELL • GROW</div>
-
-    <div class="nav-title">MAIN MENU</div>
-    <a href="#overview" class="nav-item active">▦ Dashboard</a>
-    <a href="#users" class="nav-item">♙ Users</a>
-    <a href="#subscriptions" class="nav-item">▣ Subscriptions</a>
-    <a href="#products" class="nav-item">◇ Products</a>
-    <a href="#businesses" class="nav-item">🏢 Businesses</a>
-
-    <div class="nav-title">MANAGEMENT</div>
-    <a href="#overview" class="nav-item">⚙ Settings</a>
-
-    <div class="nav-title">WEBSITE</div>
-    <a href="https://mwakifyy.pages.dev/" class="nav-item">↗ Visit Website</a>
-  </aside>
-
-  <main class="main">
-
-    <header class="topbar" id="overview">
-      <div>
-        <h1>Administrator Dashboard</h1>
-        <p>Manage your MWAKIFY marketplace</p>
-      </div>
-      <div style="display:flex;align-items:center;gap:12px;">
-  <button id="notificationBell"
-    style="background:#fff3d6;color:#926500;font-size:20px;">
-    🔔 <span id="notificationCount">0</span>
-  </button>
-  <div class="admin-label">OWNER ACCESS</div>
-      </div>
-
-    <section class="stats">
-      <div class="stat-card">
-        <p>Total Users</p>
-        <h2 id="totalUsers">0</h2>
-      </div>
-
-      <div class="stat-card">
-        <p>Pending Subscriptions</p>
-        <h2 id="subscriptionCount">0</h2>
-      </div>
-
-      <div class="stat-card">
-        <p>Pending Products</p>
-        <h2 id="productCount">0</h2>
-      </div>
-
-      <div class="stat-card">
-        <p>Platform</p>
-        <h2 style="font-size:20px;color:#168653">Online</h2>
-      </div>
-    </section>
-
-    <section class="card" id="subscriptions">
-      <h3>Subscription Applications</h3>
-      <div id="status" class="status">Loading applications...</div>
-      <div id="applications"></div>
-    </section>
-
-    <section class="card" id="products">
-      <h3>Product Approval</h3>
-      <div id="productStatus" class="status">Loading products...</div>
-      <div id="pendingProducts"></div>
-    </section>
-
-      <section class="card" id="businesses">
-  <h3>Business Management</h3>
-  <div id="businessStatus" class="status">
-    Loading businesses...
+<header>
+ <div class="top">
+  <div class="brand">
+   🛒 MWAKIFY
+   <small>SHOP • SELL • GROW</small>
   </div>
-  <div id="businessList"></div>
-      </section>
+  <div class="owner">♛ OWNER ADMIN</div>
+ </div>
+</header>
 
-    <section class="card" id="users">
-      <h3>Registered Users</h3>
-      <input
-        id="userSearch"
-        type="text"
-        placeholder="Search by name or phone number"
-      >
-      <div id="userList">Loading users...</div>
-    </section>
+<main class="container">
 
-    <button class="refresh" onclick="refreshDashboard()">
-      Refresh Dashboard
+<div id="homePanel" class="panel active">
+
+ <div class="heading">
+  <h1>📊 Owner Admin Dashboard</h1>
+  <p>Manage your marketplace</p>
+ </div>
+
+ <div class="stats">
+  <div class="stat blue">
+   <div class="symbol">👥</div>
+   <div><strong id="totalUsers">—</strong><span>Total Users</span></div>
+  </div>
+
+  <div class="stat green">
+   <div class="symbol">📦</div>
+   <div><strong id="totalProducts">—</strong><span>Total Products</span></div>
+  </div>
+
+  <div class="stat orange">
+   <div class="symbol">🏪</div>
+   <div><strong id="totalBusinesses">—</strong><span>Total Businesses</span></div>
+  </div>
+
+  <div class="stat purple">
+   <div class="symbol">💳</div>
+   <div><strong id="totalSubscriptions">—</strong><span>Subscriptions</span></div>
+  </div>
+ </div>
+
+ <div class="section">
+  <div class="section-title">
+   <span>💳 Payment Screenshot Review</span>
+   <span class="pending">Pending</span>
+  </div>
+  <div class="section-content">
+   <div class="info">
+    Review sellers' uploaded payment receipts before approving their $10 USD / 30-day subscription.
+   </div>
+
+   <div id="paymentList" style="margin-top:12px">
+    <div class="receipt">
+     <div style="font-size:38px">🧾</div>
+     <strong>Payment screenshots will appear here</strong>
+     <p>Connect Supabase to display sellers' uploaded receipts.</p>
+    </div>
+   </div>
+
+   <button class="btn gold" onclick="showPanel('subscriptions')">
+    View Payment Applications
+   </button>
+  </div>
+ </div>
+
+ <div class="section">
+  <div class="section-title">⚡ Management</div>
+  <div class="section-content">
+   <div class="menu-list">
+
+    <button class="menu-item" onclick="showPanel('users')">
+     <span class="menu-icon" style="color:#0875ed">👥</span>
+     <span><strong>User Management</strong><small>View users and delete accounts</small></span>
+     <span class="arrow">›</span>
     </button>
 
-  </main>
+    <button class="menu-item" onclick="showPanel('products')">
+     <span class="menu-icon" style="color:#08a944">📦</span>
+     <span><strong>Product Management</strong><small>View and delete any product</small></span>
+     <span class="arrow">›</span>
+    </button>
+
+    <button class="menu-item" onclick="showPanel('businesses')">
+     <span class="menu-icon" style="color:#e58b00">🏪</span>
+     <span><strong>Business Management</strong><small>Manage registered businesses</small></span>
+     <span class="arrow">›</span>
+    </button>
+
+    <button class="menu-item" onclick="showPanel('subscriptions')">
+     <span class="menu-icon" style="color:#7135cc">💳</span>
+     <span><strong>Subscription Management</strong><small>Approve or reject seller payments</small></span>
+     <span class="arrow">›</span>
+    </button>
+
+    <button class="menu-item" onclick="showPanel('settings')">
+     <span class="menu-icon">⚙️</span>
+     <span><strong>Settings</strong><small>Dashboard settings</small></span>
+     <span class="arrow">›</span>
+    </button>
+
+   </div>
+  </div>
+ </div>
 </div>
 
+<div id="usersPanel" class="panel">
+ <button class="back" onclick="showPanel('home')">← Dashboard</button>
+ <div class="section">
+  <div class="section-title">👥 User Management</div>
+  <div class="section-content">
+   <div class="info">View user names, phone numbers, countries and Supabase user IDs.</div>
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>Name</th><th>Phone</th><th>User ID</th><th>Action</th></tr></thead>
+     <tbody id="usersTable">
+      <tr><td colspan="4">Connect database to load users.</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div id="productsPanel" class="panel">
+ <button class="back" onclick="showPanel('home')">← Dashboard</button>
+ <div class="section">
+  <div class="section-title">📦 Product Management</div>
+  <div class="section-content">
+   <div class="info">Products become available according to the seller's approved subscription. There is no product approval button here.</div>
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>Product</th><th>Price</th><th>Seller</th><th>Action</th></tr></thead>
+     <tbody id="productsTable">
+      <tr><td colspan="4">Connect database to load products.</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div id="businessesPanel" class="panel">
+ <button class="back" onclick="showPanel('home')">← Dashboard</button>
+ <div class="section">
+  <div class="section-title">🏪 Business Management</div>
+  <div class="section-content">
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>Business</th><th>Category</th><th>Status</th></tr></thead>
+     <tbody id="businessesTable">
+      <tr><td colspan="3">Connect database to load businesses.</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div id="subscriptionsPanel" class="panel">
+ <button class="back" onclick="showPanel('home')">← Dashboard</button>
+ <div class="section">
+  <div class="section-title">💳 Subscription Management</div>
+  <div class="section-content">
+   <div class="info">
+    Subscription price: $10 USD for 30 days. Inspect the payment screenshot before making a decision.
+   </div>
+   <div id="subscriptionList">
+    <div class="receipt">
+     <strong>Payment applications will appear here.</strong>
+     <p>Connect the existing payment-receipts bucket and subscriptions table.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div id="settingsPanel" class="panel">
+ <button class="back" onclick="showPanel('home')">← Dashboard</button>
+ <div class="section">
+  <div class="section-title">⚙️ Settings</div>
+  <div class="section-content">
+   <p><strong>MWAKIFY Owner Dashboard</strong></p>
+   <p>Owner-only access will be secured when we connect Supabase.</p>
+  </div>
+ </div>
+</div>
+
+<footer>
+ MWAKIFY • SHOP • SELL • GROW
+ <br><br>South Sudan Marketplace
+</footer>
+
+</main>
+
+<nav class="bottom">
+ <button class="active" onclick="showPanel('home',this)">
+  <span>⌂</span>Dashboard
+ </button>
+ <button onclick="showPanel('users',this)">
+  <span>👥</span>Users
+ </button>
+ <button onclick="showPanel('products',this)">
+  <span>📦</span>Products
+ </button>
+ <button onclick="showPanel('businesses',this)">
+  <span>🏪</span>Businesses
+ </button>
+ <button onclick="showPanel('settings',this)">
+  <span>⚙️</span>Settings
+ </button>
+</nav>
 
 <script>
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
+function showPanel(name,button){
+ document.querySelectorAll('.panel').forEach(p=>{
+  p.classList.remove('active');
+ });
 
-let allUsers = [];
+ const panel=document.getElementById(name+'Panel');
+ if(panel) panel.classList.add('active');
 
-async function loadApplications() {
-  const status = document.getElementById("status");
-  const container = document.getElementById("applications");
+ document.querySelectorAll('.bottom button').forEach(b=>{
+  b.classList.remove('active');
+ });
 
-  status.textContent = "Loading applications...";
-  container.innerHTML = "";
+ if(button) button.classList.add('active');
 
-  const { data, error } = await db.rpc("admin_pending_subscriptions");
-
-  if (error) {
-    status.textContent = "Could not load applications: " + error.message;
-    return;
-  }
-
-  const applications = data || [];
-  document.getElementById("subscriptionCount").textContent =
-    applications.length;
-
-  if (!applications.length) {
-    status.textContent = "No pending applications.";
-    return;
-  }
-
-  status.textContent = applications.length + " pending application(s).";
-
-  for (const app of applications) {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const title = document.createElement("h3");
-    title.textContent = app.business_name || "Business application";
-
-    const details = document.createElement("p");
-    details.textContent =
-      "Amount: " + app.amount + " " + app.currency +
-      " | Payment: " + app.payment_method;
-
-    card.append(title, details);
-
-    if (app.receipt_path) {
-      const { data: file, error: fileError } =
-        await db.storage.from("payment-receipts")
-          .createSignedUrl(app.receipt_path, 3600);
-
-      if (!fileError && file) {
-        const img = document.createElement("img");
-        img.src = file.signedUrl;
-        img.className = "receipt";
-        img.alt = "Payment receipt";
-        card.appendChild(img);
-      }
-    }
-
-    const actions = document.createElement("div");
-    actions.className = "actions";
-
-    const approve = document.createElement("button");
-    approve.className = "approve";
-    approve.textContent = "Approve";
-
-    approve.onclick = async () => {
-      if (!confirm("Have you verified this payment?")) return;
-
-      const { error } = await db.rpc(
-        "admin_approve_subscription",
-        { p_subscription_id: app.subscription_id }
-      );
-
-      if (error) {
-        alert("Approval failed: " + error.message);
-      } else {
-        alert("Subscription approved.");
-        loadApplications();
-      }
-    };
-
-    const reject = document.createElement("button");
-    reject.className = "reject";
-    reject.textContent = "Reject";
-
-    reject.onclick = async () => {
-      if (!confirm("Reject this application?")) return;
-
-      const { error } = await db.rpc(
-        "admin_reject_subscription",
-        { p_subscription_id: app.subscription_id }
-      );
-
-      if (error) {
-        alert("Rejection failed: " + error.message);
-      } else {
-        alert("Application rejected.");
-        loadApplications();
-      }
-    };
-
-    actions.append(approve, reject);
-    card.appendChild(actions);
-    container.appendChild(card);
-  }
+ window.scrollTo(0,0);
 }
-
-async function loadUsers() {
-  const list = document.getElementById("userList");
-  list.textContent = "Loading users...";
-
-  const { data: count, error: countError } =
-    await db.rpc("admin_user_count");
-
-  if (!countError) {
-    document.getElementById("totalUsers").textContent = count;
-  }
-
-  const { data, error } = await db.rpc("admin_list_users");
-
-  if (error) {
-    list.textContent = "Could not load users: " + error.message;
-    return;
-  }
-
-  allUsers = data || [];
-  displayUsers(allUsers);
-}
-
-function displayUsers(users) {
-  const list = document.getElementById("userList");
-  list.innerHTML = "";
-
-  if (!users.length) {
-    list.textContent = "No registered users found.";
-    return;
-  }
-
-  users.forEach(user => {
-    const item = document.createElement("div");
-    item.className = "card";
-
-    const name = document.createElement("strong");
-    name.textContent = user.full_name || "No name";
-
-    const phone = document.createElement("p");
-    phone.textContent = "Phone: " + (user.phone || "Not provided");
-
-    const country = document.createElement("p");
-    country.textContent = "Country: " + (user.country || "Unknown");
-
-    item.append(name, phone, country);
-    list.appendChild(item);
-  });
-}
-
-document.getElementById("userSearch").addEventListener("input", function() {
-  const query = this.value.toLowerCase();
-
-  const filtered = allUsers.filter(user =>
-    (user.full_name || "").toLowerCase().includes(query) ||
-    (user.phone || "").toLowerCase().includes(query)
-  );
-
-  displayUsers(filtered);
-});
-
-async function loadProducts() {
-  const status = document.getElementById("productStatus");
-  const container = document.getElementById("pendingProducts");
-
-  status.textContent = "Loading products...";
-  container.innerHTML = "";
-
-  const { data, error } = await db.rpc("admin_pending_products");
-
-  if (error) {
-    status.textContent = "Could not load products: " + error.message;
-    return;
-  }
-
-  const products = data || [];
-  document.getElementById("productCount").textContent = products.length;
-
-  if (!products.length) {
-    status.textContent = "No pending products.";
-    return;
-  }
-
-  status.textContent = products.length + " pending product(s).";
-
-  for (const product of products) {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const title = document.createElement("h3");
-    title.textContent = product.product_name;
-
-    const business = document.createElement("p");
-    business.textContent = "Business: " + (product.business_name || "Unknown");
-
-    const description = document.createElement("p");
-    description.textContent = product.description || "No description";
-
-    const details = document.createElement("p");
-    details.textContent =
-      "Category: " + (product.category || "Not specified") +
-      " | Price: " + Number(product.price || 0).toLocaleString() + " SSP";
-
-    card.append(title, business, description, details);
-
-    if (product.image_url) {
-      const img = document.createElement("img");
-      img.src = product.image_url;
-      img.className = "receipt";
-      img.alt = product.product_name;
-      card.appendChild(img);
-    }
-
-    const actions = document.createElement("div");
-    actions.className = "actions";
-
-    const approve = document.createElement("button");
-    approve.className = "approve";
-    approve.textContent = "Approve";
-
-    approve.onclick = async () => {
-      if (!confirm("Approve and publish this product?")) return;
-
-      const { error } = await db.rpc("admin_approve_product", {
-        p_product_id: product.product_id
-      });
-
-      if (error) {
-        alert("Approval failed: " + error.message);
-      } else {
-        alert("Product approved.");
-        loadProducts();
-      }
-    };
-
-    const reject = document.createElement("button");
-    reject.className = "reject";
-    reject.textContent = "Reject";
-
-    reject.onclick = async () => {
-      if (!confirm("Reject this product?")) return;
-
-      const { error } = await db.rpc("admin_reject_product", {
-        p_product_id: product.product_id
-      });
-
-      if (error) {
-        alert("Rejection failed: " + error.message);
-      } else {
-        alert("Product rejected.");
-        loadProducts();
-      }
-    };
-
-    actions.append(approve, reject);
-    card.appendChild(actions);
-    container.appendChild(card);
-  }
-}
-
-
-async function loadBusinesses() {
-  const status = document.getElementById("businessStatus");
-  const container = document.getElementById("businessList");
-
-  status.textContent = "Loading businesses...";
-  container.innerHTML = "";
-
-  const { data, error } = await db.rpc("admin_list_businesses");
-
-  if (error) {
-    status.textContent = "Could not load businesses: " + error.message;
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    status.textContent = "No registered businesses found.";
-    return;
-  }
-
-  status.textContent = data.length + " registered business(es).";
-
-  data.forEach(business => {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const name = document.createElement("h3");
-    name.textContent = business.business_name;
-
-    const country = document.createElement("p");
-    country.textContent = "Country: " + (business.country || "Unknown");
-
-    const phone = document.createElement("p");
-    phone.textContent = "Phone: " + (business.phone || "Not provided");
-
-    const category = document.createElement("p");
-    category.textContent = "Category: " + (business.category || "Not specified");
-
-    const businessStatus = document.createElement("p");
-    businessStatus.textContent = "Status: " + (business.status || "Unknown");
-
-    card.append(name, country, phone, category, businessStatus);
-    container.appendChild(card);
-  });
-}
-  
-  function refreshDashboard() {
-  loadApplications();
-  loadUsers();
-  loadProducts();
-  loadBusinesses();
-  }
-
-
-let previousProductCount = null;
-let previousApplicationCount = null;
-let notificationTotal = 0;
-let soundEnabled = false;
-
-const bell = document.getElementById("notificationBell");
-
-bell.onclick = () => {
-  soundEnabled = true;
-  alert("Notifications enabled. You will be alerted when new applications or products arrive.");
-};
-
-function playNotificationSound() {
-  if (!soundEnabled) return;
-
-  try {
-    const audio = new AudioContext();
-    const oscillator = audio.createOscillator();
-    const volume = audio.createGain();
-
-    oscillator.connect(volume);
-    volume.connect(audio.destination);
-    oscillator.frequency.value = 800;
-    volume.gain.value = 0.15;
-
-    oscillator.start();
-    oscillator.stop(audio.currentTime + 0.25);
-  } catch (error) {
-    console.log("Sound notification unavailable.");
-  }
-}
-
-async function checkNotifications() {
-  const { data: products } =
-    await db.rpc("admin_pending_products");
-
-  const { data: applications } =
-    await db.rpc("admin_pending_subscriptions");
-
-  if (!products || !applications) return;
-
-  const productCount = products.length;
-  const applicationCount = applications.length;
-
-  if (previousProductCount === null) {
-    previousProductCount = productCount;
-    previousApplicationCount = applicationCount;
-    return;
-  }
-
-  const newProducts = Math.max(0, productCount - previousProductCount);
-  const newApplications = Math.max(0, applicationCount - previousApplicationCount);
-
-  if (newProducts + newApplications > 0) {
-    notificationTotal += newProducts + newApplications;
-
-    document.getElementById("notificationCount").textContent =
-      notificationTotal;
-
-    playNotificationSound();
-  }
-
-  previousProductCount = productCount;
-  previousApplicationCount = applicationCount;
-}
-
-refreshDashboard();
-checkNotifications();
-
-setInterval(() => {
-  loadProducts();
-  loadApplications();
-  loadUsers();
-  loadBusinesses();
-  checkNotifications();
-}, 15000);
-  
 </script>
-</body>
-</html>
 
 </body>
 </html>
