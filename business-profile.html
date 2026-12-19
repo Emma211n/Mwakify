@@ -196,7 +196,7 @@ form.addEventListener("submit",async function(event){
           status: "pending"
         })
         .select()
-        .single();
+.maybeSingle();
     }
 
     if(result.error) throw result.error;
