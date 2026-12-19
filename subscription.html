@@ -21,7 +21,7 @@ main{max-width:650px;margin:auto;padding:15px}
 .price{background:#102b46;color:white;text-align:center;padding:22px;border-radius:12px}
 .price h1{color:#e8c65b;margin:5px}
 label{display:block;font-weight:bold;margin:15px 0 7px}
-input,select{width:100%;padding:13px;border:1px solid #ccc;border-radius:7px;font-size:15px}
+input,select{width:100%;padding:13px;border:1px solid #ccc;border-radius:7px;font-size:15px;background:white}
 button{width:100%;padding:14px;border:0;border-radius:8px;background:#159447;color:white;font-weight:bold;font-size:16px;margin-top:18px}
 button:disabled{opacity:.6}
 .method{padding:12px;background:#f3f5f7;border-radius:8px;margin:8px 0}
@@ -56,22 +56,29 @@ button:disabled{opacity:.6}
  <div class="panel">
   <h3>My Subscription Status</h3>
   <div id="status">Checking subscription...</div>
-  <button type="button" onclick="checkSubscription()">Refresh Subscription Status</button>
+  <button type="button" onclick="checkSubscription()">Refresh Status</button>
  </div>
 
  <div class="panel">
   <h3>Payment Methods</h3>
-  <div class="method"><b>DigiCash</b><br>Contact MWAKIFY administration for payment details.</div>
-  <div class="method"><b>MoMo</b><br>Contact MWAKIFY administration for payment details.</div>
-  <div class="method"><b>KCB Bank Transfer</b><br>Contact MWAKIFY administration for payment details.</div>
-  <div class="method"><b>Ecobank Transfer</b><br>Contact MWAKIFY administration for payment details.</div>
-  <p>After making payment, upload your payment receipt below.</p>
+  <div class="method"><b>DigiCash</b></div>
+  <div class="method"><b>MoMo</b></div>
+  <div class="method"><b>KCB Bank Transfer</b></div>
+  <div class="method"><b>Ecobank Transfer</b></div>
+  <p>Make payment using one of these methods, then submit your payment details below.</p>
  </div>
 
  <div class="panel">
-  <h3>Submit Payment Receipt</h3>
-  <form id="receiptForm">
-   <label>Select Payment Method</label>
+  <h3>Submit Payment</h3>
+
+  <form id="paymentForm">
+   <label>Sender Name</label>
+   <input id="senderName" type="text" placeholder="Enter sender's full name" required>
+
+   <label>Sender Phone / Account Number</label>
+   <input id="senderNumber" type="text" placeholder="Enter phone or account number" required>
+
+   <label>Payment Method</label>
    <select id="paymentMethod" required>
     <option value="">Choose payment method</option>
     <option>DigiCash</option>
@@ -80,11 +87,22 @@ button:disabled{opacity:.6}
     <option>Ecobank Transfer</option>
    </select>
 
+   <label>Amount Paid</label>
+   <input id="amount" type="number" min="0.01" step="0.01" placeholder="Enter amount paid" required>
+
+   <label>Currency</label>
+   <select id="currency" required>
+    <option value="">Choose currency</option>
+    <option value="SSP">SSP - South Sudanese Pound</option>
+    <option value="USD">USD - US Dollar</option>
+   </select>
+
    <label>Payment Receipt Image</label>
    <input id="receipt" type="file" accept="image/*" required>
 
-   <button id="submitButton" type="submit">Submit Receipt for Approval</button>
+   <button id="submitButton" type="submit">Submit Payment for Approval</button>
   </form>
+
   <div id="message"></div>
  </div>
 </main>
@@ -107,8 +125,8 @@ const statusBox = document.getElementById("status");
 const messageBox = document.getElementById("message");
 const submitButton = document.getElementById("submitButton");
 
-function showMessage(message,success){
- messageBox.textContent = message;
+function showMessage(text,success){
+ messageBox.textContent = text;
  messageBox.style.background = success ? "#e5f7eb" : "#fdeaea";
  messageBox.style.color = success ? "#176b35" : "#a12626";
 }
@@ -127,7 +145,7 @@ async function initialize(){
 
   const result = await db
    .from("businesses")
-   .select("id,business_name,status")
+   .select("id,business_name")
    .eq("owner_id",user.id)
    .maybeSingle();
 
@@ -136,7 +154,7 @@ async function initialize(){
   business = result.data;
 
   if(!business){
-   statusBox.textContent = "Create your business profile before subscribing.";
+   statusBox.textContent = "No business profile yet. Create your business profile first.";
    submitButton.disabled = true;
    return;
   }
@@ -170,18 +188,18 @@ async function checkSubscription(){
   }
 
   const sub = data[0];
-  const state = String(sub.status || "").toLowerCase();
+  const state = String(sub.status || "").trim().toLowerCase();
   const expiry = sub.expires_at ? new Date(sub.expires_at) : null;
 
   if(["approve","approved","active"].includes(state)){
    if(expiry && expiry > new Date()){
     const days = Math.ceil((expiry-new Date())/(1000*60*60*24));
-    statusBox.textContent = "Subscription ACTIVE. " + days + " day(s) remaining. Expires: " + expiry.toLocaleDateString();
+    statusBox.textContent = "ACTIVE — " + days + " day(s) remaining. Expiry: " + expiry.toLocaleDateString();
    }else{
-    statusBox.textContent = "Subscription expired. Please submit a new payment receipt.";
+    statusBox.textContent = "Subscription expired. Please renew.";
    }
   }else{
-   statusBox.textContent = "Payment receipt submitted. Awaiting admin approval.";
+   statusBox.textContent = "Payment submitted. Awaiting admin approval.";
   }
 
  }catch(error){
@@ -189,7 +207,7 @@ async function checkSubscription(){
  }
 }
 
-document.getElementById("receiptForm").addEventListener("submit",async function(event){
+document.getElementById("paymentForm").addEventListener("submit",async function(event){
  event.preventDefault();
 
  if(!user || !business){
@@ -198,41 +216,46 @@ document.getElementById("receiptForm").addEventListener("submit",async function(
  }
 
  const file = document.getElementById("receipt").files[0];
+ const senderName = document.getElementById("senderName").value.trim();
+ const senderNumber = document.getElementById("senderNumber").value.trim();
  const method = document.getElementById("paymentMethod").value;
+ const amount = Number(document.getElementById("amount").value);
+ const currency = document.getElementById("currency").value;
 
- if(!file || !method){
-  showMessage("Choose a payment method and receipt image.",false);
+ if(!file || !senderName || !senderNumber || !method || !amount || !currency){
+  showMessage("Please complete all payment fields.",false);
   return;
  }
 
  if(!file.type.startsWith("image/")){
-  showMessage("Please upload an image file.",false);
+  showMessage("Please upload an image receipt.",false);
   return;
  }
 
  if(file.size > 5*1024*1024){
-  showMessage("Receipt image must be smaller than 5 MB.",false);
+  showMessage("Receipt must be smaller than 5 MB.",false);
   return;
  }
 
  submitButton.disabled = true;
- submitButton.textContent = "Uploading...";
+ submitButton.textContent = "Uploading receipt...";
+
+ let uploadedPath = null;
 
  try{
   const extension = file.name.split(".").pop().replace(/[^a-zA-Z0-9]/g,"") || "jpg";
   const path = user.id + "/" + Date.now() + "_" + Math.random().toString(36).slice(2) + "." + extension;
 
-  const upload = await db.storage
-   .from("payment-receipts")
+  const upload = await db.storage.from("payment-receipts")
    .upload(path,file,{upsert:false});
 
   if(upload.error) throw upload.error;
 
+  uploadedPath = path;
+
   const {data:publicData} = db.storage
    .from("payment-receipts")
    .getPublicUrl(path);
-
-  const receiptUrl = publicData.publicUrl;
 
   const insert = await db
    .from("business_subscriptions")
@@ -240,25 +263,29 @@ document.getElementById("receiptForm").addEventListener("submit",async function(
     user_id:user.id,
     business_id:business.id,
     status:"pending",
-    receipt:receiptUrl
+    receipt:publicData.publicUrl,
+    sender_name:senderName,
+    sender_number:senderNumber,
+    amount:amount,
+    currency:currency,
+    payment_method:method
    });
 
   if(insert.error) throw insert.error;
 
-  showMessage("Receipt submitted successfully. Your subscription is awaiting admin approval.",true);
+  showMessage("Payment submitted successfully! Your subscription is awaiting admin approval.",true);
 
-  document.getElementById("receiptForm").reset();
+  document.getElementById("paymentForm").reset();
   await checkSubscription();
 
  }catch(error){
-  showMessage("Submission failed: " + error.message,true);
+  showMessage("Submission failed: " + error.message,false);
+
  }finally{
   submitButton.disabled = false;
-  submitButton.textContent = "Submit Receipt for Approval";
+  submitButton.textContent = "Submit Payment for Approval";
  }
-}
-
-);
+});
 
 initialize();
 </script>
