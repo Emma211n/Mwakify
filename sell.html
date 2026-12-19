@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#092653">
-<title>MWAKIFY | Seller Centre</title>
+<title>MWAKIFY Seller Centre</title>
 
 <style>
 * {
@@ -17,13 +18,13 @@ body {
   font-family: Arial, sans-serif;
   background: #f3f6fb;
   color: #092653;
-  padding-bottom: 90px;
+  padding-bottom: 85px;
 }
 
 header {
   background: #092653;
   color: white;
-  padding: 17px;
+  padding: 18px;
 }
 
 .brand {
@@ -33,213 +34,174 @@ header {
 }
 
 .brand-logo {
+  color: #159447;
   font-size: 42px;
   font-weight: 900;
-  color: #159447;
 }
 
 .brand-name {
-  font-size: 28px;
-  font-weight: 900;
   color: #159447;
+  font-size: 27px;
+  font-weight: 900;
 }
 
 .tagline {
   color: #e5b84b;
-  font-weight: bold;
   font-size: 12px;
+  font-weight: bold;
 }
 
 .header-title {
-  margin-top: 20px;
-  padding: 12px 0;
   border-top: 1px solid #345078;
+  margin-top: 15px;
+  padding-top: 15px;
 }
 
 .header-title h1 {
-  font-size: 28px;
+  font-size: 25px;
   margin-bottom: 7px;
 }
 
-.header-title p {
-  font-size: 15px;
-}
-
 .container {
-  width: 100%;
   max-width: 1050px;
   margin: auto;
-  padding: 15px;
+  padding: 14px;
 }
+
+.top-nav {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 12px 0 17px;
+}
+
+.top-nav button {
+  flex-shrink: 0;
+  color: white;
+  border: none;
+  padding: 13px 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.top-nav button:nth-child(1) { background: #123d78; }
+.top-nav button:nth-child(2) { background: #159447; }
+.top-nav button:nth-child(3) { background: #d99e00; }
+.top-nav button:nth-child(4) { background: #7934db; }
+.top-nav button:nth-child(5) { background: #e66b24; }
+.top-nav button:nth-child(6) { background: #0874ed; }
 
 .card {
   background: white;
-  border-radius: 15px;
-  margin-bottom: 17px;
+  border-radius: 14px;
+  margin-bottom: 16px;
   overflow: hidden;
   box-shadow: 0 3px 12px #00000012;
-}
-
-.card-heading {
-  background: #092653;
-  color: white;
-  padding: 15px;
-  font-size: 19px;
-  font-weight: bold;
 }
 
 .card-body {
   padding: 17px;
 }
 
-button {
-  border: none;
-  cursor: pointer;
+.card-body p {
+  line-height: 1.6;
+  margin-top: 7px;
+}
+
+.card-heading {
+  background: #092653;
+  color: white;
+  padding: 15px;
+  font-size: 18px;
   font-weight: bold;
-  border-radius: 10px;
-  padding: 13px 17px;
+}
+
+.subscription-banner {
+  background: #fff3c5;
+  border: 2px solid #e5b84b;
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 17px;
+}
+
+.subscription-banner h2 {
+  margin: 10px 0;
+}
+
+.membership-price {
+  color: #bd8500;
+  font-size: 35px;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.membership-price small {
+  font-size: 14px;
+}
+
+.benefits {
+  line-height: 2;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+button {
+  cursor: pointer;
 }
 
 .green-btn {
   background: #159447;
   color: white;
-}
-
-.gold {
-  color: #d99e00;
-}
-
-.subscription-banner {
-  background: #fff4c9;
-  border: 2px solid #ffcf45;
-  border-radius: 17px;
-  padding: 20px;
-  margin-bottom: 20px;
-}
-
-.subscription-banner h2 {
-  color: #111;
-  font-size: 25px;
-  margin-bottom: 8px;
-}
-
-.subscription-banner p {
-  margin-bottom: 12px;
-}
-
-.benefits {
-  line-height: 2;
-  font-size: 13px;
+  border: none;
+  border-radius: 9px;
+  padding: 13px 17px;
+  font-weight: bold;
+  margin-top: 14px;
 }
 
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 17px;
 }
 
 .stat-card {
   color: white;
-  padding: 22px 8px;
-  border-radius: 15px;
+  border-radius: 13px;
+  padding: 18px 8px;
   text-align: center;
+}
+
+.stat-card h3 {
+  font-size: 13px;
 }
 
 .stat-card strong {
   display: block;
-  font-size: 30px;
-  margin: 8px 0;
+  font-size: 29px;
+  margin: 10px 0;
 }
 
 .blue { background: #0874ed; }
-.green { background: #12ad57; }
-.orange { background: #ff9f00; }
+.green { background: #12a957; }
+.orange { background: #f49a16; }
 .purple { background: #7934db; }
 
-.business-details {
-  line-height: 2;
+.business-details p {
+  margin: 9px 0;
 }
 
 .status {
   display: inline-block;
+  padding: 6px 11px;
   background: #d6f8e2;
   color: #087a39;
   border-radius: 20px;
-  padding: 6px 12px;
-  font-weight: bold;
-}
-
-.product-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  padding: 13px;
-  border-bottom: 1px solid #e0e5ec;
-}
-
-.product-info {
-  flex: 1;
-  min-width: 120px;
-}
-
-.product-info h3 {
-  font-size: 16px;
-  margin-bottom: 6px;
-}
-
-.product-price {
-  color: #087a39;
-  font-weight: bold;
-}
-
-.product-actions {
-  display: flex;
-  gap: 7px;
-}
-
-.edit-btn {
-  background: #0874ed;
-  color: white;
-}
-
-.delete-btn {
-  background: #ed2929;
-  color: white;
-}
-
-.notice {
-  background: #dceeff;
-  padding: 13px;
-  margin: 12px;
-  border-radius: 12px;
-  font-size: 13px;
-}
-
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: white;
-  border-top: 1px solid #ddd;
-  display: flex;
-  justify-content: space-around;
-  padding: 10px 2px;
-  z-index: 1000;
-}
-
-.bottom-nav button {
-  background: transparent;
-  color: #092653;
   font-size: 12px;
-  padding: 7px 3px;
-  flex: 1;
-}
-
-.bottom-nav button.active {
-  color: #159447;
+  font-weight: bold;
 }
 
 .tab {
@@ -248,6 +210,34 @@ button {
 
 .tab.show {
   display: block;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  border-top: 1px solid #ddd;
+  padding: 9px 2px;
+  z-index: 1000;
+}
+
+.bottom-nav button {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #092653;
+  font-size: 12px;
+  padding: 7px 2px;
+  line-height: 1.6;
+}
+
+.bottom-nav button.active {
+  color: #159447;
+  font-weight: bold;
 }
 
 @media (min-width: 700px) {
@@ -277,13 +267,144 @@ button {
 
 <div class="container" id="app">
 
-  <!-- More Seller Centre sections will be added here -->
+  <nav class="top-nav">
+    <button onclick="showTab('dashboard')">🏠 Dashboard</button>
+    <button onclick="showTab('products')">📦 My Products</button>
+    <button onclick="showTab('subscription')">⭐ Subscription</button>
+    <button onclick="showTab('add')">➕ Add Products</button>
+    <button onclick="showTab('messages')">💬 Messages</button>
+    <button onclick="showTab('profile')">🏪 Business Profile</button>
+  </nav>
+
+  <section id="dashboard" class="tab show">
+
+    <div class="card">
+      <div class="card-body">
+        <h2>Welcome to Seller Centre!</h2>
+        <p>Manage your business and grow with MWAKIFY.</p>
+      </div>
+    </div>
+
+    <div class="subscription-banner">
+      <h3>⭐ MWAKIFY SELLER MEMBERSHIP</h3>
+      <div class="membership-price">$10 <small>USD / 30 Days</small></div>
+      <p>Unlock your business potential.</p>
+      <div class="benefits">
+        ✓ List your products online<br>
+        ✓ Reach more customers<br>
+        ✓ Manage your listings<br>
+        ✓ Access Seller Centre tools<br>
+        ✓ Grow your business
+      </div>
+      <button class="green-btn" onclick="showTab('subscription')">
+        View Subscription →
+      </button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card blue">
+        <h3>📦 My Products</h3>
+        <strong id="totalProducts">0</strong>
+        Total Listings
+      </div>
+
+      <div class="stat-card green">
+        <h3>✅ Active Products</h3>
+        <strong id="activeProducts">0</strong>
+        Published
+      </div>
+
+      <div class="stat-card orange">
+        <h3>⏳ Pending</h3>
+        <strong id="pendingProducts">0</strong>
+        Under Review
+      </div>
+
+      <div class="stat-card purple">
+        <h3>⭐ Subscription</h3>
+        <strong id="subscriptionStatus">Checking</strong>
+        Membership
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-heading">🏪 My Business</div>
+      <div class="card-body business-details">
+        <h3 id="businessName">Your Business</h3>
+        <p id="businessCategory">Business information</p>
+        <p id="businessPhone">Phone: Loading...</p>
+        <p id="businessWhatsApp">WhatsApp: Loading...</p>
+        <p>Approval: <span class="status">Business Profile</span></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-heading">📦 Recent Products</div>
+      <div class="card-body" id="recentProducts">
+        Your products will appear here.
+      </div>
+    </div>
+
+  </section>
+
+  <section id="products" class="tab">
+    <div class="card">
+      <div class="card-heading">📦 My Products</div>
+      <div class="card-body" id="productList">
+        Your products will appear here.
+      </div>
+    </div>
+  </section>
+
+  <section id="subscription" class="tab">
+    <div class="subscription-banner">
+      <h2>⭐ Seller Membership</h2>
+      <div class="membership-price">$10 <small>USD / 30 Days</small></div>
+      <p>Subscribe to unlock your seller tools.</p>
+      <div class="benefits">
+        ✓ List products<br>
+        ✓ Reach more customers<br>
+        ✓ Manage your shop<br>
+        ✓ Grow your business
+      </div>
+      <button class="green-btn" id="subscribeBtn">
+        Subscribe Now
+      </button>
+    </div>
+  </section>
+
+  <section id="add" class="tab">
+    <div class="card">
+      <div class="card-heading">➕ Add New Product</div>
+      <div class="card-body">
+        <p>Your product submission form will be added here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="messages" class="tab">
+    <div class="card">
+      <div class="card-heading">💬 Customer Messages</div>
+      <div class="card-body" id="messageList">
+        Your customer conversations will appear here.
+      </div>
+    </div>
+  </section>
+
+  <section id="profile" class="tab">
+    <div class="card">
+      <div class="card-heading">🏪 Business Profile</div>
+      <div class="card-body" id="businessProfile">
+        Your business details will appear here.
+      </div>
+    </div>
+  </section>
 
 </div>
 
 <nav class="bottom-nav">
   <button class="active" onclick="showTab('dashboard')">⌂<br>Home</button>
-  <button onclick="showTab('saved')">▣<br>Saved</button>
+  <button onclick="showTab('products')">▣<br>Products</button>
   <button onclick="showTab('add')">＋<br>Sell</button>
   <button onclick="showTab('messages')">✉<br>Messages</button>
   <button onclick="showTab('profile')">♙<br>Profile</button>
