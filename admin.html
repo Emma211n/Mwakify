@@ -466,5 +466,33 @@ function showPanel(name,button){
 }
 </script>
 
+<script>
+async function checkOwner() {
+    const { data: { session }, error } = await db.auth.getSession();
+
+    if (error || !session) {
+        alert("Please log in first.");
+        window.location.href = "index.html";
+        return;
+    }
+
+    const { data, error: roleError } = await db
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", session.user.id)
+        .eq("role", "owner")
+        .maybeSingle();
+
+    if (roleError || !data) {
+        alert("Access denied. Owner only.");
+        window.location.href = "home.html";
+        return;
+    }
+
+    console.log("MWAKIFY owner verified.");
+}
+
+checkOwner();
+</script>
 </body>
 </html>
