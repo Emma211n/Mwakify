@@ -1,13 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b4e">
-
+<meta name="theme-color" content="#092653">
 <title>MWAKIFY | Seller Centre</title>
-
 
 <style>
 * {
@@ -18,59 +15,206 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #f3f6f4;
-  color: #17243a;
-  padding-bottom: 85px;
+  background: #f3f6fb;
+  color: #092653;
+  padding-bottom: 90px;
 }
 
 header {
-  background: #102b4e;
+  background: #092653;
   color: white;
-  padding: 20px;
+  padding: 17px;
 }
 
-.logo {
-  color: #159447;
-  font-size: 27px;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  font-size: 42px;
   font-weight: 900;
+  color: #159447;
 }
 
-header p {
+.brand-name {
+  font-size: 28px;
+  font-weight: 900;
+  color: #159447;
+}
+
+.tagline {
   color: #e5b84b;
+  font-weight: bold;
   font-size: 12px;
-  margin-top: 5px;
+}
+
+.header-title {
+  margin-top: 20px;
+  padding: 12px 0;
+  border-top: 1px solid #345078;
+}
+
+.header-title h1 {
+  font-size: 28px;
+  margin-bottom: 7px;
+}
+
+.header-title p {
+  font-size: 15px;
 }
 
 .container {
-  max-width: 1000px;
+  width: 100%;
+  max-width: 1050px;
   margin: auto;
-  padding: 18px;
+  padding: 15px;
 }
 
 .card {
   background: white;
-  border-radius: 13px;
-  padding: 18px;
-  margin-bottom: 16px;
-  box-shadow: 0 3px 12px #0000000c;
+  border-radius: 15px;
+  margin-bottom: 17px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #00000012;
 }
 
-h2, h3 {
-  margin-bottom: 10px;
+.card-heading {
+  background: #092653;
+  color: white;
+  padding: 15px;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.card-body {
+  padding: 17px;
 }
 
 button {
   border: none;
-  border-radius: 8px;
-  padding: 13px;
-  background: #159447;
-  color: white;
-  font-weight: bold;
   cursor: pointer;
+  font-weight: bold;
+  border-radius: 10px;
+  padding: 13px 17px;
 }
 
-button:active {
-  opacity: .7;
+.green-btn {
+  background: #159447;
+  color: white;
+}
+
+.gold {
+  color: #d99e00;
+}
+
+.subscription-banner {
+  background: #fff4c9;
+  border: 2px solid #ffcf45;
+  border-radius: 17px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.subscription-banner h2 {
+  color: #111;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.subscription-banner p {
+  margin-bottom: 12px;
+}
+
+.benefits {
+  line-height: 2;
+  font-size: 13px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  color: white;
+  padding: 22px 8px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+.blue { background: #0874ed; }
+.green { background: #12ad57; }
+.orange { background: #ff9f00; }
+.purple { background: #7934db; }
+
+.business-details {
+  line-height: 2;
+}
+
+.status {
+  display: inline-block;
+  background: #d6f8e2;
+  color: #087a39;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-weight: bold;
+}
+
+.product-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border-bottom: 1px solid #e0e5ec;
+}
+
+.product-info {
+  flex: 1;
+  min-width: 120px;
+}
+
+.product-info h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.product-price {
+  color: #087a39;
+  font-weight: bold;
+}
+
+.product-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.edit-btn {
+  background: #0874ed;
+  color: white;
+}
+
+.delete-btn {
+  background: #ed2929;
+  color: white;
+}
+
+.notice {
+  background: #dceeff;
+  padding: 13px;
+  margin: 12px;
+  border-radius: 12px;
+  font-size: 13px;
 }
 
 .bottom-nav {
@@ -82,15 +226,16 @@ button:active {
   border-top: 1px solid #ddd;
   display: flex;
   justify-content: space-around;
-  padding: 12px 3px;
+  padding: 10px 2px;
   z-index: 1000;
 }
 
 .bottom-nav button {
   background: transparent;
-  color: #102b4e;
-  padding: 7px;
+  color: #092653;
   font-size: 12px;
+  padding: 7px 3px;
+  flex: 1;
 }
 
 .bottom-nav button.active {
@@ -105,251 +250,44 @@ button:active {
   display: block;
 }
 
-
-label {
-  display: block;
-  font-weight: bold;
-  margin: 16px 0 7px;
-  color: #102b4e;
-}
-
-input, textarea {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #d9e0e5;
-  border-radius: 9px;
-  background: #fbfcfd;
-  font-size: 15px;
-  outline: none;
-}
-
-input:focus, textarea:focus {
-  border-color: #159447;
-}
-
-textarea {
-  min-height: 110px;
-  resize: vertical;
-}
-
-.main-btn {
-  width: 100%;
-  margin-top: 18px;
-  background: #159447;
-  padding: 15px;
-  font-size: 15px;
-}
-
-.subscription-card {
-  background: #102b4e;
-  color: white;
-}
-
-.subscription-card h2 {
-  margin: 12px 0;
-}
-
-.gold-text, .price {
-  color: #e5b84b;
-  font-weight: bold;
-}
-
-.price {
-  font-size: 38px;
-  margin: 18px 0;
-}
-
-.price small {
-  font-size: 14px;
-}
-
-.subscription-card ul {
-  list-style: none;
-  line-height: 2.2;
-  margin-top: 15px;
-}
-
-.small-note {
-  font-size: 12px;
-  margin-top: 15px;
-  color: #dce5ed;
-}
-
-.bottom-nav button {
-  flex: 1;
-  line-height: 1.6;
-}
-
 @media (min-width: 700px) {
-  .bottom-nav {
-    padding: 14px 12%;
-  }
-
-  .container {
-    padding: 28px;
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
-
-.top-nav {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.top-nav a {
-  display: block;
-  background: #ffffff;
-  color: #102b4e;
-  text-decoration: none;
-  text-align: center;
-  padding: 13px 6px;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: bold;
-  border: 1px solid #e5b84b;
-}
-
-.top-nav a:active {
-  background: #159447;
-  color: white;
-}
-  
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">MWAKIFY</div>
-  <p>SELLER CENTRE • SHOP • SELL • GROW</p>
+  <div class="brand">
+    <div class="brand-logo">M</div>
+    <div>
+      <div class="brand-name">MWAKIFY</div>
+      <div class="tagline">SHOP • SELL • GROW</div>
+    </div>
+  </div>
+
+  <div class="header-title">
+    <h1>🏪 Seller Centre</h1>
+    <p>Manage your business and products</p>
+  </div>
 </header>
 
 <div class="container" id="app">
 
-  <section id="dashboard" class="tab show">
-    <div class="card">
-      <h2>Welcome to Seller Centre</h2>
-      <p>Manage your business and grow with MWAKIFY.</p>
-    </div>
-  </section>
+  <!-- More Seller Centre sections will be added here -->
 
 </div>
 
-
-  <section id="products" class="tab">
-    <div class="card">
-      <h2>📦 My Products</h2>
-      <p>Manage your marketplace listings.</p>
-      <div id="productList">
-        <p>Your products will appear here.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="add" class="tab">
-    <div class="card">
-      <h2>🛍️ Add New Product</h2>
-      <p>Show customers what your business offers.</p>
-
-      <label>Product Name</label>
-      <input id="pName" type="text" placeholder="e.g. Men's Shoes">
-
-      <label>Category</label>
-      <input id="pCategory" type="text" placeholder="e.g. Fashion">
-
-      <label>Price (SSP)</label>
-      <input id="pPrice" type="number" placeholder="Enter price">
-
-      <label>Description</label>
-      <textarea id="pDescription" placeholder="Describe your product"></textarea>
-
-      <label>Product Image</label>
-      <input id="pImage" type="file" accept="image/*">
-
-      <button type="button" id="productSubmit" class="main-btn">
-        + Submit Product
-      </button>
-    </div>
-  </section>
-
-  <section id="subscription" class="tab">
-    <div class="card subscription-card">
-      <p class="gold-text">MWAKIFY SELLER MEMBERSHIP</p>
-      <h2>Unlock Your Business Potential</h2>
-      <div class="price">$10 <small>USD / 30 Days</small></div>
-
-      <p>Subscribe to enjoy these benefits:</p>
-
-      <ul>
-        <li>✓ List your products on MWAKIFY</li>
-        <li>✓ Reach more customers</li>
-        <li>✓ Manage your product listings</li>
-        <li>✓ Access Seller Centre tools</li>
-        <li>✓ Grow your business online</li>
-      </ul>
-
-      <button type="button" id="subscribeBtn" class="main-btn">
-        Subscribe Now
-      </button>
-
-      <p class="small-note">Payment is manually verified by MWAKIFY.</p>
-    </div>
-  </section>
-
-  <section id="messages" class="tab">
-    <div class="card">
-      <h2>💬 Customer Messages</h2>
-      <p>Connect with customers and manage conversations.</p>
-      <div id="messageList">
-        No messages yet.
-      </div>
-    </div>
-  </section>
-
-  <section id="profile" class="tab">
-    <div class="card">
-      <h2>🏪 Business Profile</h2>
-      <p>Manage your business information and contact details.</p>
-      <div id="businessProfile"></div>
-    </div>
-  </section>
-
-  
-<nav class="top-nav">
-  <a href="#" onclick="showTab('dashboard'); return false;">Dashboard</a>
-  <a href="#" onclick="showTab('products'); return false;">My Products</a>
-  <a href="#" onclick="showTab('subscription'); return false;">My Subscription</a>
-  <a href="#" onclick="showTab('add'); return false;">Add Products</a>
-  <a href="#" onclick="showTab('messages'); return false;">Customer Messages</a>
-  <a href="#" onclick="showTab('profile'); return false;">Business Profile</a>
+<nav class="bottom-nav">
+  <button class="active" onclick="showTab('dashboard')">⌂<br>Home</button>
+  <button onclick="showTab('saved')">▣<br>Saved</button>
+  <button onclick="showTab('add')">＋<br>Sell</button>
+  <button onclick="showTab('messages')">✉<br>Messages</button>
+  <button onclick="showTab('profile')">♙<br>Profile</button>
 </nav>
-  
-
-<script>
-function showTab(id) {
-  document.querySelectorAll(".tab").forEach(function(tab) {
-    tab.classList.remove("show");
-  });
-
-  const selected = document.getElementById(id);
-
-  if (selected) {
-    selected.classList.add("show");
-  }
-
-  document.querySelectorAll(".bottom-nav button").forEach(function(btn) {
-    btn.classList.remove("active");
-
-    if (btn.getAttribute("onclick") === "showTab('" + id + "')") {
-      btn.classList.add("active");
-    }
-  });
-
-  window.scrollTo(0, 0);
-}
-</script>
 
 </body>
 </html>
-
