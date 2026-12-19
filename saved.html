@@ -3,93 +3,121 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102b4e">
 <title>MWAKIFY | Saved Items</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f6f9;
+  color:#102b4e;
+  padding-bottom:85px;
 }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f6f9;
-  color: #102b4e;
-  padding-bottom: 85px;
+header{
+  background:#102b4e;
+  color:white;
+  padding:18px;
 }
-
-header {
-  background: #102b4e;
-  color: white;
-  padding: 20px;
+header h2{margin:0;color:#d9b45b}
+header p{color:white;margin-bottom:0}
+main{padding:18px 14px}
+#status{text-align:center;color:#667085;padding:25px}
+.products{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
 }
-
-header h2 {
-  margin: 0;
-  color: #d9b45b;
+.product{
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 2px 7px #00000012;
 }
-
-main {
-  padding: 22px 16px;
-  text-align: center;
+.product img{
+  width:100%;
+  height:145px;
+  object-fit:cover;
+  background:#eee;
 }
-
-.saved-box {
-  background: white;
-  padding: 35px 20px;
-  border-radius: 12px;
-  margin-top: 25px;
+.details{padding:11px}
+.details h3{
+  font-size:14px;
+  margin:0 0 8px;
+  min-height:32px;
 }
-
-.saved-icon {
-  font-size: 45px;
-  margin-bottom: 12px;
+.price{
+  color:#159447;
+  font-weight:bold;
+  margin-bottom:10px;
 }
-
-p {
-  color: #667085;
-  line-height: 1.5;
+.view{
+  display:block;
+  text-align:center;
+  background:#102b4e;
+  color:white;
+  padding:9px;
+  border-radius:7px;
+  text-decoration:none;
+  font-size:13px;
 }
-
-.back {
-  display: inline-block;
-  margin-top: 20px;
-  background: #102b4e;
-  color: white;
-  padding: 12px 22px;
-  border-radius: 8px;
-  text-decoration: none;
+.remove{
+  width:100%;
+  margin-top:7px;
+  padding:8px;
+  background:#fff0f0;
+  color:#c62828;
+  border:0;
+  border-radius:7px;
+  cursor:pointer;
 }
-
-.bottom-menu {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 70px;
-  background: white;
-  border-top: 1px solid #ddd;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
+.empty{
+  background:white;
+  padding:35px 20px;
+  border-radius:12px;
+  text-align:center;
+  margin-top:20px;
 }
-
-.menu-item {
-  flex: 1;
-  border: none;
-  background: transparent;
-  color: #102b4e;
-  font-size: 12px;
-  padding: 8px 2px;
-  cursor: pointer;
+.saved-icon{font-size:45px}
+.back{
+  display:inline-block;
+  margin-top:15px;
+  background:#102b4e;
+  color:white;
+  padding:12px 22px;
+  border-radius:8px;
+  text-decoration:none;
 }
-
-.menu-item span {
-  display: block;
-  font-size: 20px;
-  margin-bottom: 4px;
+.bottom-menu{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:70px;
+  background:white;
+  border-top:1px solid #ddd;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+}
+.menu-item{
+  flex:1;
+  border:0;
+  background:transparent;
+  color:#102b4e;
+  font-size:12px;
+  padding:8px 2px;
+  cursor:pointer;
+}
+.menu-item span{
+  display:block;
+  font-size:20px;
+  margin-bottom:4px;
 }
 </style>
 </head>
@@ -98,14 +126,17 @@ p {
 
 <header>
   <h2>MWAKIFY</h2>
-  <p style="color:white; margin-bottom:0;">Your Saved Items</p>
+  <p>Your Saved Items</p>
 </header>
 
 <main>
-  <div class="saved-box">
+  <div id="status">Loading your saved products...</div>
+  <div id="products" class="products"></div>
+
+  <div id="empty" class="empty" style="display:none">
     <div class="saved-icon">♡</div>
     <h3>No saved items yet</h3>
-    <p>Products you save will appear here so you can find them easily.</p>
+    <p>Products you save will appear here.</p>
     <a class="back" href="home.html">Explore Products</a>
   </div>
 </main>
@@ -114,24 +145,172 @@ p {
   <button class="menu-item" onclick="location.href='home.html'">
     <span>⌂</span>Home
   </button>
-
   <button class="menu-item" onclick="location.href='saved.html'">
     <span>♡</span>Saved
   </button>
-
-  <button class="menu-item" onclick="alert('Sell section coming soon')">
+  <button class="menu-item" onclick="location.href='sell.html'">
     <span>＋</span>Sell
   </button>
-
-  <button class="menu-item" onclick="alert('Messages section coming soon')">
+  <button class="menu-item" onclick="location.href='messages.html'">
     <span>✉</span>Messages
   </button>
-
   <button class="menu-item" onclick="location.href='profile.html'">
     <span>♙</span>Profile
   </button>
 </nav>
 
+<script>
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+const statusBox = document.getElementById("status");
+const productsBox = document.getElementById("products");
+const emptyBox = document.getElementById("empty");
+
+let currentUser = null;
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function safeImage(url){
+  if(!url) return "";
+  try{
+    const parsed = new URL(url);
+    return ["https:","http:"].includes(parsed.protocol)
+      ? parsed.href : "";
+  }catch{
+    return "";
+  }
+}
+
+async function loadSavedProducts(){
+  statusBox.textContent = "Loading your saved products...";
+
+  const {data:sessionData, error:sessionError} =
+    await db.auth.getSession();
+
+  if(sessionError || !sessionData.session){
+    statusBox.textContent = "Please log in to see your saved products.";
+    return;
+  }
+
+  currentUser = sessionData.session.user;
+
+  const {data, error} = await db
+    .from("saved_products")
+    .select(`
+      id,
+      product_id,
+      products (
+        id,
+        product_name,
+        description,
+        price,
+        currency,
+        image_url,
+        location,
+        status
+      )
+    `)
+    .eq("user_id", currentUser.id)
+    .order("created_at", {ascending:false});
+
+  if(error){
+    statusBox.textContent =
+      "Could not load saved products: " + error.message;
+    return;
+  }
+
+  productsBox.innerHTML = "";
+
+  const saved = (data || []).filter(item =>
+    item.products && item.products.status === "active"
+  );
+
+  if(saved.length === 0){
+    statusBox.style.display = "none";
+    emptyBox.style.display = "block";
+    return;
+  }
+
+  emptyBox.style.display = "none";
+  statusBox.style.display = "none";
+
+  saved.forEach(item => {
+    const product = item.products;
+    const image = safeImage(product.image_url);
+    const price = Number(product.price).toLocaleString();
+    const currency = product.currency || "SSP";
+
+    const card = document.createElement("div");
+    card.className = "product";
+
+    card.innerHTML = `
+      <img src="${escapeHTML(image)}"
+           alt="${escapeHTML(product.product_name)}"
+           onerror="this.style.display='none'">
+
+      <div class="details">
+        <h3>${escapeHTML(product.product_name)}</h3>
+
+        <div class="price">
+          ${escapeHTML(currency)} ${escapeHTML(price)}
+        </div>
+
+        <a class="view"
+           href="product-details.html?id=${encodeURIComponent(product.id)}">
+          View Product
+        </a>
+
+        <button class="remove"
+                data-id="${escapeHTML(item.id)}">
+          Remove from Saved
+        </button>
+      </div>
+    `;
+
+    productsBox.appendChild(card);
+  });
+}
+
+productsBox.addEventListener("click", async function(event){
+  const button = event.target.closest(".remove");
+  if(!button) return;
+
+  const savedId = button.dataset.id;
+
+  if(!confirm("Remove this product from your saved items?")) return;
+
+  button.disabled = true;
+  button.textContent = "Removing...";
+
+  const {error} = await db
+    .from("saved_products")
+    .delete()
+    .eq("id", savedId)
+    .eq("user_id", currentUser.id);
+
+  if(error){
+    alert("Could not remove product: " + error.message);
+    button.disabled = false;
+    button.textContent = "Remove from Saved";
+    return;
+  }
+
+  await loadSavedProducts();
+});
+
+loadSavedProducts();
+</script>
+
 </body>
 </html>
-
