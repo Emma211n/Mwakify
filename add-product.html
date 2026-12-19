@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MWAKIFY Add Product</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;font-family:Arial,sans-serif;color:#17202a}
+header{background:#102b46;color:white;padding:15px}
+.brand{font-size:24px;font-weight:bold;color:#27ae60}
+.slogan{font-size:11px;color:#e4bd52;margin-top:4px}
+nav{display:flex;gap:7px;overflow-x:auto;background:white;padding:12px}
+nav a{white-space:nowrap;text-decoration:none;background:#102b46;color:white;padding:11px;border-radius:7px;font-size:12px}
+nav a.active{background:#159447}
+main{max-width:650px;margin:auto;padding:15px}
+.panel{background:white;padding:18px;border-radius:12px;margin-bottom:15px}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ccc;border-radius:7px;font-size:15px;background:white}
+textarea{min-height:100px;resize:vertical}
+button{width:100%;padding:14px;border:0;border-radius:8px;background:#159447;color:white;font-weight:bold;font-size:16px;margin-top:18px}
+button:disabled{opacity:.6}
+#message{padding:12px;margin-top:12px;border-radius:7px;white-space:pre-wrap}
+.notice{background:#fff5d8;padding:13px;border-radius:8px;line-height:1.5}
+.bottom{display:flex;justify-content:space-around;background:white;padding:14px 3px;position:sticky;bottom:0;border-top:1px solid #ddd}
+.bottom a{text-decoration:none;color:#102b46;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">MWAKIFY</div>
+ <div class="slogan">YOUR NAME. YOUR BRAND. YOUR BUSINESS.</div>
+</header>
+
+<nav>
+ <a href="sell.html">Dashboard</a>
+ <a href="business-profile.html">Business Profile</a>
+ <a href="products.html">My Products</a>
+ <a class="active" href="add-product.html">Add Products</a>
+ <a href="subscription.html">Subscription</a>
+</nav>
+
+<main>
+ <div class="panel">
+  <h2>Add New Product</h2>
+  <div class="notice" id="subscriptionNotice">Checking your subscription...</div>
+
+  <form id="productForm">
+
+   <label>Product Name</label>
+   <input id="productName" type="text" placeholder="Enter product name" required>
+
+   <label>Product Description</label>
+   <textarea id="description" placeholder="Describe your product" required></textarea>
+
+   <label>Product Category</label>
+   <select id="category" required>
+    <option value="">Choose category</option>
+    <option>Fashion and Clothing</option>
+    <option>Electronics</option>
+    <option>Phones and Tablets</option>
+    <option>Vehicles</option>
+    <option>Property and Real Estate</option>
+    <option>Home and Furniture</option>
+    <option>Food and Agriculture</option>
+    <option>Beauty and Personal Care</option>
+    <option>Health and Medical</option>
+    <option>Construction and Materials</option>
+    <option>Jobs and Services</option>
+    <option>Sports and Entertainment</option>
+    <option>Other</option>
+   </select>
+
+   <label>Price (SSP)</label>
+   <input id="price" type="number" min="1" step="any" placeholder="Enter price in SSP" required>
+
+   <label>Product Image</label>
+   <input id="image" type="file" accept="image/*" required>
+
+   <label>Product Location</label>
+   <select id="locationChoice">
+    <option value="">Select a town or choose custom location</option>
+    <option>Juba</option>
+    <option>Bor</option>
+    <option>Torit</option>
+    <option>Yei</option>
+    <option>Wau</option>
+    <option>Malakal</option>
+    <option>Aweil</option>
+    <option>Rumbek</option>
+    <option>Yambio</option>
+    <option>Pajok</option>
+    <option value="custom">Write another location</option>
+   </select>
+
+   <input id="customLocation" type="text" placeholder="Write town, village or area" style="display:none;margin-top:10px">
+
+   <button id="submitButton" type="submit">Submit Product for Approval</button>
+  </form>
+
+  <div id="message"></div>
+ </div>
+</main>
+
+<div class="bottom">
+ <a href="home.html">Home</a>
+ <a href="saved.html">Saved</a>
+ <a href="sell.html">Sell</a>
+ <a href="messages.html">Messages</a>
+ <a href="profile.html">Profile</a>
+</div>
+
+<script>
+const db = supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+let user = null;
+let business = null;
+let subscriptionActive = false;
+
+const form = document.getElementById("productForm");
+const button = document.getElementById("submitButton");
+const message = document.getElementById("message");
+const notice = document.getElementById("subscriptionNotice");
+
+function showMessage(text,success){
+ message.textContent = text;
+ message.style.background = success ? "#e5f7eb" : "#fdeaea";
+ message.style.color = success ? "#176b35" : "#a12626";
+}
+
+document.getElementById("locationChoice").addEventListener("change",function(){
+ const custom = document.getElementById("customLocation");
+ custom.style.display = this.value === "custom" ? "block" : "none";
+ custom.required = this.value === "custom";
+});
+
+async function initialize(){
+ try{
+  const {data:{session},error:authError} = await db.auth.getSession();
+  if(authError) throw authError;
+
+  if(!session){
+   window.location.href = "index.html";
+   return;
+  }
+
+  user = session.user;
+
+  const result = await db.from("businesses")
+   .select("id,business_name,status")
+   .eq("owner_id",user.id)
+   .maybeSingle();
+
+  if(result.error) throw result.error;
+
+  business = result.data;
+
+  if(!business){
+   notice.textContent = "You need to create a business profile before adding products.";
+   button.disabled = true;
+   return;
+  }
+
+  if(!["approve","approved","active"].includes(String(business.status || "").toLowerCase())){
+   notice.textContent = "Your business profile is awaiting approval. You cannot list products yet.";
+   button.disabled = true;
+   return;
+  }
+
+  await checkSubscription();
+
+ }catch(error){
+  notice.textContent = "Error: " + error.message;
+  button.disabled = true;
+ }
+}
+
+async function checkSubscription(){
+ const {data,error} = await db
+  .from("business_subscriptions")
+  .select("status,expires_at,created_at")
+  .eq("user_id",user.id)
+  .eq("business_id",business.id)
+  .order("created_at",{ascending:false})
+  .limit(1);
+
+ if(error) throw error;
+
+ if(!data || data.length === 0){
+  subscriptionActive = false;
+  notice.textContent = "No subscription yet. Subscribe for $10 USD / 30 days before adding products.";
+  button.disabled = true;
+  return;
+ }
+
+ const sub = data[0];
+ const state = String(sub.status || "").toLowerCase();
+ const expiry = sub.expires_at ? new Date(sub.expires_at) : null;
+
+ if(["approve","approved","active"].includes(state) && expiry && expiry > new Date()){
+  subscriptionActive = true;
+  const days = Math.ceil((expiry-new Date())/(1000*60*60*24));
+  notice.textContent = "Subscription active. " + days + " day(s) remaining.";
+  button.disabled = false;
+ }else{
+  subscriptionActive = false;
+
+  if(["pending","awaiting approval"].includes(state)){
+   notice.textContent = "Your payment is awaiting admin approval. You can add products after approval.";
+  }else{
+   notice.textContent = "Your subscription has expired or is not approved. Please visit Subscription to renew.";
+  }
+
+  button.disabled = true;
+ }
+}
+
+form.addEventListener("submit",async function(event){
+ event.preventDefault();
+
+ if(!user || !business || !subscriptionActive){
+  showMessage("You need an approved active subscription before listing products.",false);
+  return;
+ }
+
+ const name = document.getElementById("productName").value.trim();
+ const description = document.getElementById("description").value.trim();
+ const category = document.getElementById("category").value;
+ const price = Number(document.getElementById("price").value);
+ const file = document.getElementById("image").files[0];
+
+ const selectedLocation = document.getElementById("locationChoice").value;
+ const location = selectedLocation === "custom"
+  ? document.getElementById("customLocation").value.trim()
+  : selectedLocation;
+
+ if(!name || !description || !category || !price || !file || !location){
+  showMessage("Please complete all product fields.",false);
+  return;
+ }
+
+ if(!Number.isFinite(price) || price <= 0){
+  showMessage("Enter a valid product price.",false);
+  return;
+ }
+
+ if(!file.type.startsWith("image/")){
+  showMessage("Please select an image file.",false);
+  return;
+ }
+
+ if(file.size > 5*1024*1024){
+  showMessage("Image must be smaller than 5 MB.",false);
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = "Uploading product...";
+
+ try{
+  const extension = file.name.split(".").pop().replace(/[^a-zA-Z0-9]/g,"") || "jpg";
+  const path = user.id + "/" + Date.now() + "_" + Math.random().toString(36).slice(2) + "." + extension;
+
+  const upload = await db.storage.from("product-images")
+   .upload(path,file,{upsert:false});
+
+  if(upload.error) throw upload.error;
+
+  const {data:publicData} = db.storage.from("product-images").getPublicUrl(path);
+
+  const result = await db.from("products").insert({
+   business_id:business.id,
+   product_name:name,
+   description:description,
+   category:category,
+   price:price,
+   image_url:publicData.publicUrl,
+   location:location,
+   status:"pending"
+  });
+
+  if(result.error) throw result.error;
+
+  showMessage("Product submitted successfully! It is now waiting for admin approval.",true);
+  form.reset();
+  document.getElementById("customLocation").style.display = "none";
+  document.getElementById("customLocation").required = false;
+
+ }catch(error){
+  showMessage("Product submission failed: " + error.message,false);
+ }finally{
+  button.textContent = "Submit Product for Approval";
+  button.disabled = !subscriptionActive;
+ }
+});
+
+initialize();
+</script>
+</body>
+</html>
