@@ -400,17 +400,69 @@ async function deleteProduct(id){
  await loadProducts();
 }
 
+
 async function loadSubscription(){
- const {data,error}=await db.from("business_subscriptions").select("*")
- .eq("user_id",user.id).order("started_at",{ascending:false,nullsFirst:false}).limit(1);
- if(error){msg("subscriptionStatus","Could not check: "+error.message);return}
- const s=data?.[0];
- if(!s){
-  msg("subscriptionStatus","No subscription submitted yet.");
-  msg("dashSubscription","No active subscription");
-  msg("dashSubscriptionStatus","Not subscribed");
-  return;
- }
+  msg("subscriptionStatus","Checking subscription...");
+  msg("dashSubscription","Checking subscription...");
+  msg("dashSubscriptionStatus","Checking subscription...");
+
+  try {
+    const {data,error}=await db
+      .from("business_subscriptions")
+      .select("*")
+      .eq("user_id",user.id)
+      .eq("business_id",business.id)
+      .order("started_at",{ascending:false,nullsFirst:false})
+      .limit(1);
+
+    if(error) throw error;
+
+    const s=data && data.length ? data[0] : null;
+
+    if(!s){
+      msg("subscriptionStatus","No subscription found.");
+      msg("subscriptionDays","");
+      msg("dashSubscription","No active subscription");
+      msg("dashSubscriptionStatus","Not subscribed");
+      document.getElementById("daysLeft").textContent="0";
+      return;
+    }
+
+    const approved=["approve","approved","active"]
+      .includes(String(s.status).trim().toLowerCase());
+
+    const expiry=s.expires_at ? new Date(s.expires_at) : null;
+
+    const days=approved && expiry && !isNaN(expiry.getTime())
+      ? Math.max(0,Math.ceil((expiry.getTime()-Date.now())/86400000))
+      : 0;
+
+    if(approved && days>0){
+      msg("subscriptionStatus","Approved and active.");
+      msg("subscriptionDays",days+" days remaining. Expires "+expiry.toLocaleDateString());
+      msg("dashSubscription","Subscription active");
+      msg("dashSubscriptionStatus","Approved - Active");
+    } else if(approved){
+      msg("subscriptionStatus","Subscription expired. Please renew.");
+      msg("subscriptionDays","Expired on "+(expiry ? expiry.toLocaleDateString() : "unknown date"));
+      msg("dashSubscription","Subscription expired");
+      msg("dashSubscriptionStatus","Expired");
+    } else {
+      msg("subscriptionStatus","Waiting for admin approval.");
+      msg("subscriptionDays","");
+      msg("dashSubscription","Waiting for approval");
+      msg("dashSubscriptionStatus","Pending approval");
+    }
+
+    document.getElementById("daysLeft").textContent=days;
+
+  } catch(e) {
+    msg("subscriptionStatus","Subscription error: "+e.message);
+    msg("dashSubscription","Subscription check failed");
+    msg("dashSubscriptionStatus","Check failed");
+  }
+}
+ 
  const approved=["approve","approved","active"].includes(String(s.status).toLowerCase());
  const expiry=s.expires_at?new Date(s.expires_at):null;
  const days=approved&&expiry&&!isNaN(expiry)?Math.max(0,Math.ceil((expiry-Date.now())/86400000)):0;
