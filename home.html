@@ -178,25 +178,31 @@ footer{text-align:center;padding:20px;color:#77818c;font-size:12px}
 <script src="config.js"></script>
 
 <script>
+
 let db;
 let allProducts = [];
 let selectedCategory = "All";
 
-function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
 }
 
-function money(price,currency){
- const number = Number(price);
- return (currency || "SSP") + " " + (Number.isFinite(number) ? number.toLocaleString() : price);
+function money(price, currency) {
+  const number = Number(price);
+  return (currency || "SSP") + " " +
+    (Number.isFinite(number) ? number.toLocaleString() : price);
 }
 
-function chooseCategory(category,element){
+function chooseCategory(category, element) {
   selectedCategory = category;
 
-  document.querySelectorAll(".category").forEach(item=>{
+  document.querySelectorAll(".category").forEach(item => {
     item.classList.remove("active");
   });
 
@@ -205,118 +211,140 @@ function chooseCategory(category,element){
   document.getElementById("listingTitle").textContent =
     category === "All" ? "Latest Products" : category + " Products";
 
-  function applyFilters(){
-
-  document.getElementById("products").scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
-}
- selectedCategory = category;
- document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
- element.classList.add("active");
- document.getElementById("listingTitle").textContent =
-  category === "All" ? "Latest Products" : category + " Products";
- applyFilters();
-}
-
-function applyFilters(){
- const search = document.getElementById("searchInput").value.trim().toLowerCase();
- const selected = document.getElementById("locationSelect").value;
- const custom = document.getElementById("customLocation").value.trim().toLowerCase();
- const sort = document.getElementById("sortSelect").value;
-
- let list = allProducts.filter(p=>{
-  const text = [p.product_name,p.description,p.category].join(" ").toLowerCase();
-  const category = String(p.category || "").toLowerCase();
-  const location = String(p.location || "").toLowerCase();
-
-  const matchesSearch = !search || text.includes(search);
-  const matchesCategory = selectedCategory === "All" ||
-   category.includes(selectedCategory.toLowerCase());
-
-  let matchesLocation = true;
-  if(custom){
-   matchesLocation = location.includes(custom);
-  }else if(selected !== "All South Sudan" && selected !== "Other locations"){
-   matchesLocation = location.includes(selected.toLowerCase());
-  }
-
-  return matchesSearch && matchesCategory && matchesLocation;
- });
-
- if(sort === "low") list.sort((a,b)=>Number(a.price)-Number(b.price));
- if(sort === "high") list.sort((a,b)=>Number(b.price)-Number(a.price));
-
- renderProducts(list);
-}
-
-function renderProducts(list){
- const container = document.getElementById("products");
-
- if(!list.length){
-  container.innerHTML = '<div class="empty">No products found in this search or location yet. Try another location or category.</div>';
-  return;
- }
-
- container.innerHTML = list.map(p=>{
-  const name = escapeHTML(p.product_name || "Product");
-  const location = escapeHTML(p.location || "South Sudan");
-  const image = p.image_url ? escapeHTML(p.image_url) : "";
-  const id = encodeURIComponent(p.id);
-  const price = escapeHTML(money(p.price,p.currency));
-
-  return `
-   <article class="product">
-    <a href="product.html?id=${id}">
-     <img src="${image}" alt="${name}" loading="lazy"
-      onerror="this.onerror=null;this.src='https://placehold.co/500x350?text=MWAKIFY+Product'">
-    </a>
-    <div class="product-info">
-     <div class="product-name">${name}</div>
-     <div class="price">${price}</div>
-     <div class="product-location">📍 ${location}</div>
-     <div class="product-actions">
-      <a class="view" href="product.html?id=${id}">View</a>
-      <a class="chat" href="messages.html?product_id=${id}">Chat</a>
-     </div>
-    </div>
-   </article>`;
- }).join("");
-}
-
-async function loadProducts(){
- const container = document.getElementById("products");
-
- try{
-  if(!window.supabase || typeof SUPABASE_URL === "undefined" ||
-     typeof SUPABASE_ANON_KEY === "undefined"){
-   throw new Error("Supabase configuration was not loaded. Check config.js.");
-  }
-
-  db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-
-  const {data,error} = await db
-   .from("products")
-   .select("id,product_name,description,price,currency,image_url,category,location,created_at")
-   .eq("status","active")
-   .order("created_at",{ascending:false});
-
-  if(error) throw error;
-
-  allProducts = data || [];
   applyFilters();
 
- }catch(error){
-  console.error("MWAKIFY products error:",error);
-  container.innerHTML =
-   '<div class="empty">We could not load products. Please check your internet connection and Supabase setup, then refresh the page.</div>';
- }
+  document.getElementById("products").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 
-document.getElementById("searchInput").addEventListener("input",applyFilters);
+function applyFilters() {
+  const search = document.getElementById("searchInput").value.trim().toLowerCase();
+  const selected = document.getElementById("locationSelect").value;
+  const custom = document.getElementById("customLocation").value.trim().toLowerCase();
+  const sort = document.getElementById("sortSelect").value;
+
+  let list = allProducts.filter(p => {
+    const text = [
+      p.product_name,
+      p.description,
+      p.category
+    ].join(" ").toLowerCase();
+
+    const category = String(p.category || "").toLowerCase();
+    const location = String(p.location || "").toLowerCase();
+
+    const matchesSearch = !search || text.includes(search);
+
+    const matchesCategory =
+      selectedCategory === "All" ||
+      category.includes(selectedCategory.toLowerCase()) ||
+      (selectedCategory === "Phones" && category.includes("tablet")) ||
+      (selectedCategory === "Furniture" && category.includes("home")) ||
+      (selectedCategory === "Beauty" && category.includes("personal")) ||
+      (selectedCategory === "Construction" && category.includes("repair"));
+
+    let matchesLocation = true;
+
+    if (custom) {
+      matchesLocation = location.includes(custom);
+    } else if (
+      selected !== "All South Sudan" &&
+      selected !== "Other locations"
+    ) {
+      matchesLocation = location.includes(selected.toLowerCase());
+    }
+
+    return matchesSearch && matchesCategory && matchesLocation;
+  });
+
+  if (sort === "low") {
+    list.sort((a, b) => Number(a.price) - Number(b.price));
+  }
+
+  if (sort === "high") {
+    list.sort((a, b) => Number(b.price) - Number(a.price));
+  }
+
+  renderProducts(list);
+}
+
+function renderProducts(list) {
+  const container = document.getElementById("products");
+
+  if (!list.length) {
+    container.innerHTML =
+      '<div class="empty">No products found. Try another category or location.</div>';
+    return;
+  }
+
+  container.innerHTML = list.map(p => {
+    const name = escapeHTML(p.product_name || "Product");
+    const location = escapeHTML(p.location || "South Sudan");
+    const image = p.image_url ? escapeHTML(p.image_url) : "";
+    const id = encodeURIComponent(p.id);
+    const price = escapeHTML(money(p.price, p.currency));
+
+    return `
+      <article class="product">
+        <a href="product.html?id=${id}">
+          <img src="${image}" alt="${name}" loading="lazy"
+          onerror="this.onerror=null;this.src='https://placehold.co/500x350?text=MWAKIFY+Product'">
+        </a>
+        <div class="product-info">
+          <div class="product-name">${name}</div>
+          <div class="price">${price}</div>
+          <div class="product-location">📍 ${location}</div>
+          <div class="product-actions">
+            <a class="view" href="product.html?id=${id}">View</a>
+            <a class="chat" href="messages.html?product_id=${id}">Chat</a>
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+async function loadProducts() {
+  const container = document.getElementById("products");
+
+  try {
+    if (
+      !window.supabase ||
+      typeof SUPABASE_URL === "undefined" ||
+      typeof SUPABASE_ANON_KEY === "undefined"
+    ) {
+      throw new Error("Supabase configuration not loaded.");
+    }
+
+    db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+    const { data, error } = await db
+      .from("products")
+      .select("id,product_name,description,price,currency,image_url,category,location,created_at")
+      .eq("status", "active")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    allProducts = data || [];
+    applyFilters();
+
+  } catch (error) {
+    console.error("MWAKIFY error:", error);
+    container.innerHTML =
+      '<div class="empty">Products could not load. Please check your connection and Supabase setup.</div>';
+  }
+}
+
+document.getElementById("searchInput").addEventListener("input", applyFilters);
+
 loadProducts();
-</script>
+   
+
 
 </body>
 </html>
