@@ -4,9 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123c69">
 <title>MWAKIFY - Product Details</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1faee;color:#172b4d;font-family:Arial,sans-serif}
@@ -26,9 +29,13 @@ h2{font-size:17px;color:#123c69;margin:3px 0 12px}
 .seller{display:flex;align-items:center;gap:12px}
 .avatar{width:45px;height:45px;border-radius:50%;background:#123c69;color:white;display:grid;place-items:center;font-size:20px;font-weight:bold}
 button{border:0;border-radius:9px;padding:13px;font-size:14px;font-weight:bold;width:100%;margin-top:8px;cursor:pointer}
+button:disabled{opacity:.6}
 .green{background:#159447;color:white}
 .blue{background:#123c69;color:white}
 .light{background:#e7f4f1;color:#123c69}
+.whatsapp{background:#25D366;color:white}
+.save{background:#fff0f3;color:#c2185b}
+.saved{background:#fce4ec;color:#ad1457}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 textarea{width:100%;height:75px;padding:11px;border:1px solid #ccd3dd;border-radius:9px;font:inherit}
 #contact{display:none;margin-top:10px;padding:12px;background:#e7f4f1;border-radius:8px}
@@ -38,6 +45,7 @@ textarea{width:100%;height:75px;padding:11px;border:1px solid #ccd3dd;border-rad
 footer{text-align:center;padding:16px;color:#667085;font-size:12px}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -47,15 +55,21 @@ footer{text-align:center;padding:16px;color:#667085;font-size:12px}
 
 <main>
 <a class="back" href="home.html">← Back to products</a>
+
 <div id="loading">Loading product...</div>
 <div id="error" style="display:none;color:#b42318"></div>
 
 <div id="content" style="display:none">
+
   <div class="card">
     <img id="photo" class="photo" alt="Product photo">
     <h1 id="name"></h1>
     <div class="price" id="price"></div>
     <div class="muted" id="location"></div>
+
+    <button class="save" id="saveButton" onclick="toggleSave()">
+      ♡ Save Product
+    </button>
   </div>
 
   <div class="card">
@@ -78,20 +92,31 @@ footer{text-align:center;padding:16px;color:#667085;font-size:12px}
         <div class="muted" id="sellerCountry"></div>
       </div>
     </div>
+
     <button class="light" onclick="showContact()">Show Contact</button>
     <div id="contact"></div>
+
+    <div class="row">
+      <button class="blue" onclick="callSeller()">📞 Call Seller</button>
+      <button class="whatsapp" onclick="whatsappSeller()">WhatsApp Seller</button>
+    </div>
   </div>
 
   <div class="card">
     <h2>Contact Seller</h2>
+
     <div class="row">
       <button class="blue" onclick="quickMessage('Please call me about this product.')">Request Call Back</button>
       <button class="light" onclick="quickMessage('I would like to make an offer for this product.')">Make an Offer</button>
     </div>
+
     <button class="light" onclick="quickMessage('Is this product available?')">Is This Available?</button>
+
     <textarea id="message" placeholder="Type a message to the seller..."></textarea>
+
     <button class="green" id="sendButton" onclick="sendMessage()">Start Chat</button>
   </div>
+
 </div>
 </main>
 
@@ -110,14 +135,17 @@ const db = window.supabase.createClient(
 let currentUser = null;
 let product = null;
 let seller = null;
+let savedRecordId = null;
 
 async function loadProduct(){
   try{
-    const {data:auth,error:authError} = await db.auth.getUser();
+    const {data:auth,error:authError}=await db.auth.getUser();
+
     if(authError || !auth.user){
       location.href="index.html";
       return;
     }
+
     currentUser=auth.user;
 
     const productId=new URLSearchParams(location.search).get("id");
@@ -131,6 +159,7 @@ async function loadProduct(){
 
     if(error) throw error;
     if(!data) throw new Error("Product not found or not available.");
+
     product=data;
 
     const {data:business,error:businessError}=await db.from("businesses")
@@ -140,32 +169,46 @@ async function loadProduct(){
 
     if(businessError) throw businessError;
     if(!business) throw new Error("Seller information not found.");
+
     seller=business;
 
     document.getElementById("name").textContent=product.product_name || "Product";
     document.getElementById("price").textContent=
       (product.currency || "SSP")+" "+Number(product.price || 0).toLocaleString();
+
     document.getElementById("description").textContent=
       product.description || "No description provided.";
-    document.getElementById("location").textContent=seller.country || "South Sudan";
+
+    document.getElementById("location").textContent=
+      product.location || seller.country || "South Sudan";
+
     document.getElementById("sellerName").textContent=
       seller.business_name || "MWAKIFY Seller";
+
     document.getElementById("sellerCountry").textContent=
       seller.country || "South Sudan";
+
     document.getElementById("avatar").textContent=
       (seller.business_name || "S").charAt(0).toUpperCase();
 
     const photo=document.getElementById("photo");
+
     if(product.image_url){
       photo.src=product.image_url;
     }else{
       photo.alt="No product photo available";
     }
-    photo.onerror=()=>{photo.removeAttribute("src");photo.alt="No product photo available";};
+
+    photo.onerror=()=>{
+      photo.removeAttribute("src");
+      photo.alt="No product photo available";
+    };
 
     document.getElementById("loading").style.display="none";
     document.getElementById("content").style.display="block";
     document.getElementById("buybar").style.display="block";
+
+    await checkSaved();
 
   }catch(error){
     document.getElementById("loading").style.display="none";
@@ -174,13 +217,141 @@ async function loadProduct(){
   }
 }
 
+/* CHECK SAVED PRODUCT */
+
+async function checkSaved(){
+  const button=document.getElementById("saveButton");
+
+  const {data,error}=await db.from("saved_products")
+    .select("id")
+    .eq("user_id",currentUser.id)
+    .eq("product_id",product.id)
+    .maybeSingle();
+
+  if(error){
+    console.error(error.message);
+    return;
+  }
+
+  savedRecordId=data ? data.id : null;
+  updateSaveButton();
+}
+
+function updateSaveButton(){
+  const button=document.getElementById("saveButton");
+
+  if(savedRecordId){
+    button.textContent="♥ Saved — Remove";
+    button.classList.add("saved");
+  }else{
+    button.textContent="♡ Save Product";
+    button.classList.remove("saved");
+  }
+}
+
+/* SAVE AND REMOVE */
+
+async function toggleSave(){
+  const button=document.getElementById("saveButton");
+  button.disabled=true;
+
+  try{
+    if(savedRecordId){
+      const {error}=await db.from("saved_products")
+        .delete()
+        .eq("id",savedRecordId)
+        .eq("user_id",currentUser.id);
+
+      if(error) throw error;
+
+      savedRecordId=null;
+      updateSaveButton();
+      alert("Product removed from Saved Items.");
+
+    }else{
+      const {data,error}=await db.from("saved_products")
+        .insert({
+          user_id:currentUser.id,
+          product_id:product.id
+        })
+        .select("id")
+        .single();
+
+      if(error) throw error;
+
+      savedRecordId=data.id;
+      updateSaveButton();
+      alert("Product saved successfully!");
+    }
+
+  }catch(error){
+    if(error.code==="23505"){
+      await checkSaved();
+      alert("This product is already saved.");
+    }else{
+      alert("Could not update Saved Items: "+error.message);
+    }
+  }finally{
+    button.disabled=false;
+  }
+}
+
+/* SELLER PHONE */
+
+function getSellerPhone(){
+  if(!seller || !seller.phone) return null;
+
+  let digits=seller.phone.replace(/\D/g,"");
+
+  if(digits.startsWith("00")){
+    digits=digits.substring(2);
+  }
+
+  if(digits.startsWith("0")){
+    digits="211"+digits.substring(1);
+  }
+
+  return digits || null;
+}
+
+function callSeller(){
+  const phone=getSellerPhone();
+
+  if(!phone){
+    alert("Seller phone number is not available.");
+    return;
+  }
+
+  location.href="tel:+"+phone;
+}
+
+function whatsappSeller(){
+  const phone=getSellerPhone();
+
+  if(!phone){
+    alert("Seller phone number is not available.");
+    return;
+  }
+
+  const message="Hello, I am interested in your product: "+
+    (product.product_name || "your product");
+
+  window.open(
+    "https://wa.me/"+phone+"?text="+encodeURIComponent(message),
+    "_blank"
+  );
+}
+
 function showContact(){
   const box=document.getElementById("contact");
   box.style.display="block";
+
   box.textContent=seller.phone
     ? "Seller phone: "+seller.phone
     : "Seller phone number is not available.";
 }
+
+/* MESSAGES */
 
 function quickMessage(text){
   document.getElementById("message").value=text;
@@ -189,8 +360,10 @@ function quickMessage(text){
 
 async function buyNow(){
   if(!confirm("Send the seller a message that you want to buy this product?")) return;
+
   document.getElementById("message").value=
     "Hello, I want to buy this product. Please contact me about completing the purchase.";
+
   await sendMessage();
 }
 
@@ -202,10 +375,12 @@ async function sendMessage(){
     alert("Please type a message first.");
     return;
   }
+
   if(!seller || !seller.owner_id){
     alert("Seller account information is missing.");
     return;
   }
+
   if(seller.owner_id===currentUser.id){
     alert("You cannot message your own business.");
     return;
@@ -259,6 +434,6 @@ async function sendMessage(){
 
 loadProduct();
 </script>
+
 </body>
 </html>
-
