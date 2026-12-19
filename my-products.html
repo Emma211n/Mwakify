@@ -5,8 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MWAKIFY - My Products</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1faee;color:#172b4d;font-family:Arial,sans-serif}
@@ -25,19 +27,21 @@ h2{color:#123c69}
 .muted{font-size:13px;color:#667085}
 .status{display:inline-block;padding:5px 9px;border-radius:20px;background:#eee;font-size:12px;margin-top:5px}
 button{border:0;border-radius:8px;padding:11px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6}
 .edit{background:#123c69;color:white}
 .delete{background:#fee4e2;color:#b42318}
 .green{background:#159447;color:white}
 .actions{display:flex;gap:8px;margin-top:10px}
 .actions button{flex:1}
-input,textarea,select{width:100%;padding:12px;border:1px solid #ccd3dd;border-radius:8px;margin:6px 0 12px;font:inherit}
+input,textarea{width:100%;padding:12px;border:1px solid #ccd3dd;border-radius:8px;margin:6px 0 12px;font:inherit}
 textarea{min-height:85px}
 label{font-size:13px;font-weight:bold}
 #editor{display:none}
-#message{padding:12px;background:#e7f4f1;border-radius:8px;margin-bottom:12px}
+#message{padding:12px;background:#e7f4f1;border-radius:8px;margin-bottom:12px;overflow-wrap:anywhere}
 #empty{text-align:center;padding:30px;color:#667085}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -53,9 +57,9 @@ label{font-size:13px;font-weight:bold}
 
 <main>
 <h2>My Products</h2>
-<p class="muted">View and manage the products listed by your business.</p>
+<p class="muted">View and manage products listed by your business.</p>
 
-<div id="message">Loading your products...</div>
+<div id="message">Checking your account...</div>
 <div id="productList"></div>
 <div id="empty" style="display:none">You have not listed any products yet.</div>
 
@@ -82,6 +86,7 @@ label{font-size:13px;font-weight:bold}
 
   <button class="green" id="saveButton" onclick="saveProduct()">Save Changes</button>
   <button class="delete" onclick="closeEditor()">Cancel</button>
+
   <p class="muted">Edited products will return to Pending status for admin review.</p>
 </div>
 </main>
@@ -92,13 +97,13 @@ const db = window.supabase.createClient(
   SUPABASE_ANON_KEY
 );
 
-let currentUser=null;
-let myBusiness=null;
-let products=[];
-let editingProduct=null;
+let currentUser = null;
+let myBusiness = null;
+let products = [];
+let editingProduct = null;
 
 function showMessage(text){
-  document.getElementById("message").textContent=text;
+  document.getElementById("message").textContent = text;
 }
 
 function safe(value){
@@ -112,37 +117,54 @@ function safe(value){
 }
 
 function statusLabel(status){
-  const value=String(status || "pending").toLowerCase();
-  if(value==="active" || value==="approved" || value==="approve") return "Approved";
-  if(value==="rejected") return "Rejected";
+  const value = String(status || "pending").trim().toLowerCase();
+
+  if(["active","approved","approve"].includes(value)) return "Approved";
+  if(value === "rejected") return "Rejected";
+
   return "Pending approval";
 }
 
 async function loadProducts(){
   try{
-    const {data:auth,error:authError}=await db.auth.getUser();
-    if(authError || !auth.user){
-      location.href="index.html";
+    showMessage("Checking your login session...");
+
+    // Check the existing login session.
+    const {data:sessionData,error:sessionError} =
+      await db.auth.getSession();
+
+    if(sessionError){
+      showMessage("Login check failed: " + sessionError.message);
       return;
     }
 
-    currentUser=auth.user;
+    if(!sessionData.session || !sessionData.session.user){
+      showMessage("No active login session detected. Please log in again, then open My Products.");
+      return;
+    }
 
-    const {data:business,error:businessError}=await db
+    currentUser = sessionData.session.user;
+
+    showMessage("Finding your business...");
+
+    const {data:business,error:businessError} = await db
       .from("businesses")
       .select("id,business_name")
       .eq("owner_id",currentUser.id)
       .maybeSingle();
 
     if(businessError) throw businessError;
+
     if(!business){
-      showMessage("You need to create a business profile first.");
+      showMessage("No business profile was found for this account. Please create your business profile first.");
       return;
     }
 
-    myBusiness=business;
+    myBusiness = business;
 
-    const {data,error}=await db
+    showMessage("Loading your products...");
+
+    const {data,error} = await db
       .from("products")
       .select("id,product_name,description,price,image_url,status,created_at,category,location")
       .eq("business_id",myBusiness.id)
@@ -150,37 +172,38 @@ async function loadProducts(){
 
     if(error) throw error;
 
-    products=data || [];
+    products = data || [];
+
     renderProducts();
 
   }catch(error){
-    showMessage("Could not load products: "+error.message);
+    showMessage("Could not load your products: " + error.message);
   }
 }
 
 function renderProducts(){
-  const list=document.getElementById("productList");
-  const empty=document.getElementById("empty");
+  const list = document.getElementById("productList");
+  const empty = document.getElementById("empty");
 
-  list.innerHTML="";
+  list.innerHTML = "";
 
-  if(products.length===0){
-    empty.style.display="block";
-    showMessage("Your product list is ready.");
+  if(products.length === 0){
+    empty.style.display = "block";
+    showMessage("Your product list is ready. No products found.");
     return;
   }
 
-  empty.style.display="none";
+  empty.style.display = "none";
 
   products.forEach(product=>{
-    const card=document.createElement("div");
-    card.className="card";
+    const card = document.createElement("div");
+    card.className = "card";
 
-    const photo=product.image_url
+    const photo = product.image_url
       ? `<img src="${safe(product.image_url)}" alt="Product image">`
       : `<div style="width:105px;height:110px;background:#eee;border-radius:9px;display:grid;place-items:center">No image</div>`;
 
-    card.innerHTML=`
+    card.innerHTML = `
       <div class="product">
         ${photo}
         <div>
@@ -191,6 +214,7 @@ function renderProducts(){
           <span class="status">${safe(statusLabel(product.status))}</span>
         </div>
       </div>
+
       <div class="actions">
         <button class="edit" onclick="openEditor('${safe(product.id)}')">Edit</button>
         <button class="delete" onclick="deleteProduct('${safe(product.id)}')">Delete</button>
@@ -200,75 +224,80 @@ function renderProducts(){
     list.appendChild(card);
   });
 
-  showMessage("You have "+products.length+" product(s).");
+  showMessage("You have " + products.length + " product(s).");
 }
 
 function openEditor(id){
-  editingProduct=products.find(p=>String(p.id)===String(id));
+  editingProduct = products.find(p => String(p.id) === String(id));
+
   if(!editingProduct) return;
 
-  document.getElementById("editName").value=editingProduct.product_name || "";
-  document.getElementById("editDescription").value=editingProduct.description || "";
-  document.getElementById("editCategory").value=editingProduct.category || "";
-  document.getElementById("editPrice").value=editingProduct.price || "";
-  document.getElementById("editLocation").value=editingProduct.location || "";
-  document.getElementById("editImage").value="";
+  document.getElementById("editName").value = editingProduct.product_name || "";
+  document.getElementById("editDescription").value = editingProduct.description || "";
+  document.getElementById("editCategory").value = editingProduct.category || "";
+  document.getElementById("editPrice").value = editingProduct.price || "";
+  document.getElementById("editLocation").value = editingProduct.location || "";
+  document.getElementById("editImage").value = "";
 
-  document.getElementById("editor").style.display="block";
+  document.getElementById("editor").style.display = "block";
   document.getElementById("editor").scrollIntoView({behavior:"smooth"});
 }
 
 function closeEditor(){
-  editingProduct=null;
-  document.getElementById("editor").style.display="none";
+  editingProduct = null;
+  document.getElementById("editor").style.display = "none";
 }
 
 async function saveProduct(){
   if(!editingProduct) return;
 
-  const name=document.getElementById("editName").value.trim();
-  const description=document.getElementById("editDescription").value.trim();
-  const category=document.getElementById("editCategory").value.trim();
-  const price=Number(document.getElementById("editPrice").value);
-  const locationName=document.getElementById("editLocation").value.trim();
-  const imageFile=document.getElementById("editImage").files[0];
-  const button=document.getElementById("saveButton");
+  const name = document.getElementById("editName").value.trim();
+  const description = document.getElementById("editDescription").value.trim();
+  const category = document.getElementById("editCategory").value.trim();
+  const price = Number(document.getElementById("editPrice").value);
+  const locationName = document.getElementById("editLocation").value.trim();
+  const imageFile = document.getElementById("editImage").files[0];
 
-  if(!name || !Number.isFinite(price) || price<=0){
+  const button = document.getElementById("saveButton");
+
+  if(!name || !Number.isFinite(price) || price <= 0){
     alert("Enter a product name and a valid price.");
     return;
   }
 
-  button.disabled=true;
-  button.textContent="Saving...";
+  button.disabled = true;
+  button.textContent = "Saving...";
 
   try{
-    let imageUrl=editingProduct.image_url;
+    let imageUrl = editingProduct.image_url;
 
     if(imageFile){
       if(!imageFile.type.startsWith("image/")){
         throw new Error("Please select an image file.");
       }
-      if(imageFile.size>5*1024*1024){
+
+      if(imageFile.size > 5*1024*1024){
         throw new Error("Image must be smaller than 5MB.");
       }
 
-      const filePath=currentUser.id+"/"+Date.now()+"-"+imageFile.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+      const filePath = currentUser.id + "/" +
+        Date.now() + "-" +
+        imageFile.name.replace(/[^a-zA-Z0-9._-]/g,"_");
 
-      const {error:uploadError}=await db.storage
+      const {error:uploadError} = await db.storage
         .from("product-images")
-        .upload(filePath,imageFile,{upsert:false});
+        .upload(filePath,imageFile);
 
       if(uploadError) throw uploadError;
 
-      const {data:publicData}=db.storage
+      const {data:publicData} = db.storage
         .from("product-images")
         .getPublicUrl(filePath);
 
-      imageUrl=publicData.publicUrl;
+      imageUrl = publicData.publicUrl;
     }
 
-    const {error}=await db.from("products")
+    const {error} = await db.from("products")
       .update({
         product_name:name,
         description:description,
@@ -283,41 +312,47 @@ async function saveProduct(){
 
     if(error) throw error;
 
-    alert("Product updated. It is now awaiting admin approval.");
+    alert("Product updated and sent for admin approval.");
+
     closeEditor();
     await loadProducts();
 
   }catch(error){
-    alert("Could not save changes: "+error.message);
+    alert("Could not save changes: " + error.message);
   }finally{
-    button.disabled=false;
-    button.textContent="Save Changes";
+    button.disabled = false;
+    button.textContent = "Save Changes";
   }
 }
 
 async function deleteProduct(id){
-  const product=products.find(p=>String(p.id)===String(id));
-  if(!product) return;
+  const selected = products.find(p => String(p.id) === String(id));
 
-  if(!confirm("Are you sure you want to delete "+product.product_name+"?")) return;
+  if(!selected) return;
+
+  if(!confirm("Are you sure you want to delete " + selected.product_name + "?")){
+    return;
+  }
 
   try{
-    const {error}=await db.from("products")
+    const {error} = await db.from("products")
       .delete()
       .eq("id",id)
       .eq("business_id",myBusiness.id);
 
     if(error) throw error;
 
-    alert("Product deleted.");
+    alert("Product deleted successfully.");
+
     await loadProducts();
 
   }catch(error){
-    alert("Could not delete product: "+error.message);
+    alert("Could not delete product: " + error.message);
   }
 }
 
 loadProducts();
 </script>
+
 </body>
 </html>
