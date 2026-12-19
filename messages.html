@@ -421,17 +421,8 @@ function unreadMessages(id){
 }
 
 function updateCounts(){
- let unread=0;
- let read=0;
-
- conversations.forEach(c=>{
-  if(unreadMessages(c.id).length)unread++;
-  else read++;
- });
-
- el("allCount").textContent=conversations.length;
- el("unreadCount").textContent=unread;
- el("readCount").textContent=read;
+ // Number counters removed.
+ // Read and unread filtering still works.
 }
 
 function renderConversations(){
