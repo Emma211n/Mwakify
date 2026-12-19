@@ -205,7 +205,7 @@ function chooseCategory(category,element){
   document.getElementById("listingTitle").textContent =
     category === "All" ? "Latest Products" : category + " Products";
 
-  applyFilters();
+  function applyFilters(){
 
   document.getElementById("products").scrollIntoView({
     behavior:"smooth",
