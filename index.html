@@ -232,9 +232,23 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
     }
 
     message.style.color = "#159447";
-    message.textContent = "Login successful! Opening MWAKIFY...";
+message.textContent = "Checking account permissions...";
 
-    window.location.href = "home.html";
+const { data: roleData, error: roleError } = await db
+  .from("user_roles")
+  .select("role")
+  .eq("user_id", data.user.id)
+  .maybeSingle();
+
+if (roleError) {
+  throw roleError;
+}
+
+if (roleData && roleData.role === "owner") {
+  window.location.href = "admin.html";
+} else {
+  window.location.href = "home.html";
+}
 
   } catch (error) {
     message.style.color = "#c0392b";
