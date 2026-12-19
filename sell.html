@@ -401,6 +401,7 @@ async function deleteProduct(id){
 }
 
 
+
 async function loadSubscription(){
   msg("subscriptionStatus","Checking subscription...");
   msg("dashSubscription","Checking subscription...");
@@ -412,12 +413,12 @@ async function loadSubscription(){
       .select("*")
       .eq("user_id",user.id)
       .eq("business_id",business.id)
-      .order("started_at",{ascending:false,nullsFirst:false})
+      .order("starts_at",{ascending:false,nullsFirst:false})
       .limit(1);
 
     if(error) throw error;
 
-    const s=data && data.length ? data[0] : null;
+    const s=data?.[0];
 
     if(!s){
       msg("subscriptionStatus","No subscription found.");
@@ -439,12 +440,12 @@ async function loadSubscription(){
 
     if(approved && days>0){
       msg("subscriptionStatus","Approved and active.");
-      msg("subscriptionDays",days+" days remaining. Expires "+expiry.toLocaleDateString());
+      msg("subscriptionDays",days+" days remaining.");
       msg("dashSubscription","Subscription active");
       msg("dashSubscriptionStatus","Approved - Active");
     } else if(approved){
-      msg("subscriptionStatus","Subscription expired. Please renew.");
-      msg("subscriptionDays","Expired on "+(expiry ? expiry.toLocaleDateString() : "unknown date"));
+      msg("subscriptionStatus","Subscription expired.");
+      msg("subscriptionDays","Please renew your subscription.");
       msg("dashSubscription","Subscription expired");
       msg("dashSubscriptionStatus","Expired");
     } else {
@@ -453,6 +454,18 @@ async function loadSubscription(){
       msg("dashSubscription","Waiting for approval");
       msg("dashSubscriptionStatus","Pending approval");
     }
+
+    document.getElementById("daysLeft").textContent=days;
+
+  } catch(e) {
+    console.error("Subscription check error:",e);
+    msg("subscriptionStatus","Error: "+e.message);
+    msg("dashSubscription","Subscription check failed");
+    msg("dashSubscriptionStatus","Check failed");
+  }
+}
+ 
+    
 
     document.getElementById("daysLeft").textContent=days;
 
