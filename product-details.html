@@ -139,12 +139,17 @@ let savedRecordId = null;
 
 async function loadProduct(){
   try{
-    const {data:auth,error:authError}=await db.auth.getUser();
+    const {data:sessionData,error:sessionError} =
+  await db.auth.getSession();
 
-    if(authError || !auth.user){
-      location.href="index.html";
-      return;
-    }
+if(sessionError) throw sessionError;
+
+if(!sessionData.session){
+  location.href="index.html";
+  return;
+}
+
+currentUser=sessionData.session.user;
 
     currentUser=auth.user;
 
