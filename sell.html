@@ -5,8 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MWAKIFY Seller Centre</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#f3f5f8;color:#172033}
@@ -16,21 +18,27 @@ header{background:#071d3a;color:white;padding:15px}
 .tagline{font-size:10px;letter-spacing:1px}
 nav{display:flex;gap:8px;overflow-x:auto;background:white;padding:12px}
 nav button{border:0;padding:12px;border-radius:8px;color:white;font-weight:bold;white-space:nowrap}
-.nav1{background:#1769aa}.nav2{background:#159447}
-.nav3{background:#d89b17}.nav4{background:#8b55bd}
+.nav1{background:#1769aa}
+.nav2{background:#159447}
+.nav3{background:#d89b17}
+.nav4{background:#8b55bd}
 .nav5{background:#e16b32}
 nav button.active{outline:3px solid #071d3a}
 .container{max-width:900px;margin:auto;padding:15px 15px 90px}
-.tab{display:none}.tab.show{display:block}
+.tab{display:none}
+.tab.show{display:block}
 .card{background:white;padding:17px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px #0000000c}
 .banner{background:linear-gradient(120deg,#071d3a,#174c75);color:white;padding:20px;border-radius:13px;margin-bottom:15px}
 .banner h2{color:white}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:15px}
 .stat{padding:17px;border-radius:11px;color:white}
 .stat strong{display:block;font-size:25px;margin-top:8px}
-.s1{background:#1769aa}.s2{background:#159447}
-.s3{background:#d89b17}.s4{background:#8b55bd}
+.s1{background:#1769aa}
+.s2{background:#159447}
+.s3{background:#d89b17}
+.s4{background:#8b55bd}
 button{cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
 .primary{background:#159447;color:white;border:0;border-radius:8px;padding:12px 16px;font-weight:bold}
 .gold{background:#e2ad32;color:#172033;border:0;border-radius:8px;padding:12px 16px;font-weight:bold}
 .danger{background:#d93636;color:white;border:0;border-radius:8px;padding:10px}
@@ -43,13 +51,16 @@ label{font-weight:bold;font-size:13px}
 .actions button{flex:1}
 .status{font-size:13px;font-weight:bold;color:#159447}
 .message{font-size:13px;overflow-wrap:anywhere}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#071d3a;display:flex;justify-content:space-around;padding:12px 2px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#071d3a;display:flex;justify-content:space-around;padding:12px 2px;z-index:10}
 .bottom a{color:white;text-decoration:none;font-size:12px;text-align:center}
 .bottom span{display:block;font-size:19px}
 .hidden{display:none}
-@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:650px){
+.stats{grid-template-columns:repeat(4,1fr)}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -74,12 +85,14 @@ label{font-weight:bold;font-size:13px}
 <p id="dashSubscription">Checking subscription...</p>
 <button class="gold" onclick="showTab('subscription')">Manage Subscription</button>
 </div>
+
 <div class="stats">
 <div class="stat s1">Total Products<strong id="totalProducts">0</strong></div>
 <div class="stat s2">Active Products<strong id="activeProducts">0</strong></div>
 <div class="stat s3">Pending Approval<strong id="pendingProducts">0</strong></div>
 <div class="stat s4">Days Left<strong id="daysLeft">0</strong></div>
 </div>
+
 <div class="card">
 <h3>My Business Information</h3>
 <p>Business: <b id="dashBusiness">Loading...</b></p>
@@ -88,6 +101,7 @@ label{font-weight:bold;font-size:13px}
 <p>Subscription: <b id="dashSubscriptionStatus">Checking...</b></p>
 <button class="primary" onclick="showTab('business')">Manage Business</button>
 </div>
+
 <div class="card">
 <h3>Manage Your Products</h3>
 <button class="primary" onclick="resetProduct();showTab('add')">+ Add Product</button>
@@ -105,16 +119,22 @@ label{font-weight:bold;font-size:13px}
 
 <section id="subscription" class="tab">
 <h2>Seller Subscription</h2>
+
 <div class="banner">
 <h2>$10 USD / 30 Days</h2>
 <p id="subscriptionStatus">Checking subscription...</p>
 <p id="subscriptionDays"></p>
 </div>
+
 <div class="card">
 <h3>Payment Methods</h3>
-<p>DigiCash</p><p>MoMo</p><p>KCB Bank Transfer</p><p>Ecobank Transfer</p>
+<p>DigiCash</p>
+<p>MoMo</p>
+<p>KCB Bank Transfer</p>
+<p>Ecobank Transfer</p>
 <div class="notice">Your payment will be checked and approved manually by the administrator.</div>
 </div>
+
 <div class="card">
 <label>Payment Method</label>
 <select id="paymentMethod">
@@ -124,11 +144,14 @@ label{font-weight:bold;font-size:13px}
 <option>KCB Bank Transfer</option>
 <option>Ecobank Transfer</option>
 </select>
+
 <label>Payment Reference (optional)</label>
 <input id="paymentReference" placeholder="Payment reference">
+
 <label>Payment Receipt</label>
 <input id="paymentReceipt" type="file" accept="image/*,.pdf">
-<button class="primary" onclick="submitSubscription()">Submit Subscription</button>
+
+<button class="primary" id="subscriptionButton" onclick="submitSubscription()">Submit Subscription</button>
 <p id="subscriptionMessage" class="message"></p>
 </div>
 </section>
@@ -137,31 +160,50 @@ label{font-weight:bold;font-size:13px}
 <h2 id="productHeading">Add a Product</h2>
 <div class="card">
 <div class="notice">Products are submitted for admin approval before appearing publicly.</div>
+
 <label>Product Name</label>
 <input id="productName" placeholder="Product name">
+
 <label>Category</label>
 <select id="productCategory">
 <option value="">Choose category</option>
-<option>Electronics</option><option>Phones and Accessories</option>
-<option>Fashion and Clothing</option><option>Vehicles</option>
-<option>Home and Furniture</option><option>Food and Agriculture</option>
-<option>Property</option><option>Other</option>
+<option>Electronics</option>
+<option>Phones and Accessories</option>
+<option>Fashion and Clothing</option>
+<option>Vehicles</option>
+<option>Home and Furniture</option>
+<option>Food and Agriculture</option>
+<option>Property</option>
+<option>Other</option>
 </select>
+
 <label>Price (SSP)</label>
 <input id="productPrice" type="number" min="0" placeholder="Price">
+
 <label>Description</label>
 <textarea id="productDescription" rows="4" placeholder="Describe your product"></textarea>
+
 <label>Product Location</label>
 <select id="productLocation" onchange="toggleLocation()">
 <option value="">Choose location</option>
-<option>Juba</option><option>Bor</option><option>Torit</option>
-<option>Yei</option><option>Wau</option><option>Malakal</option>
-<option>Aweil</option><option>Rumbek</option><option>Yambio</option>
-<option>Pajok</option><option value="Other">Other location</option>
+<option>Juba</option>
+<option>Bor</option>
+<option>Torit</option>
+<option>Yei</option>
+<option>Wau</option>
+<option>Malakal</option>
+<option>Aweil</option>
+<option>Rumbek</option>
+<option>Yambio</option>
+<option>Pajok</option>
+<option value="Other">Other location</option>
 </select>
+
 <input id="customLocation" class="hidden" placeholder="Write your town or village">
+
 <label>Product Image</label>
 <input id="productImage" type="file" accept="image/*">
+
 <button id="productButton" class="primary" onclick="submitProduct()">Submit Product</button>
 <button class="gold" onclick="resetProduct()">Cancel</button>
 <p id="productMessage" class="message"></p>
@@ -171,20 +213,29 @@ label{font-weight:bold;font-size:13px}
 <section id="business" class="tab">
 <h2>Business Profile</h2>
 <div class="card">
+
 <label>Business Name</label>
 <input id="businessName" placeholder="Business name">
+
 <label>Business Category</label>
 <select id="businessCategory">
 <option value="">Choose category</option>
-<option>Fashion and Clothing</option><option>Electronics</option>
-<option>General Merchandise</option><option>Food and Agriculture</option>
-<option>Vehicles</option><option>Home and Furniture</option>
-<option>Services</option><option>Other</option>
+<option>Fashion and Clothing</option>
+<option>Electronics</option>
+<option>General Merchandise</option>
+<option>Food and Agriculture</option>
+<option>Vehicles</option>
+<option>Home and Furniture</option>
+<option>Services</option>
+<option>Other</option>
 </select>
+
 <label>Business Description</label>
 <textarea id="businessDescription" rows="4" placeholder="Describe your business"></textarea>
+
 <label>Business Phone</label>
 <input id="businessPhone" placeholder="+211...">
+
 <button class="primary" onclick="saveBusiness()">Save Business Profile</button>
 <p id="businessMessage" class="message"></p>
 </div>
@@ -201,213 +252,344 @@ label{font-weight:bold;font-size:13px}
 </div>
 
 <script>
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let user=null,business=null,products=[],editingId=null;
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
-function msg(id,text){document.getElementById(id).textContent=text}
+let user=null;
+let business=null;
+let products=[];
+let editingId=null;
+
+function msg(id,text){
+  const element=document.getElementById(id);
+  if(element) element.textContent=text;
+}
+
 function showTab(id,btn){
- document.querySelectorAll(".tab").forEach(x=>x.classList.remove("show"));
- document.getElementById(id).classList.add("show");
- document.querySelectorAll(".seller-nav button,nav button").forEach(x=>x.classList.remove("active"));
- if(btn)btn.classList.add("active");
- window.scrollTo(0,0);
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("show"));
+  document.getElementById(id).classList.add("show");
+  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+  if(btn)btn.classList.add("active");
+  window.scrollTo(0,0);
 }
+
 function toggleLocation(){
- const other=document.getElementById("productLocation").value==="Other";
- document.getElementById("customLocation").classList.toggle("hidden",!other);
+  const other=document.getElementById("productLocation").value==="Other";
+  document.getElementById("customLocation").classList.toggle("hidden",!other);
 }
+
 function locationValue(){
- return document.getElementById("productLocation").value==="Other"
- ? document.getElementById("customLocation").value.trim()
- : document.getElementById("productLocation").value;
+  return document.getElementById("productLocation").value==="Other"
+    ? document.getElementById("customLocation").value.trim()
+    : document.getElementById("productLocation").value;
 }
 
 async function start(){
- try{
-  if(!window.SUPABASE_URL||!window.SUPABASE_ANON_KEY)
-   throw new Error("Supabase configuration was not found in config.js.");
-  const {data,error}=await db.auth.getUser();
-  if(error)throw error;
-  if(!data.user){
-   alert("Please log in first.");
-   location.href="index.html";
-   return;
+  try{
+    if(!window.supabase || !SUPABASE_URL || !SUPABASE_ANON_KEY){
+      throw new Error("Supabase configuration is missing. Check config.js.");
+    }
+
+    const {data,error}=await db.auth.getUser();
+    if(error)throw error;
+
+    if(!data.user){
+      alert("Please log in first.");
+      location.href="index.html";
+      return;
+    }
+
+    user=data.user;
+
+    await loadBusiness();
+
+    if(business){
+      await loadProducts();
+      await loadSubscription();
+    }else{
+      msg("dashBusiness","No business profile yet");
+      msg("productList","Please create your business profile first.");
+      msg("businessStatus","Not registered");
+      msg("subscriptionStatus","Create your business profile first.");
+      msg("dashSubscription","No business profile");
+      msg("dashSubscriptionStatus","Not registered");
+    }
+
+  }catch(e){
+    console.error("Seller Centre startup error:",e);
+    alert("Seller Centre error: "+e.message);
   }
-  user=data.user;
-  await loadBusiness();
-  if(business){
-   await loadProducts();
-   await loadSubscription();
-  }else{
-   msg("dashBusiness","No business profile yet");
-   msg("productList","Please create your business profile first.");
-   msg("businessStatus","Not registered");
-  }
- }catch(e){
-  alert("Seller Centre error: "+e.message);
- }
 }
 
 async function loadBusiness(){
- const {data,error}=await db.from("businesses").select("*")
- .eq("owner_id",user.id).maybeSingle();
- if(error)throw error;
- business=data;
- if(!business)return;
- document.getElementById("businessName").value=business.business_name||"";
- document.getElementById("businessCategory").value=business.category||"";
- document.getElementById("businessDescription").value=business.description||"";
- document.getElementById("businessPhone").value=business.phone||"";
- msg("dashBusiness",business.business_name||"");
- msg("dashPhone",business.phone||"Not added");
- msg("businessStatus",business.status||"Pending");
+  const {data,error}=await db
+    .from("businesses")
+    .select("*")
+    .eq("owner_id",user.id)
+    .maybeSingle();
+
+  if(error)throw error;
+
+  business=data;
+
+  if(!business)return;
+
+  document.getElementById("businessName").value=business.business_name||"";
+  document.getElementById("businessCategory").value=business.category||"";
+  document.getElementById("businessDescription").value=business.description||"";
+  document.getElementById("businessPhone").value=business.phone||"";
+
+  msg("dashBusiness",business.business_name||"");
+  msg("dashPhone",business.phone||"Not added");
+  msg("businessStatus",business.status||"Pending");
 }
 
 async function saveBusiness(){
- if(!user)return msg("businessMessage","Please log in first.");
- const values={
-  owner_id:user.id,
-  business_name:document.getElementById("businessName").value.trim(),
-  category:document.getElementById("businessCategory").value,
-  description:document.getElementById("businessDescription").value.trim(),
-  phone:document.getElementById("businessPhone").value.trim(),
-  country:"South Sudan"
- };
- if(!values.business_name||!values.category)
-  return msg("businessMessage","Enter your business name and category.");
- try{
-  let result;
-  if(business){
-   result=await db.from("businesses").update(values)
-    .eq("id",business.id).select().single();
-  }else{
-   result=await db.from("businesses")
-    .insert({...values,status:"pending"}).select().single();
+  if(!user)return msg("businessMessage","Please log in first.");
+
+  const values={
+    owner_id:user.id,
+    business_name:document.getElementById("businessName").value.trim(),
+    category:document.getElementById("businessCategory").value,
+    description:document.getElementById("businessDescription").value.trim(),
+    phone:document.getElementById("businessPhone").value.trim(),
+    country:"South Sudan"
+  };
+
+  if(!values.business_name||!values.category){
+    return msg("businessMessage","Enter your business name and category.");
   }
-  if(result.error)throw result.error;
-  business=result.data;
-  msg("businessMessage","Business profile saved successfully.");
-  await loadBusiness();
- }catch(e){msg("businessMessage","Error: "+e.message)}
+
+  try{
+    let result;
+
+    if(business){
+      result=await db.from("businesses")
+        .update(values)
+        .eq("id",business.id)
+        .select()
+        .single();
+    }else{
+      result=await db.from("businesses")
+        .insert({...values,status:"pending"})
+        .select()
+        .single();
+    }
+
+    if(result.error)throw result.error;
+
+    business=result.data;
+    msg("businessMessage","Business profile saved successfully.");
+    await loadBusiness();
+
+  }catch(e){
+    msg("businessMessage","Error: "+e.message);
+  }
 }
 
 async function loadProducts(){
- const {data,error}=await db.from("products").select("*")
- .eq("business_id",business.id).order("created_at",{ascending:false});
- if(error)throw error;
- products=data||[];
- document.getElementById("totalProducts").textContent=products.length;
- document.getElementById("activeProducts").textContent=
- products.filter(p=>["active","approved"].includes(String(p.status).toLowerCase())).length;
- document.getElementById("pendingProducts").textContent=
- products.filter(p=>String(p.status).toLowerCase()==="pending").length;
- const list=document.getElementById("productList");
- list.innerHTML="";
- if(!products.length){list.textContent="No products added yet.";return}
- products.forEach(p=>{
-  const item=document.createElement("div");item.className="product";
-  if(p.image_url){
-   const img=document.createElement("img");img.src=p.image_url;img.alt=p.product_name||"Product";item.append(img);
+  const {data,error}=await db
+    .from("products")
+    .select("*")
+    .eq("business_id",business.id)
+    .order("created_at",{ascending:false});
+
+  if(error)throw error;
+
+  products=data||[];
+
+  document.getElementById("totalProducts").textContent=products.length;
+
+  document.getElementById("activeProducts").textContent=
+    products.filter(p=>["active","approved"].includes(String(p.status).toLowerCase())).length;
+
+  document.getElementById("pendingProducts").textContent=
+    products.filter(p=>String(p.status).toLowerCase()==="pending").length;
+
+  const list=document.getElementById("productList");
+  list.innerHTML="";
+
+  if(!products.length){
+    list.textContent="No products added yet.";
+    return;
   }
-  const title=document.createElement("h3");title.textContent=p.product_name||"Unnamed product";
-  const price=document.createElement("p");price.textContent="SSP "+p.price;
-  const loc=document.createElement("p");loc.textContent="Location: "+(p.location||"Not specified");
-  const status=document.createElement("p");status.className="status";status.textContent="Status: "+(p.status||"Unknown");
-  const actions=document.createElement("div");actions.className="actions";
-  const edit=document.createElement("button");edit.className="primary";edit.textContent="Edit";edit.onclick=()=>editProduct(p.id);
-  const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=()=>deleteProduct(p.id);
-  actions.append(edit,del);item.append(title,price,loc,status,actions);list.append(item);
- });
+
+  products.forEach(p=>{
+    const item=document.createElement("div");
+    item.className="product";
+
+    if(p.image_url){
+      const img=document.createElement("img");
+      img.src=p.image_url;
+      img.alt=p.product_name||"Product";
+      item.append(img);
+    }
+
+    const title=document.createElement("h3");
+    title.textContent=p.product_name||"Unnamed product";
+
+    const price=document.createElement("p");
+    price.textContent="SSP "+p.price;
+
+    const loc=document.createElement("p");
+    loc.textContent="Location: "+(p.location||"Not specified");
+
+    const status=document.createElement("p");
+    status.className="status";
+    status.textContent="Status: "+(p.status||"Unknown");
+
+    const actions=document.createElement("div");
+    actions.className="actions";
+
+    const edit=document.createElement("button");
+    edit.className="primary";
+    edit.textContent="Edit";
+    edit.onclick=()=>editProduct(p.id);
+
+    const del=document.createElement("button");
+    del.className="danger";
+    del.textContent="Delete";
+    del.onclick=()=>deleteProduct(p.id);
+
+    actions.append(edit,del);
+    item.append(title,price,loc,status,actions);
+    list.append(item);
+  });
 }
 
 async function submitProduct(){
- if(!business)return msg("productMessage","Please save your business profile first.");
- const name=document.getElementById("productName").value.trim();
- const category=document.getElementById("productCategory").value;
- const price=Number(document.getElementById("productPrice").value);
- const description=document.getElementById("productDescription").value.trim();
- const locationName=locationValue();
- if(!name||!category||!price||!description||!locationName)
-  return msg("productMessage","Please complete all product details.");
- const button=document.getElementById("productButton");
- button.disabled=true;button.textContent="Saving...";
- try{
-  let imageUrl="";
-  if(editingId){
-   const old=products.find(p=>p.id===editingId);
-   imageUrl=old?.image_url||"";
+  if(!business)return msg("productMessage","Please save your business profile first.");
+
+  const name=document.getElementById("productName").value.trim();
+  const category=document.getElementById("productCategory").value;
+  const price=Number(document.getElementById("productPrice").value);
+  const description=document.getElementById("productDescription").value.trim();
+  const locationName=locationValue();
+
+  if(!name||!category||!price||!description||!locationName){
+    return msg("productMessage","Please complete all product details.");
   }
-  const file=document.getElementById("productImage").files[0];
-  if(file){
-   const path=user.id+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-   const {error}=await db.storage.from("product-images").upload(path,file);
-   if(error)throw error;
-   imageUrl=db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+
+  const button=document.getElementById("productButton");
+  button.disabled=true;
+  button.textContent="Saving...";
+
+  try{
+    let imageUrl="";
+
+    if(editingId){
+      const old=products.find(p=>p.id===editingId);
+      imageUrl=old?.image_url||"";
+    }
+
+    const file=document.getElementById("productImage").files[0];
+
+    if(file){
+      const path=user.id+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+
+      const {error}=await db.storage.from("product-images").upload(path,file);
+      if(error)throw error;
+
+      imageUrl=db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+    }
+
+    const values={
+      business_id:business.id,
+      product_name:name,
+      category,
+      price,
+      description,
+      location:locationName,
+      image_url:imageUrl
+    };
+
+    let result;
+
+    if(editingId){
+      result=await db.from("products")
+        .update(values)
+        .eq("id",editingId)
+        .eq("business_id",business.id);
+    }else{
+      result=await db.from("products")
+        .insert({...values,status:"pending"});
+    }
+
+    if(result.error)throw result.error;
+
+    msg("productMessage",editingId?"Product updated.":"Product submitted for admin approval.");
+
+    resetProduct();
+    await loadProducts();
+    showTab("products");
+
+  }catch(e){
+    msg("productMessage","Error: "+e.message);
+  }finally{
+    button.disabled=false;
+    button.textContent="Submit Product";
   }
-  const values={business_id:business.id,product_name:name,category,
-   price,description,location:locationName,image_url:imageUrl};
-  let result;
-  if(editingId){
-   result=await db.from("products").update(values)
-    .eq("id",editingId).eq("business_id",business.id);
-  }else{
-   result=await db.from("products").insert({...values,status:"pending"});
-  }
-  if(result.error)throw result.error;
-  msg("productMessage",editingId?"Product updated.":"Product submitted for admin approval.");
-  resetProduct();
-  await loadProducts();
-  showTab("products");
- }catch(e){msg("productMessage","Error: "+e.message)}
- finally{button.disabled=false;button.textContent="Submit Product"}
 }
 
 function editProduct(id){
- const p=products.find(x=>x.id===id);if(!p)return;
- editingId=id;
- document.getElementById("productName").value=p.product_name||"";
- document.getElementById("productCategory").value=p.category||"";
- document.getElementById("productPrice").value=p.price||"";
- document.getElementById("productDescription").value=p.description||"";
- const options=Array.from(document.getElementById("productLocation").options).map(o=>o.value);
- if(options.includes(p.location)){
-  document.getElementById("productLocation").value=p.location;
-  document.getElementById("customLocation").classList.add("hidden");
- }else{
-  document.getElementById("productLocation").value="Other";
-  document.getElementById("customLocation").value=p.location||"";
-  document.getElementById("customLocation").classList.remove("hidden");
- }
- document.getElementById("productHeading").textContent="Edit Product";
- document.getElementById("productButton").textContent="Save Changes";
- showTab("add");
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+
+  editingId=id;
+
+  document.getElementById("productName").value=p.product_name||"";
+  document.getElementById("productCategory").value=p.category||"";
+  document.getElementById("productPrice").value=p.price||"";
+  document.getElementById("productDescription").value=p.description||"";
+
+  const options=Array.from(document.getElementById("productLocation").options).map(o=>o.value);
+
+  if(options.includes(p.location)){
+    document.getElementById("productLocation").value=p.location;
+    document.getElementById("customLocation").classList.add("hidden");
+  }else{
+    document.getElementById("productLocation").value="Other";
+    document.getElementById("customLocation").value=p.location||"";
+    document.getElementById("customLocation").classList.remove("hidden");
+  }
+
+  document.getElementById("productHeading").textContent="Edit Product";
+  document.getElementById("productButton").textContent="Save Changes";
+
+  showTab("add");
 }
+
 function resetProduct(){
- editingId=null;
- ["productName","productPrice","productDescription","productImage","customLocation"].forEach(id=>document.getElementById(id).value="");
- document.getElementById("productCategory").value="";
- document.getElementById("productLocation").value="";
- document.getElementById("customLocation").classList.add("hidden");
- document.getElementById("productHeading").textContent="Add a Product";
- document.getElementById("productButton").textContent="Submit Product";
+  editingId=null;
+
+  ["productName","productPrice","productDescription","productImage","customLocation"]
+    .forEach(id=>document.getElementById(id).value="");
+
+  document.getElementById("productCategory").value="";
+  document.getElementById("productLocation").value="";
+  document.getElementById("customLocation").classList.add("hidden");
+  document.getElementById("productHeading").textContent="Add a Product";
+  document.getElementById("productButton").textContent="Submit Product";
 }
 
 async function deleteProduct(id){
- if(!confirm("Delete this product?"))return;
- const {error}=await db.from("products").delete()
- .eq("id",id).eq("business_id",business.id);
- if(error)return alert("Delete failed: "+error.message);
- await loadProducts();
+  if(!confirm("Delete this product?"))return;
+
+  const {error}=await db.from("products")
+    .delete()
+    .eq("id",id)
+    .eq("business_id",business.id);
+
+  if(error)return alert("Delete failed: "+error.message);
+
+  await loadProducts();
 }
-
-
 
 async function loadSubscription(){
   msg("subscriptionStatus","Checking subscription...");
   msg("dashSubscription","Checking subscription...");
   msg("dashSubscriptionStatus","Checking subscription...");
 
-  try {
+  try{
     const {data,error}=await db
       .from("business_subscriptions")
       .select("*")
@@ -416,7 +598,7 @@ async function loadSubscription(){
       .order("starts_at",{ascending:false,nullsFirst:false})
       .limit(1);
 
-    if(error) throw error;
+    if(error)throw error;
 
     const s=data?.[0];
 
@@ -432,96 +614,120 @@ async function loadSubscription(){
     const approved=["approve","approved","active"]
       .includes(String(s.status).trim().toLowerCase());
 
-    const expiry=s.expires_at ? new Date(s.expires_at) : null;
+    const expiry=s.expires_at?new Date(s.expires_at):null;
 
-    const days=approved && expiry && !isNaN(expiry.getTime())
-      ? Math.max(0,Math.ceil((expiry.getTime()-Date.now())/86400000))
-      : 0;
+    const days=approved&&expiry&&!isNaN(expiry.getTime())
+      ?Math.max(0,Math.ceil((expiry.getTime()-Date.now())/86400000))
+      :0;
 
-    if(approved && days>0){
-      msg("subscriptionStatus","Approved and active.");
-      msg("subscriptionDays",days+" days remaining.");
-      msg("dashSubscription","Subscription active");
-      msg("dashSubscriptionStatus","Approved - Active");
-    } else if(approved){
-      msg("subscriptionStatus","Subscription expired.");
-      msg("subscriptionDays","Please renew your subscription.");
-      msg("dashSubscription","Subscription expired");
-      msg("dashSubscriptionStatus","Expired");
-    } else {
-      msg("subscriptionStatus","Waiting for admin approval.");
-      msg("subscriptionDays","");
-      msg("dashSubscription","Waiting for approval");
-      msg("dashSubscriptionStatus","Pending approval");
-    }
+    if(approved&&days>0){
 
-    document.getElementById("daysLeft").textContent=days;
+msg("subscriptionStatus", "Approved and active.");
 
-  } catch(e) {
-    console.error("Subscription check error:",e);
-    msg("subscriptionStatus","Error: "+e.message);
-    msg("dashSubscription","Subscription check failed");
-    msg("dashSubscriptionStatus","Check failed");
-  }
+msg("subscriptionDays", days+" days remaining. Expires "+expiry.toLocaleDateString());
+
+msg("dashSubscription", "Subscription active");
+
+msg("dashSubscriptionStatus", "Approved Active");
+
+}else if(approved) {
+
+msg("subscriptionStatus", "Subscription expired.");
+
+msg("subscriptionDays", "Please renew your subscription.");
+
+msg("dashSubscription", "Subscription expired");
+
+msg("dashSubscriptionStatus", "Expired"); }else{
+
+msg("subscriptionStatus", "Waiting for admin approval.");
+
+msg("subscriptionDays", "");
+
+msg("dashSubscription", "Waiting for approval");
+
+msg("dashSubscriptionStatus", "Pending approval"); }
+
+document.getElementById("daysLeft").textContent=d ays;
+
+}catch(e){
+
+console.error("Subscription check error:",e);
+
+msg("subscriptionStatus", "Subscription error: "+e.message);
+
+msg("dashSubscription", "Subscription check failed"); } msg("dashSubscriptionStatus", "Check failed");
+
 }
- 
-    
+ async function submitSubscription(){
 
-    document.getElementById("daysLeft").textContent=days;
+if(!business) return
 
-  } catch(e) {
-    msg("subscriptionStatus","Subscription error: "+e.message);
-    msg("dashSubscription","Subscription check failed");
-    msg("dashSubscriptionStatus","Check failed");
-  }
+msg("subscriptionMessage", "Please create your business profile first.");
+
+const
+
+method=document.getElementById("paymentMethod").v alue;
+
+const
+
+les[0]; file=document.getElementById("paymentReceipt").fi
+
+if(!method ||!file){
+
+return msg("subscriptionMessage", "Choose a payment method and upload your receipt."); }
+
+const
+
+button=document.getElementById("subscriptionButto n");
+
+button.disabled=true;
+
+msg("subscriptionMessage", "Uploading receipt...");
+
+try{
+
+const path=user.id+"/"+Date.now() +"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+
+const {error: uploadError}=await db.storage
+
+.from("payment-receipts")
+
+.upload(path, file);
+
+if(uploadError) throw uploadError;
+
+const {error}=await
+
+db.from("business_subscriptions").insert({
+
+user_id: user.id, business_id: business.id, receipt: path, status: "pending"
+
+});
+ if(error) throw error;
+
+msg("subscriptionMessage", "Receipt submitted. Waiting for admin approval.");
+
+document.getElementById("paymentReceipt").value=" ";
+
+await loadSubscription();
+
+}catch(e){
+
+msg("subscriptionMessage", "Submission failed: "+e.message);
+
+}finally{
+
+button.disabled=false;
+
 }
- 
- const approved=["approve","approved","active"].includes(String(s.status).toLowerCase());
- const expiry=s.expires_at?new Date(s.expires_at):null;
- const days=approved&&expiry&&!isNaN(expiry)?Math.max(0,Math.ceil((expiry-Date.now())/86400000)):0;
- if(approved&&days>0){
-  msg("subscriptionStatus","Approved and active.");
-  msg("subscriptionDays",days+" days remaining.");
-  msg("dashSubscription","Subscription active");
-  msg("dashSubscriptionStatus","Active");
- }else if(approved){
-  msg("subscriptionStatus","Your subscription has expired.");
-  msg("subscriptionDays","Please renew your subscription.");
-  msg("dashSubscription","Subscription expired");
-  msg("dashSubscriptionStatus","Expired");
- }else{
-  msg("subscriptionStatus","Payment waiting for admin approval.");
-  msg("subscriptionDays","");
-  msg("dashSubscription","Waiting for approval");
-  msg("dashSubscriptionStatus","Pending approval");
- }
- document.getElementById("daysLeft").textContent=days;
-}
 
-async function submitSubscription(){
- if(!business)return msg("subscriptionMessage","Please create your business profile first.");
- const method=document.getElementById("paymentMethod").value;
- const file=document.getElementById("paymentReceipt").files[0];
- if(!method||!file)return msg("subscriptionMessage","Choose a payment method and upload your receipt.");
- msg("subscriptionMessage","Uploading receipt...");
- try{
-  const path=user.id+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const {error:uploadError}=await db.storage.from("payment-receipts").upload(path,file);
-  if(uploadError)throw uploadError;
-  const {error}=await db.from("business_subscriptions").insert({
-   user_id:user.id,
-   business_id:business.id,
-   receipt:path,
-   status:"pending"
-  });
-  if(error)throw error;
-  msg("subscriptionMessage","Receipt submitted. Waiting for admin approval.");
-  document.getElementById("paymentReceipt").value="";
-  await loadSubscription();
- }catch(e){msg("subscriptionMessage","Submission failed: "+e.message)}
 }
 
 start();
+
 </script>
+
 </body>
+
 </html>
