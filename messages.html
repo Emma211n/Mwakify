@@ -546,6 +546,8 @@ function renderChat(){
 function closeChat(){
  currentConversation=null;
  el("chatPanel").style.display="none";
+ el("conversationList").style.display="block";
+ document.querySelector(".tabs").style.display="flex";
 }
 
 async function sendReply(){
