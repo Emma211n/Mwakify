@@ -1,243 +1,62 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MWAKIFY Seller Centre</title>
+<title>MWAKIFY - Seller Centre</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f5f8;
-  color: #172033;
-}
-
-header {
-  background: #071d3a;
-  color: white;
-  padding: 15px;
-  text-align: center;
-}
-
-.logo {
-  color: #21b45b;
-  font-size: 29px;
-  font-weight: 900;
-  letter-spacing: 1px;
-}
-
-.tagline {
-  color: #e5bd54;
-  font-size: 10px;
-  letter-spacing: 1px;
-  margin-top: 4px;
-}
-
-.seller-nav {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 12px;
-  background: white;
-  white-space: nowrap;
-}
-
-.seller-nav button {
-  border: 0;
-  padding: 12px 15px;
-  border-radius: 8px;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.nav-dashboard { background: #1769aa; }
-.nav-products { background: #159447; }
-.nav-subscription { background: #d89b17; }
-.nav-add { background: #8b55bd; }
-.nav-business { background: #e16b32; }
-
-.seller-nav button.active {
-  outline: 3px solid #071d3a;
-  outline-offset: 2px;
-}
-
-.container {
-  padding: 15px;
-  max-width: 900px;
-  margin: auto;
-  padding-bottom: 90px;
-}
-
-.tab {
-  display: none;
-}
-
-.tab.show {
-  display: block;
-}
-
-h2 {
-  color: #071d3a;
-  margin-top: 8px;
-}
-
-.card {
-  background: white;
-  padding: 17px;
-  border-radius: 12px;
-  margin-bottom: 15px;
-  box-shadow: 0 2px 8px #0000000c;
-}
-
-.subscription-banner {
-  background: linear-gradient(120deg, #071d3a, #174c75);
-  color: white;
-  border-radius: 13px;
-  padding: 20px;
-  margin-bottom: 15px;
-}
-
-.subscription-banner h2 {
-  color: white;
-  margin: 0 0 8px;
-}
-
-.subscription-banner p {
-  line-height: 1.5;
-  font-size: 14px;
-}
-
-.primary-btn {
-  background: #159447;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  padding: 12px 17px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.gold-btn {
-  background: #e2ad32;
-  color: #172033;
-  border: 0;
-  border-radius: 8px;
-  padding: 12px 17px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-bottom: 15px;
-}
-
-.stat {
-  padding: 17px;
-  border-radius: 11px;
-  color: white;
-}
-
-.stat strong {
-  display: block;
-  font-size: 25px;
-  margin-top: 8px;
-}
-
-.stat-one { background: #1769aa; }
-.stat-two { background: #159447; }
-.stat-three { background: #d89b17; }
-.stat-four { background: #8b55bd; }
-
-input, textarea, select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #d6dce5;
-  border-radius: 7px;
-  margin: 7px 0 13px;
-  font-size: 15px;
-  background: white;
-}
-
-label {
-  font-weight: bold;
-  font-size: 13px;
-}
-
-.product-item {
-  border: 1px solid #e2e6ec;
-  border-radius: 10px;
-  padding: 12px;
-  margin: 10px 0;
-}
-
-.product-item img {
-  width: 100%;
-  max-height: 180px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.status {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 5px;
-  background: #fff0c7;
-  color: #805b00;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: space-around;
-  background: #071d3a;
-  padding: 12px 3px;
-  z-index: 10;
-}
-
-.bottom-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 12px;
-  text-align: center;
-}
-
-.bottom-nav a span {
-  display: block;
-  font-size: 19px;
-  margin-bottom: 3px;
-}
-
-.notice {
-  background: #fff5d9;
-  border-left: 4px solid #d89b17;
-  padding: 12px;
-  border-radius: 6px;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-@media (min-width: 650px) {
-  .stats {
-    grid-template-columns: repeat(4, 1fr);
-  }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f5f7;color:#222}
+header{background:#071d3b;color:white;padding:15px}
+.brand{font-size:25px;font-weight:bold;color:#21a45b}
+.brand span{color:#f4c542}
+.slogan{font-size:11px;letter-spacing:1px;margin-top:4px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#fff}
+nav a{background:#09294d;color:white;text-decoration:none;
+padding:11px 14px;border-radius:7px;font-size:13px;white-space:nowrap}
+nav a.active{background:#159447}
+.container{max-width:1100px;margin:auto;padding:15px}
+h2{font-size:21px;margin:15px 0}
+h3{font-size:17px;margin-bottom:12px}
+.card{background:white;padding:16px;border-radius:10px;
+margin-bottom:15px;box-shadow:0 2px 8px #0000000d}
+.subscription{background:#082b50;color:white;border-radius:12px;
+padding:20px;margin-bottom:15px}
+.subscription strong{color:#f4c542;font-size:25px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{padding:16px;border-radius:10px;color:white}
+.stat h3{font-size:25px;margin:5px 0}
+.green{background:#159447}
+.blue{background:#1769aa}
+.orange{background:#e58b22}
+.purple{background:#7651a8}
+button{border:0;padding:12px 16px;border-radius:7px;
+background:#159447;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#09294d}
+button.danger{background:#d93636}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;
+border:1px solid #ccc;border-radius:7px;font-size:15px}
+label{font-weight:bold;font-size:13px}
+.product{display:flex;gap:12px;border-bottom:1px solid #eee;
+padding:12px 0;align-items:center}
+.product img{width:85px;height:85px;object-fit:cover;border-radius:8px}
+.product-info{flex:1;min-width:0}
+.status{font-size:12px;font-weight:bold;color:#159447}
+.section{display:none}
+.section.active{display:block}
+.small{font-size:13px;color:#666}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;
+background:white;display:flex;justify-content:space-around;
+padding:12px 3px;border-top:1px solid #ddd}
+.bottom-nav a{color:#09294d;text-decoration:none;font-size:12px}
+main{padding-bottom:75px}
+.hidden{display:none}
+@media(min-width:700px){
+.stats{grid-template-columns:repeat(4,1fr)}
 }
 </style>
 </head>
@@ -245,231 +64,251 @@ label {
 <body>
 
 <header>
-  <div class="logo">MWAKIFY</div>
-  <div class="tagline">YOUR NAME. YOUR BRAND. YOUR BUSINESS.</div>
+  <div class="brand">M<span>WAKIFY</span></div>
+  <div class="slogan">YOUR NAME. YOUR BRAND. YOUR BUSINESS.</div>
 </header>
 
-<nav class="seller-nav">
-  <button class="nav-dashboard active" onclick="showTab('dashboard', this)">Dashboard</button>
-  <button class="nav-products" onclick="showTab('products', this)">My Products</button>
-  <button class="nav-subscription" onclick="showTab('subscription', this)">Subscription</button>
-  <button class="nav-add" onclick="showTab('add', this)">Add Products</button>
-  <button class="nav-business" onclick="showTab('business', this)">Business Profile</button>
+<nav>
+  <a href="#" class="active" onclick="showSection('dashboard',this)">Dashboard</a>
+  <a href="#" onclick="showSection('products',this)">My Products</a>
+  <a href="#" onclick="showSection('subscription',this)">Subscription</a>
+  <a href="#" onclick="showSection('addProduct',this)">Add Products</a>
+  <a href="#" onclick="showSection('business',this)">Business Profile</a>
 </nav>
 
 <main class="container">
 
-  <!-- DASHBOARD -->
-  <section id="dashboard" class="tab show">
-    <div class="subscription-banner">
-      <h2>Grow Your Business with MWAKIFY</h2>
-      <p>Subscribe for only <strong>$10 USD for 30 days</strong> and get access to your seller tools.</p>
-      <p>Showcase your products, reach customers and grow your business across South Sudan.</p>
-      <button class="gold-btn" onclick="showTab('subscription')">Subscribe Now</button>
+<!-- DASHBOARD -->
+<section id="dashboard" class="section active">
+
+  <div class="subscription">
+    <p>Seller subscription</p>
+    <strong>$10 USD</strong>
+    <p>30 days of selling on MWAKIFY</p>
+    <p id="dashboardSubscription">Checking subscription...</p>
+    <button onclick="showSection('subscription')">Manage Subscription</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat green">
+      <p>Total Products</p>
+      <h3 id="totalProducts">0</h3>
     </div>
-
-    <div class="stats">
-      <div class="stat stat-one">
-        Total Products
-        <strong id="totalProducts">0</strong>
-      </div>
-      <div class="stat stat-two">
-        Active Products
-        <strong id="activeProducts">0</strong>
-      </div>
-      <div class="stat stat-three">
-        Pending Approval
-        <strong id="pendingProducts">0</strong>
-      </div>
-      <div class="stat stat-four">
-        Business Status
-        <strong id="businessStatus">Loading</strong>
-      </div>
+    <div class="stat blue">
+      <p>Approved</p>
+      <h3 id="approvedProducts">0</h3>
     </div>
-
-    <div class="card">
-      <h2>My Business Information</h2>
-      <p><strong>Business:</strong> <span id="dashBusiness">Loading...</span></p>
-      <p><strong>Phone:</strong> <span id="dashPhone">Loading...</span></p>
-      <p><strong>Country:</strong> South Sudan</p>
-      <p><strong>Subscription:</strong> <span id="dashSubscription">Checking...</span></p>
-      <button class="primary-btn" onclick="showTab('business')">Manage Business</button>
+    <div class="stat orange">
+      <p>Pending</p>
+      <h3 id="pendingProducts">0</h3>
     </div>
-
-    <div class="card">
-      <h2>Manage Your Products</h2>
-      <p>Add products and manage your existing listings here.</p>
-      <button class="primary-btn" onclick="showTab('add')">+ Add Product</button>
-      <button class="gold-btn" onclick="showTab('products')">View Products</button>
+    <div class="stat purple">
+      <p>Days Left</p>
+      <h3 id="daysLeft">0</h3>
     </div>
-  </section>
+  </div>
 
-  <!-- PRODUCTS -->
-  <section id="products" class="tab">
-    <h2>My Products</h2>
-    <div class="card">
-      <p>Products belonging to your business will appear here.</p>
-      <div id="productList">Loading products...</div>
-      <button class="primary-btn" onclick="showTab('add')">+ Add Product</button>
-    </div>
-  </section>
+  <div class="card">
+    <h3>My Business</h3>
+    <p id="dashboardBusiness">Loading business information...</p>
+  </div>
 
-  <!-- SUBSCRIPTION -->
-  <section id="subscription" class="tab">
-    <h2>Seller Subscription</h2>
+  <div class="card">
+    <h3>Quick Actions</h3>
+    <button onclick="showSection('addProduct')">+ Add Product</button>
+    <button class="secondary" onclick="showSection('products')">My Products</button>
+  </div>
 
-    <div class="subscription-banner">
-      <h2>$10 USD / 30 Days</h2>
-      <p>Activate your seller subscription to access product listing tools.</p>
-    </div>
+</section>
 
-    <div class="card">
-      <h3>Subscription Benefits</h3>
-      <ul>
-        <li>List your products on MWAKIFY.</li>
-        <li>Display your products to customers.</li>
-        <li>Show your business contact information.</li>
-        <li>Manage and update your product listings.</li>
-        <li>Reach more customers across South Sudan.</li>
-      </ul>
-      <div class="notice">
-        Your subscription is checked and approved manually. Uploading a payment receipt does not activate your subscription immediately.
-      </div>
-    </div>
+<!-- MY PRODUCTS -->
+<section id="products" class="section">
+  <h2>My Products</h2>
+  <div class="card">
+    <p class="small">Your products and their approval status will appear here.</p>
+    <div id="productList">Loading your products...</div>
+  </div>
+  <button onclick="showSection('addProduct')">+ Add New Product</button>
+</section>
 
-    <div class="card">
-      <h3>Apply for Subscription</h3>
+<!-- SUBSCRIPTION -->
+<section id="subscription" class="section">
+  <h2>Seller Subscription</h2>
 
-      <label>Payment Method</label>
-      <select id="paymentMethod">
-        <option value="">Choose payment method</option>
-        <option>DigiCash</option>
-        <option>MoMo</option>
-        <option>KCB Bank Transfer</option>
-        <option>Ecobank Transfer</option>
-      </select>
+  <div class="card">
+    <h3>$10 USD / 30 Days</h3>
+    <p>Pay your subscription and upload your payment receipt for admin verification.</p>
+    <br>
+    <p><b>Payment methods</b></p>
+    <p>• DigiCash</p>
+    <p>• MoMo</p>
+    <p>• KCB Bank Transfer</p>
+    <p>• Ecobank Transfer</p>
+    <br>
+    <p id="subscriptionStatus">Checking your subscription...</p>
+    <p id="subscriptionDays"></p>
+  </div>
 
-      <label>Payment Reference (optional)</label>
-      <input id="paymentReference" placeholder="Enter payment reference">
+  <div class="card">
+    <h3>Submit Payment</h3>
 
-      <label>Upload Payment Receipt</label>
-      <input id="paymentReceipt" type="file" accept="image/*,.pdf">
+    <label>Payment method</label>
+    <select id="paymentMethod">
+      <option value="">Select payment method</option>
+      <option value="DigiCash">DigiCash</option>
+      <option value="MoMo">MoMo</option>
+      <option value="KCB Bank Transfer">KCB Bank Transfer</option>
+      <option value="Ecobank Transfer">Ecobank Transfer</option>
+    </select>
 
-      <button class="primary-btn" onclick="submitSubscription()">Submit Subscription</button>
-      <p id="subscriptionMessage"></p>
-    </div>
-  </section>
+    <label>Upload payment receipt</label>
+    <input type="file" id="receiptFile" accept="image/*">
 
-  <!-- ADD PRODUCT -->
-  <section id="add" class="tab">
-    <h2>Add a Product</h2>
+    <button onclick="submitSubscription()">Submit Payment</button>
+    <p id="subscriptionMessage"></p>
+  </div>
+</section>
 
-    <div class="card">
-      <div class="notice">Your product will be submitted for admin approval before it appears publicly.</div>
+<!-- ADD PRODUCT -->
+<section id="addProduct" class="section">
+  <h2 id="productFormTitle">Add New Product</h2>
+
+  <div class="card">
+    <form id="productForm" onsubmit="submitProduct(event)">
 
       <label>Product Name</label>
-      <input id="productName" placeholder="Enter product name">
+      <input id="productName" required placeholder="Enter product name">
 
       <label>Category</label>
-      <select id="productCategory">
-        <option value="">Choose category</option>
+      <select id="productCategory" required>
+        <option value="">Select category</option>
+        <option>Phones and Tablets</option>
         <option>Electronics</option>
-        <option>Phones and Accessories</option>
         <option>Fashion and Clothing</option>
         <option>Vehicles</option>
+        <option>Property</option>
         <option>Home and Furniture</option>
         <option>Food and Agriculture</option>
-        <option>Property</option>
+        <option>Jobs</option>
+        <option>Services</option>
         <option>Other</option>
       </select>
 
-      <label>Price (SSP)</label>
-      <input id="productPrice" type="number" placeholder="Enter price">
-
       <label>Description</label>
-      <textarea id="productDescription" rows="4" placeholder="Describe your product"></textarea>
+      <textarea id="productDescription" rows="4" required
+      placeholder="Describe your product"></textarea>
+
+      <label>Price (SSP)</label>
+      <input id="productPrice" type="number" min="0" required
+      placeholder="Enter price">
+
+      <label>Product Location</label>
+      <select id="productLocation" onchange="checkOtherLocation()" required>
+        <option value="">Select location</option>
+        <option>Juba</option>
+        <option>Bor</option>
+        <option>Torit</option>
+        <option>Yei</option>
+        <option>Wau</option>
+        <option>Malakal</option>
+        <option>Aweil</option>
+        <option>Rumbek</option>
+        <option>Yambio</option>
+        <option>Pajok</option>
+        <option value="Other">Other location</option>
+      </select>
+
+      <input id="customLocation" class="hidden"
+      placeholder="Write your town or village">
 
       <label>Product Image</label>
       <input id="productImage" type="file" accept="image/*">
 
-      <button class="primary-btn" onclick="submitProduct()">Submit Product</button>
+      <button type="submit" id="productSubmitButton">Submit Product</button>
+      <button type="button" class="secondary"
+      onclick="resetProductForm()">Cancel</button>
+
       <p id="productMessage"></p>
-    </div>
-  </section>
+    </form>
+  </div>
+</section>
 
-  <!-- BUSINESS PROFILE -->
-  <section id="business" class="tab">
-    <h2>Business Profile</h2>
+<!-- BUSINESS PROFILE -->
+<section id="business" class="section">
+  <h2>Business Profile</h2>
 
-    <div class="card">
+  <div class="card">
+    <form id="businessForm" onsubmit="saveBusiness(event)">
+
       <label>Business Name</label>
-      <input id="businessName" placeholder="Business name">
+      <input id="businessName" required placeholder="Business name">
 
-      <label>Business Category</label>
-      <select id="businessCategory">
+      <label>Description</label>
+      <textarea id="businessDescription" rows="3"
+      placeholder="Describe your business"></textarea>
+
+      <label>Category</label>
+      <select id="businessCategory" required>
+        <option value="">Select category</option>
         <option>Fashion and Clothing</option>
         <option>Electronics</option>
-        <option>General Merchandise</option>
         <option>Food and Agriculture</option>
+        <option>Vehicles</option>
+        <option>Home and Furniture</option>
+        <option>Services</option>
         <option>Other</option>
       </select>
 
-      <label>Business Description</label>
-      <textarea id="businessDescription" rows="4" placeholder="Describe your business"></textarea>
+      <label>Business Phone</label>
+      <input id="businessPhone" type="tel" required
+      placeholder="+211">
 
-      <label>Business Phone Number</label>
-      <input id="businessPhone" placeholder="+211...">
+      <label>WhatsApp Number (optional)</label>
+      <input id="businessWhatsApp" type="tel"
+      placeholder="+211">
 
-      <label>WhatsApp Number</label>
-      <input id="businessWhatsApp" placeholder="+211...">
+      <label>Country</label>
+      <input id="businessCountry" value="South Sudan" readonly>
 
-      <button class="primary-btn" onclick="saveBusiness()">Save Business Profile</button>
+      <button type="submit">Save Business Profile</button>
       <p id="businessMessage"></p>
-    </div>
-  </section>
+    </form>
+  </div>
+</section>
 
 </main>
 
-<nav class="bottom-nav">
-  <a href="home.html"><span>⌂</span>Home</a>
-  <a href="saved.html"><span>♡</span>Saved</a>
-  <a href="sell.html"><span>＋</span>Sell</a>
-  <a href="messages.html"><span>✉</span>Messages</a>
-  <a href="profile.html"><span>♙</span>Profile</a>
-</nav>
+<div class="bottom-nav">
+  <a href="home.html">⌂<br>Home</a>
+  <a href="saved.html">♡<br>Saved</a>
+  <a href="sell.html">＋<br>Sell</a>
+  <a href="messages.html">✉<br>Messages</a>
+  <a href="profile.html">☻<br>Profile</a>
+</div>
+      ,business_id: currentBusiness.id,
+      receipt: filePath,
+      status: "pending"
+    });
 
-<script>
-function showTab(id, button) {
-  document.querySelectorAll(".tab").forEach(tab => {
-    tab.classList.remove("show");
-  });
+    if (error) throw error;
 
-  const selected = document.getElementById(id);
-  if (selected) selected.classList.add("show");
+    showMessage(
+      "subscriptionMessage",
+      "Payment receipt submitted. Waiting for admin approval."
+    );
 
-  document.querySelectorAll(".seller-nav button").forEach(btn => {
-    btn.classList.remove("active");
-  });
+    document.getElementById("receiptFile").value = "";
+    await loadSubscription();
 
-  if (button) button.classList.add("active");
-
-  window.scrollTo(0, 0);
+  } catch (error) {
+    showMessage(
+      "subscriptionMessage",
+      "Submission failed: " + error.message
+    );
+  }
 }
 
-function submitSubscription() {
-  document.getElementById("subscriptionMessage").textContent =
-    "Subscription submission will be connected to your payment and receipt system.";
-}
-
-function submitProduct() {
-  document.getElementById("productMessage").textContent =
-    "Product submission will be connected to your product database.";
-}
-
-function saveBusiness() {
-  document.getElementById("businessMessage").textContent =
-    "Business profile saving will be connected to your business database.";
-}
+startSellerCentre();
 </script>
 
 </body>
