@@ -492,7 +492,40 @@ async function loadStatistics() {
     }
 }
 
-async function checkOwner() {
+async function loadUsers() {
+    const usersTable = document.getElementById("usersTable");
+
+    const { data, error } = await db
+        .from("profiles")
+        .select("id, full_name, phone, country")
+        .order("full_name", { ascending: true });
+
+    if (error) {
+        console.error("Could not load users:", error);
+        usersTable.innerHTML =
+            '<tr><td colspan="5">Could not load users.</td></tr>';
+        return;
+    }
+
+    usersTable.innerHTML = "";
+
+    data.forEach(user => {
+        const row = document.createElement("tr");
+
+        [user.full_name, user.phone, user.country, user.id].forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value || "Not provided";
+            row.appendChild(cell);
+        });
+
+        const actionCell = document.createElement("td");
+        actionCell.textContent = "View";
+        row.appendChild(actionCell);
+
+        usersTable.appendChild(row);
+    });
+}
+ async function checkOwner() {
     const { data: { session }, error } = await db.auth.getSession();
 
     if (error || !session) {
