@@ -466,7 +466,32 @@ function showPanel(name,button){
 }
 </script>
 
+
 <script>
+async function loadStatistics() {
+    const tables = [
+        ["profiles", "totalUsers"],
+        ["products", "totalProducts"],
+        ["businesses", "totalBusinesses"],
+        ["business_subscriptions", "totalSubscriptions"]
+    ];
+
+    for (const [table, elementId] of tables) {
+        const element = document.getElementById(elementId);
+
+        const { count, error } = await db
+            .from(table)
+            .select("*", { count: "exact", head: true });
+
+        if (error) {
+            console.error("Statistics error:", table, error);
+            element.textContent = "Error";
+        } else {
+            element.textContent = count ?? 0;
+        }
+    }
+}
+
 async function checkOwner() {
     const { data: { session }, error } = await db.auth.getSession();
 
@@ -490,33 +515,11 @@ async function checkOwner() {
     }
 
     console.log("MWAKIFY owner verified.");
+    await loadStatistics();
 }
-await loadStatistics();
 
-async function loadStatistics() {
-    const tables = [
-        ["profiles", "totalUsers"],
-        ["products", "totalProducts"],
-        ["businesses", "totalBusinesses"],
-        ["business_subscriptions", "totalSubscriptions"]
-    ];
-
-    for (const [table, elementId] of tables) {
-        const element = document.getElementById(elementId);
-
-        const { count, error } = await db
-            .from(table)
-            .select("*", { count: "exact", head: true });
-
-        if (error) {
-            console.error(table, error);
-            element.textContent = "Error";
-        } else {
-            element.textContent = count ?? 0;
-        }
-    }
-}
 checkOwner();
 </script>
+
 </body>
 </html>
