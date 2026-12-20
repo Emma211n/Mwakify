@@ -498,18 +498,24 @@ async function loadStatistics() {
         ["profiles", "totalUsers"],
         ["products", "totalProducts"],
         ["businesses", "totalBusinesses"],
-        ["subscriptions", "totalSubscriptions"]
+        ["business_subscriptions", "totalSubscriptions"]
     ];
 
     for (const [table, elementId] of tables) {
+        const element = document.getElementById(elementId);
+
         const { count, error } = await db
             .from(table)
             .select("*", { count: "exact", head: true });
 
-        const element = document.getElementById(elementId);
-
-        if (element) {
-            element.textContent = error ? "Error" : count;
+        if (error) {
+            console.error(table, error);
+            element.textContent = "Error";
+        } else {
+            element.textContent = count ?? 0;
+        }
+    }
+}
         }
     }
 }
